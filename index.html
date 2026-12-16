@@ -425,9 +425,17 @@ for (const prompt of document.querySelectorAll('.task .prompt')) {
   const disclosure = document.createElement('details');
   disclosure.className = 'prompt-translation';
   const summary = document.createElement('summary');
-  summary.innerHTML = '<span class="expand">查看题目译文</span><span class="collapse">收起题目译文</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>';
+  summary.innerHTML = '<span class="expand">查看标题和译文</span><span class="collapse">收起标题和译文</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>';
   translation.before(disclosure);
-  disclosure.append(summary, translation);
+  const title = prompt.closest(".task")?.querySelector(":scope > h3");
+  disclosure.append(summary);
+  if (title) disclosure.append(title);
+  disclosure.append(translation);
+}
+
+// The mobile directory shows the date and slot, not the writing topic.
+for (const option of jump.options) {
+  if (option.value.startsWith("set-")) option.textContent = option.textContent.split(" · ").slice(0, 2).join(" · ");
 }
 
 function refresh(){const words=fold(q.value).split(' ').filter(Boolean);let n=0;for(const el of tasks){const v=(kind.value==='all'||kind.value===el.dataset.kind)&&words.every(w=>needles.get(el).includes(w));el.hidden=!v;if(v)n++;}for(const l of lessons)l.hidden=!l.querySelector('.task:not([hidden])');document.querySelector('#empty').hidden=n!==0;total.textContent='显示 '+n+' 篇';syncDirectory();}
