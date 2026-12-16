@@ -142,6 +142,11 @@ footer { text-align:center; padding:0 16px 32px }
   .task { box-shadow:none }
   body,.cover { background:white }
 }
+
+/* Per-question translation disclosure */
+.prompt-translation > summary { display:inline-flex; min-height:44px; padding:6px 4px; border:0; font-size:14px; gap:6px; }
+.prompt-translation > .zh { margin-top:2px; }
+.prompt:has(> .prompt-translation:not([open])) :is(.chart-zh,.chartrow small), .nozh .prompt-translation { display:none; }
 </style></head><body><a class="skip" href="#review">跳到练习</a>
 <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
   <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14"/></symbol>
@@ -413,6 +418,18 @@ footer { text-align:center; padding:0 16px 32px }
  </details></article></section></main></div>
 <footer>题目与范文均为原创模拟练习，不是真题。</footer><script>(()=>{const root=document.documentElement,q=document.querySelector('#query'),kind=document.querySelector('#kind'),jump=document.querySelector('#jump'),total=document.querySelector('#shown');
 const tasks=[...document.querySelectorAll('.task')],lessons=[...document.querySelectorAll('.lesson')];const fold=s=>s.toLowerCase().replace(/[‘’]/g,"'").replace(/\s+/g,' ').trim();const needles=new Map(tasks.map(el=>[el,fold(el.textContent.replace(el.querySelector('.legend').textContent, ''))]));
+// Keep prompt translations independent of the model translations.
+for (const prompt of document.querySelectorAll('.task .prompt')) {
+  const translation = prompt.querySelector(':scope > .zh');
+  if (!translation) continue;
+  const disclosure = document.createElement('details');
+  disclosure.className = 'prompt-translation';
+  const summary = document.createElement('summary');
+  summary.innerHTML = '<span class="expand">查看题目译文</span><span class="collapse">收起题目译文</span><svg class="icon" aria-hidden="true"><use href="#down"/></svg>';
+  translation.before(disclosure);
+  disclosure.append(summary, translation);
+}
+
 function refresh(){const words=fold(q.value).split(' ').filter(Boolean);let n=0;for(const el of tasks){const v=(kind.value==='all'||kind.value===el.dataset.kind)&&words.every(w=>needles.get(el).includes(w));el.hidden=!v;if(v)n++;}for(const l of lessons)l.hidden=!l.querySelector('.task:not([hidden])');document.querySelector('#empty').hidden=n!==0;total.textContent='显示 '+n+' 篇';syncDirectory();}
 q.addEventListener('input',refresh);kind.addEventListener('change',refresh);
 document.querySelector('#hide-zh').addEventListener('change',e=>root.classList.toggle('nozh',e.target.checked));
