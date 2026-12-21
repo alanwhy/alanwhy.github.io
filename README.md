@@ -16,10 +16,11 @@ python3 -m venv /tmp/alan-notes
 python3 -m http.server 8000
 ```
 
-也可在 GitHub 编辑文章后等 Build notes 生成 `render-提交SHA` 分支，检查差异并合并到 main 发布。不要手改生成的 index.html 或 notes/*.html。首页精选顺序、导航及项目链接在 _tools/build.py，样式和搜索在 notes.css 与 notes.js。
+也可在 GitHub 编辑文章后等 Build notes 生成 `render-提交SHA` 分支，检查差异并合并到 main 发布。不要手改生成的 index.html 或 notes/*.html。首页按日期倒序排列。优先采用文章头部 date 或 published_at、文件名日期，缺少日期时使用原仓库首次提交时间（_tools/published.json）或新文章首次提交时间。首页排序、导航及项目链接在 _tools/build.py，样式和搜索在 notes.css 与 notes.js。
 
 ## 项目
 
+- [3D 圣诞树](https://alanwhy.github.io/christmas-tree/) · 独立仓库部署。
 - [Three.js 实验室](./lab/) · 五个 r143 示例，依赖和授权文件在 lab 下。
 - [英语手账](./english-journal/) · 公开示例，私有手账仅在浏览器载入。
 - [英语二写作复习册](./english-writing/) · 双语题目、范文和常用搭配。
