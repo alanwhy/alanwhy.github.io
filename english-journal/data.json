@@ -17,7 +17,37 @@
       "选做：换成你真实的早晨，用两三句英文告诉同事你几点到公司、想做什么以及原因。用上 want to 和 because。"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "b",
+        "feedback": "get to the office 表示「到办公室」。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "b",
+        "feedback": "正确选 A：spend ten minutes checking my email。spend + 时间 + 动词-ing。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "I want to check the map before the meeting",
+        "feedback": "语序和 want to check 都正确；书写时加句号。"
+      },
+      {
+        "n": 4,
+        "result": "错",
+        "answer": "I usually look at the map ten minutes",
+        "feedback": "题目要求用 spend：I usually spend ten minutes looking at the map."
+      },
+      {
+        "n": 5,
+        "result": "错",
+        "feedback": "到达用 get to the office；整点用 o’clock；want 后接 to + 动词原形；because 前这里不用逗号，第一句单独结束。"
+      }
+    ]
   },
   {
     "id": "20261221-07",
