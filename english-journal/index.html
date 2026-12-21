@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>English Journal · 英语手账</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#20243e;--sub:#626881;--blue:#5144cf;--line:#e6e7f1}
+body{margin:0;background:#f6f7fb;color:var(--ink);font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main,header>div{width:min(1120px,92%);margin:auto}
+header{background:white;border-bottom:1px solid var(--line)}
+header>div,.row,nav,summary,.brand,.tools,.tagrow{display:flex;align-items:center;gap:12px}
+header>div,.row{justify-content:space-between}
+header>div{min-height:76px}
+.brand{font:700 22px Georgia;color:#252550;letter-spacing:-.5px}
+button,input,select{min-height:44px;font:inherit;color:inherit;border:1px solid var(--line);border-radius:10px;padding:0 14px;background:white;max-width:100%}
+button,summary,select,input[type=date]{cursor:pointer}
+button,summary{transition:background .18s,color .18s}
+button:hover,summary:hover{background:#f4f3ff}
+:focus-visible{outline:3px solid #786aff;outline-offset:2px}
+nav button{background:none;border:0;color:var(--sub);font-weight:550}
+nav .active{color:var(--blue);background:#eeedff}
+small,footer,.muted,time{font-size:13px;color:var(--sub)}
+h1,h2,p{margin:0}h1{font-size:29px;line-height:1.35;letter-spacing:-.7px}h2{font-size:19px}
+main{padding:32px 0}
+.top{display:grid;grid-template-columns:1.7fr 1fr;gap:20px}
+.hero,article,.stats,.archive{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:white}
+.hero{position:relative;isolation:isolate;background:linear-gradient(110deg,#f0efff,#d8dcff);padding:32px;min-height:272px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:13px;border-color:#e1e2fa}
+.hero svg{position:absolute;right:0;bottom:0;width:74%;height:100%;z-index:-2}
+.hero:after{content:'';position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#efefff 6%,#efefffec 29%,transparent 76%)}
+.hero h1{max-width:69%;overflow-wrap:anywhere}
+.hero p{color:#474a72;font-size:14px;max-width:65%}
+#label{font-size:13px;font-weight:600;color:#4942ad;letter-spacing:.6px}
+#go{background:var(--blue);color:white;border:0;font-weight:600;padding:0 19px;margin-top:10px;box-shadow:0 4px 10px #4238aa22}
+#go:hover{background:#4035ab}
+article{padding:25px}
+#week{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;text-align:center;margin-top:16px;color:var(--sub);font-size:12px}
+#week button{padding:3px 0;background:none;border:none;font-size:12px}
+#week button:hover{background:#f1f1fd}
+#week b{display:block;font-weight:600}
+#week i{display:block;background:#f3f4fa;height:94px;width:clamp(15px,2vw,24px);margin:6px auto 8px;border-radius:6px;position:relative;overflow:hidden}
+#week span{position:absolute;bottom:0;left:0;right:0;background:#a39bea;border-radius:6px}
+#week button:last-child{color:var(--blue);font-weight:700}
+#week button:last-child span{background:var(--blue)}
+#week button:last-child i{background:#e8e6ff}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);margin:20px 0 32px;padding:23px 0}
+.stats div{padding:0 28px;border-left:1px solid var(--line);color:var(--sub);font-size:14px}
+.stats div:first-child{border:0}
+strong{display:block;font:650 31px/1.3 system-ui;color:var(--ink);letter-spacing:-1px;margin-top:4px}
+strong small{font-weight:400;margin-left:8px}
+.archive{padding:24px}
+.tools{flex-wrap:wrap;margin:18px 0;font-size:14px;gap:8px}
+input[type=search]{flex:1;min-width:135px;background:#f8f9fc}
+#reset{color:var(--blue);border:none}
+details{border-top:1px solid var(--line)}
+summary{list-style:none;padding:20px 8px;gap:20px}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'';width:8px;height:8px;border-right:2px solid #8386a2;border-bottom:2px solid #8386a2;transform:rotate(45deg);margin:0 6px 4px;flex:none}
+details[open] summary:after{transform:rotate(225deg)}
+time{min-width:88px}time b{display:block;color:var(--ink);font-size:16px}
+.name{flex:1;min-width:0;overflow-wrap:anywhere}
+.name b{font-size:17px}
+.tagrow{flex-wrap:wrap;gap:6px;margin-top:6px}
+.tagrow small{background:#f3f4f9;border-radius:6px;padding:1px 7px}
+em{font:500 13px system-ui;background:#f1f2f7;color:#555b71;border-radius:20px;padding:5px 11px}
+em[data-s=已完成]{background:#e1f6ef;color:#12654f}
+em[data-s=待作答],em[data-s=部分完成]{background:#eae8ff;color:#483fae}
+em[data-s=已跳过]{background:#fff3de;color:#88500b}
+.content{max-width:760px;margin:0 auto;padding:10px 0 28px;overflow-wrap:anywhere;font-size:16px}
+.content p,li,aside{white-space:pre-wrap;line-height:1.85}
+.content p{background:#f6f6fc;padding:20px;border-radius:12px}
+ol{padding-left:26px}li{padding:9px 4px}
+li::marker{color:var(--blue);font-weight:600}
+aside{margin:10px 0;padding:10px 16px;background:#f7f8fb;border-left:3px solid #9387ed;font-size:14px}
+.wrong{background:#fff4ee;border-color:#db8657}
+footer{padding:20px 4px}
+.empty{text-align:center;padding:34px 0;color:var(--sub)}
+[hidden]{display:none!important}
+@media(max-width:850px){.top{grid-template-columns:1fr 1fr}.hero{padding:22px}.hero h1{font-size:24px}.stats div{padding:0 16px}summary{gap:10px}article{padding:20px}}
+@media(max-width:700px){
+header>div{flex-wrap:wrap;gap:4px;padding:14px 0}nav{width:100%;gap:4px}nav button{flex:1;padding:0 5px;font-size:14px}
+.brand{font-size:20px}main{padding:18px 0}.top{grid-template-columns:1fr;gap:14px}.hero{min-height:236px}.hero svg{width:80%}
+.stats{grid-template-columns:1fr 1fr;row-gap:18px;padding:18px 0;margin:14px 0 22px}.stats div:nth-child(3){border:none}strong{font-size:26px}
+.archive{padding:16px}.tools input[type=search]{flex-basis:100%}input,select{font-size:16px;padding:0 7px;min-width:0}.tools input[type=date]{flex:1;max-width:50%}#reset{padding:0 5px}
+summary{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:16px 0}.name{grid-row:2;grid-column:1/-1}time b{display:inline;margin-right:7px;font-size:14px}summary:after{display:none}.name b{font-size:16px}.name b:after{content:' ＋';color:var(--blue)}details[open] .name b:after{content:' −'}
+.content p{padding:14px}.content{font-size:16px}#week i{height:60px;width:20px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+.source{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;color:var(--sub);font-size:14px}.source b{margin-right:auto;color:#5144cf}.source a{color:#4439a7}.source button{font-size:14px}.source #msg{width:100%;color:#9b3212}.source #msg:empty{display:none}button[hidden]{display:none!important}</style></head>
+<body>
+<header><div><div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" fill="#5144cf" rx="11"/><path fill="#fff" d="M7 9q6-1 10 3v16q-4-4-10-3Z"/><path fill="#c4c2ff" d="M29 9q-6-1-10 3v16q4-4 10-3Z"/></svg>English Journal</div><nav><button id="home" class="active">学习概览</button><button id="all">全部课程</button><button id="review">错题复习</button></nav><time id="now"></time></div></header>
+<main><div class="source"><b id="mode">示例课程 · 尚未载入私人记录</b><a href="https://github.com/alanwhy/english-journal/raw/refs/heads/main/index.html" target="_blank" rel="noopener noreferrer">下载我的手账</a><input hidden type="file" id="file" accept=".html"><button id="pick">载入手账</button><button id="clear" hidden>退出查看</button><span role="alert" id="msg"></span></div>
+<div id="overview"><div class="top"><div class="hero">
+<svg aria-hidden="true" viewBox="0 0 480 280" preserveAspectRatio="xMaxYMax slice">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d8dcff"/><stop offset=".68" stop-color="#ffe6d9"/></linearGradient>
+<linearGradient id="lake" x2=".8" y2="1"><stop stop-color="#fff1d8"/><stop offset="1" stop-color="#9099ed"/></linearGradient>
+<path id="pine" d="M0 0-6 19-3 18-10 33-5 31-14 48-2 45-2 54H2V45L14 48 5 31 10 33 3 18 6 19Z"/>
+</defs>
+<path fill="url(#sky)" d="M0 0h480v280H0z"/><circle fill="#fff7df" cx="327" cy="98" r="43"/>
+<path fill="#fff" opacity=".65" d="M125 71h94l-24-5-9-9-10 3-11-3-15 10ZM361 83h115l-27-5-11-9-14 1-13-10-9 2-16 14Z"/>
+<path fill="#b9b9ed" d="M0 193 169 110 205 135 244 102 286 139 316 131 337 148 407 96 480 146V240H0Z"/>
+<path fill="#8889d6" d="M83 205 221 149 266 161 304 174 376 134 404 146 480 89V220H83Z"/>
+<path fill="#6265b8" d="M480 132 419 146 388 169 330 187H160V222H480Z"/>
+<path fill="url(#lake)" d="M0 188H480V280H0z"/>
+<path fill="#fff" opacity=".7" d="M238 196h112l-42 3ZM261 206h64l-15 2ZM297 221h84l-32 2Z"/>
+<path fill="#5454a7" d="M0 115 172 168 211 193 281 202 212 208 167 228 0 213Z"/>
+<path fill="#393c84" d="M480 177 431 202 411 230 315 246 238 280H480Z"/>
+<g fill="#393c84"><use href="#pine" transform="translate(450 108) scale(1.9)"/><use href="#pine" transform="translate(414 162) scale(1.25)"/><use href="#pine" transform="translate(390 193) scale(.85)"/></g>
+<path fill="#26295c" d="M480 207 419 244 348 264 309 280H480Z"/>
+<g fill="#26295c"><use href="#pine" transform="translate(472 137) scale(2)"/><use href="#pine" transform="translate(435 176) scale(1.45)"/><use href="#pine" transform="translate(368 218) scale(1)"/></g>
+<path d="M246 55q8-2 13 4 4-8 13-9M284 39q6 0 9 4 3-6 9-6" stroke="#555296" stroke-width="2" fill="none" stroke-linecap="round"/>
+</svg>
+<div id="label"></div><h1 id="focus"></h1><p id="desc"></p><button id="go">查看课程　→</button></div>
+<article><div class="row"><h2>近七天练习</h2><small id="total"></small></div><div id="week"></div></article></div>
+<div class="stats" id="stats"></div></div>
+<section class="archive"><div class="row"><h2 id="heading">学习记录</h2><small id="count" aria-live="polite"></small></div>
+<div class="tools"><input type="search" id="query" aria-label="搜索课程、题目或词块" placeholder="搜索课程、题目或词块"><input aria-label="选择日期" id="day" type="date"><select id="filter" aria-label="学习状态"><option>全部状态</option><option>待作答</option><option>部分完成</option><option>已完成</option><option>已跳过</option><option>未提交</option><option>待纠错</option></select><button id="reset">重置</button></div>
+<div id="list"></div><button hidden id="more">查看更多</button></section>
+<footer>文件只在当前浏览器中解析，不上传。按北京时间统计 · 正确率仅统计已批改的首答，跳过或未提交不扣分。</footer></main>
+<script>
+const el=id=>document.getElementById(id);
+const sample=[{id:new Date(Date.now()+28800000).toISOString().slice(0,10).replaceAll('-','')+'-09',title:'咖啡店点单 · At the Café',tags:['I’d like','to go','instead of'],material:'I’d like a small coffee to go, please. Can I have milk instead of cream? My friend would like a cup of tea. We only have ten minutes before our train leaves.',questions:['顾客点了什么饮料？','找出表示“外带”的短语。','试着用英语点一杯外带的茶。'],status:'待作答',done:0,graded:0,correct:0,attempts:[],errors:[]}];
+function parseJournal(source){
+ const match=source.match(/const data=(\[[\s\S]*?\]);\s*const \$=id=>document\.getElementById/);
+ if(!match)throw Error();
+ const rows=JSON.parse(match[1]);
+ if(!Array.isArray(rows)||!rows.every(d=>d&&/^\d{8}-\d{2}$/.test(d.id)&&typeof d.title==='string'&&[d.done,d.correct,d.graded].every(Number.isSafeInteger)&&[d.errors,d.tags,d.questions,d.attempts].every(Array.isArray)&&d.attempts.every(a=>a&&Number.isInteger(a.n))))throw Error();
+ return rows
+}
+el('pick').onclick=()=>el('file').click();
+el('clear').onclick=()=>location.reload();
+el('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;
+ try{
+ const rows=parseJournal(await f.text());mount(rows);
+ el('mode').textContent='私人记录 · 仅在本页查看，刷新后清除';
+ el('clear').hidden=false;el('msg').textContent='';
+ }catch{el('msg').textContent='无法读取，请选择从私人仓库下载的 index.html 文件。'}
+ e.target.value='';
+};
+function mount(data){
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
+const date=i=>new Date(Date.now()+28800000-i*86400000).toISOString().slice(0,10),key=i=>date(i).replaceAll('-','');
+const today=key(0),sum=k=>data.reduce((s,d)=>s+d[k],0);
+$('now').textContent=date(0).replaceAll('-',' / ');
+for(const d of data)if(d.status==='待作答'&&d.id.slice(0,8)<today)d.status='未提交';
+const current=data.find(d=>d.id.startsWith(today)&&['待作答','部分完成'].includes(d.status))||data[0];
+$('label').textContent=current?(current.id.startsWith(today)?'今日课程':'最近课程')+'　/　'+current.id.slice(-2)+':00　·　'+current.status:'ENGLISH JOURNAL';
+$('focus').textContent=current?.title.split(' · ')[0]||'英语手账';
+$('desc').textContent=current?current.questions.length+' 道练习　·　'+current.tags.slice(0,2).join(' / '):'还没有学习记录';
+$('go').hidden=!current;
+const errors=data.reduce((n,d)=>n+d.errors.length,0);
+$('stats').innerHTML=[['累计课程',data.length,'节'],['已答题目',sum('done'),'题'],['首答正确率',sum('graded')?Math.round(100*sum('correct')/sum('graded'))+'%':'—',''],['待纠错',errors,'题']].map(([k,v,u])=>'<div>'+k+'<strong>'+v+'<small>'+u+'</small></strong></div>').join('');
+const days=Array.from({length:7},(_,i)=>6-i);
+const counts=days.map(i=>data.filter(d=>d.id.startsWith(key(i))).reduce((s,d)=>s+d.done,0));
+$('total').textContent='共答 '+counts.reduce((a,b)=>a+b,0)+' 题';
+$('week').innerHTML=days.map((i,j)=>'<button data-day="'+date(i)+'" aria-label="'+date(i)+' 已答 '+counts[j]+' 题，筛选当天课程"><b>'+counts[j]+'</b><i><span style="height:'+100*counts[j]/Math.max(1,...counts)+'%"></span></i>'+(i?date(i).slice(5).replace('-','/'):'今天')+'</button>').join('');
+let limit=20,view='home',selected=[];
+function body(d,only){
+return (d.skip?'<aside>跳过记录 · '+esc(d.skip)+'</aside>':'')+'<p>'+esc(d.material)+'</p><ol>'+d.questions.map((x,i)=>only&&!d.errors.includes(i+1)?'':'<li value="'+(i+1)+'">'+esc(x)+d.attempts.filter(a=>a.n===i+1).map(a=>'<aside class="'+(a.result==='错'?'wrong':'')+'"><small>'+esc(a.time)+'　'+esc(a.result)+'</small>\n'+esc(a.answer)+'\n'+esc(a.feedback)+'</aside>').join('')+'</li>').join('')+'</ol>';
+}
+function render(){
+const f=$('filter').value,q=$('query').value.trim().toLowerCase(),day=$('day').value.replaceAll('-',''),only=f==='待纠错';
+selected=data.filter(d=>d.id.startsWith(day)&&(f==='全部状态'||d.status===f||only&&d.errors.length)&&(!q||[d.title,...d.questions,...d.tags,d.material].join(' ').toLowerCase().includes(q)));
+$('count').textContent=selected.length+' 节课';
+$('more').hidden=selected.length<=limit;
+$('list').innerHTML=selected.slice(0,limit).map(d=>'<details id="lesson'+d.id+'"><summary><time><b>'+d.id.slice(4,6)+' / '+d.id.slice(6,8)+'</b>'+d.id.slice(0,4)+' · '+d.id.slice(-2)+':00</time><div class="name"><b>'+esc(d.title)+'</b><div class="tagrow">'+d.tags.map(t=>'<small>'+esc(t)+'</small>').join('')+'</div></div><small>'+(only?d.errors.length+' 道错题':d.done+' / '+d.questions.length+' 题')+'</small><em data-s="'+esc(d.status)+'">'+esc(d.status)+'</em></summary><div class="content">'+body(d,only)+'</div></details>').join('')||'<div class="empty">'+(only&&!errors?'暂无待纠错题目':'没有符合条件的课程')+'</div>';
+}
+function show(id,day=''){
+view=id;limit=20;
+for(const name of ['home','all','review']){$(name).className=name===id?'active':'';$(name).setAttribute('aria-pressed',String(name===id))}
+$('overview').hidden=id!=='home';
+$('heading').textContent={home:'学习记录',all:'全部课程',review:'错题复习'}[id];
+$('filter').value=id==='review'?'待纠错':'全部状态';$('filter').hidden=id==='review';
+$('query').value='';$('day').value=day;render()
+}
+for(const id of ['home','all','review'])$(id).onclick=()=>show(id);
+for(const id of ['query','day','filter'])$(id).oninput=()=>{limit=20;render()};
+$('reset').onclick=()=>show(view);
+$('more').onclick=()=>{limit+=20;render()};
+$('week').onclick=e=>{const btn=e.target.closest('button');if(btn)show('all',btn.dataset.day)};
+$('go').onclick=()=>{show('all');limit=Math.max(20,selected.indexOf(current)+1);render();const row=$('lesson'+current.id);row.open=true;row.querySelector('summary').focus();row.scrollIntoView({block:'start'})};
+show('home');
+}
+mount(sample);
+</script></body></html>
