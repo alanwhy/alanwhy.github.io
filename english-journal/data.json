@@ -35,7 +35,38 @@
       "选做：不照抄短文，用 spend 写一句「我每天花十分钟整理购物清单。」提示：write a shopping list＝写购物清单。"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "A",
+        "feedback": "because I often forget things 说的是经常忘东西。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "想买鸡蛋和面包，但最后只买了鸡蛋",
+        "feedback": "原计划买鸡蛋和面包，最后只买了鸡蛋，两点都答对。"
+      },
+      {
+        "n": 3,
+        "result": "错",
+        "answer": "主语 I，动词是 make",
+        "feedback": "主语 I 和动词 make 正确；漏抄完整主句 I make a short list on my phone."
+      },
+      {
+        "n": 4,
+        "result": "错",
+        "answer": "I spend ten minutes to write a shopping list everyday.",
+        "feedback": "spend + 时间 + 动词-ing：to write 改为 writing；表示「每天」用分开的 every day。"
+      }
+    ],
+    "referenceAnswers": [
+      "A. The writer makes a list because they often forget things.（作者列清单是因为经常忘东西。）",
+      "The writer wanted to buy eggs and bread, but only bought eggs.（作者本来想买鸡蛋和面包，最后只买了鸡蛋。）",
+      "I make a short list on my phone.（我在手机上列了一张简短的清单。）主语：I；动词：make。",
+      "I spend ten minutes writing a shopping list every day.（我每天花十分钟写购物清单。）"
+    ]
   },
   {
     "id": "20261221-11",
