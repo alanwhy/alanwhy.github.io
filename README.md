@@ -1,8 +1,27 @@
-# Alan 的项目手记
+# alanwhy.github.io
 
-[个人主页](https://alanwhy.github.io/) 介绍项目。根目录 index.html 保留为项目索引，每个应用独立使用一个目录。
+[个人博客](https://alanwhy.github.io/) · 前端与 WebGIS 手记
 
-- [英语手账](https://alanwhy.github.io/english-journal/) · `./english-journal/`，仅含示例，私有手账在浏览器本地载入。
-- [英语二写作复习册](https://alanwhy.github.io/english-writing/) · `./english-writing/`，双语题目、范文、固定搭配和简单替换。
+文章与项目在本仓库维护。旧稿来自 [alanwhy/blog](https://github.com/alanwhy/blog/tree/f5e3fae3d275a7ac8ae3afda8469c07b4a23c752/doc)，旧仓库保留历史，后续修改不会自动同步。
 
-后续项目用相对路径加入首页，项目页通过 `../` 返回。不要将含个人记录的文件提交到公开站点。
+## 写文章
+
+1. 新建 `_notes/主题/标题.md`，首行用一级标题。文件路径决定永久链接，发布后改标题时保留原路径。图片放在 `img/`，正文用 `/img/文件名`。本仓库全部内容公开，请勿提交草稿、凭据和个人学习记录。
+2. 用 Python 3.10+ 运行以下命令，检查首页与文章后，一起提交 Markdown、首页和生成的文章页面。
+
+```sh
+python3 -m venv /tmp/alan-notes
+/tmp/alan-notes/bin/python -m pip install markdown-it-py==3.0.0
+/tmp/alan-notes/bin/python _tools/build.py
+python3 -m http.server 8000
+```
+
+也可在 GitHub 编辑文章后等 Build notes 生成 `render-提交SHA` 分支，检查差异并合并到 main 发布。不要手改生成的 index.html 或 notes/*.html。首页精选顺序、导航及项目链接在 _tools/build.py，样式和搜索在 notes.css 与 notes.js。
+
+## 项目
+
+- [Three.js 实验室](./lab/) · 五个 r143 示例，依赖和授权文件在 lab 下。
+- [英语手账](./english-journal/) · 公开示例，私有手账仅在浏览器载入。
+- [英语二写作复习册](./english-writing/) · 双语题目、范文和常用搭配。
+
+新项目使用独立子目录，项目页通过 ../ 返回。

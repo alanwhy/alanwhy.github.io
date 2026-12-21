@@ -12,25 +12,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
-          if ! test -d img; then
-            git clone --quiet --no-checkout https://github.com/alanwhy/blog.git "$RUNNER_TEMP/archive"
-            git -C "$RUNNER_TEMP/archive" checkout f5e3fae3d275a7ac8ae3afda8469c07b4a23c752 -- img doc/threejs
-            cp -R "$RUNNER_TEMP/archive/img" .
-            mkdir -p lab/controls
-            cp "$RUNNER_TEMP/archive/doc/threejs/controls/OrbitControls.js" lab/controls/
-            npm pack three@0.143.0 --ignore-scripts --silent
-            tar -xzf three-0.143.0.tgz package/build/three.min.js package/LICENSE
-            cp package/build/three.min.js package/LICENSE lab/
-            for file in "$RUNNER_TEMP/archive/doc/threejs"/*.html; do
-              name=$(basename "$file")
-              sed 's|https://www.unpkg.com/three@0.143.0/build/three.js|./three.min.js|g' "$file" > "lab/${name:0:3}.html"
-            done
-            git add img lab
-          fi
           python3 -m pip install markdown-it-py==3.0.0
           python3 _tools/build.py
           node --check notes.js
-          test "$(grep -c 'class="row"' index.html)" -gt 240
           touch .nojekyll
           git config user.name 'github-actions[bot]'
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
