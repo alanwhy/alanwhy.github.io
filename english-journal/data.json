@@ -55,7 +55,44 @@
       "选做：用 get to 和 because 写一句英文，告诉同事你今天几点到公司，为什么选这个时间。"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "错",
+        "answer": "B",
+        "feedback": "want 后要接 to + 动词原形；选 C（to take）。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "不会",
+        "feedback": "to clean 改成 cleaning：spend + 时间 + 动词-ing。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "B",
+        "feedback": "because 后接完整小句 it’s cheaper，it 是主语，is 是动词。"
+      },
+      {
+        "n": 4,
+        "result": "错",
+        "answer": "I spend ten minutes to read in English.",
+        "feedback": "时间和 read in English 都对；to read 要换成 reading，并补上 every day 来表达「每天」。"
+      },
+      {
+        "n": 5,
+        "result": "错",
+        "feedback": "get to、o’clock、because 都用上了。office 前补 the；这里 because 前不加逗号。表达「我喜欢我的工作」可用 I love my job。"
+      }
+    ],
+    "referenceAnswers": [
+      "C. I want to take a short break before lunch.（我想在午饭前休息一会儿。）",
+      "I spend five minutes cleaning my desk before lunch.（我午饭前花五分钟整理桌面。）",
+      "B. I take the bus because it’s cheaper.（我坐公交，因为这样更便宜。）",
+      "I spend ten minutes reading in English every day.（我每天花十分钟读英文。）",
+      "I get to the office at eight o’clock because I like to start work early.（我八点到办公室，因为我喜欢早点开始工作。）"
+    ]
   },
   {
     "id": "20261221-09",
