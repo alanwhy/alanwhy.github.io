@@ -85,7 +85,7 @@ summary{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:16px 0}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 .source{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;color:var(--sub);font-size:14px}.source b{margin-right:auto;color:#5144cf}.source a{color:#4439a7}.source button{font-size:14px}.source #msg{width:100%;color:#9b3212}.source #msg:empty{display:none}button[hidden]{display:none!important}</style></head>
 <body>
-<header><div><a href="../" aria-label="返回项目主页" style="color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px">←&nbsp; 主页</a><div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" fill="#5144cf" rx="11"/><path fill="#fff" d="M7 9q6-1 10 3v16q-4-4-10-3Z"/><path fill="#c4c2ff" d="M29 9q-6-1-10 3v16q4-4 10-3Z"/></svg>English Journal</div><nav><button id="home" class="active">学习概览</button><button id="all">全部课程</button><button id="review">错题复习</button></nav><time id="now"></time></div></header>
+<header><div><a href="../" aria-label="返回项目主页" style="color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px">←&nbsp; 主页</a><div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" fill="#5144cf" rx="11"/><path fill="#fff" d="M7 9q6-1 10 3v16q-4-4-10-3Z"/><path fill="#c4c2ff" d="M29 9q-6-1-10 3v16q4-4 10-3Z"/></svg>English Journal</div><nav><button id="home" class="active">学习概览</button><button id="all">近七天课程</button><button id="review">错题复习</button></nav><time id="now"></time></div></header>
 <main><div class="source"><b id="mode" aria-live="polite">正在读取学习记录…</b><button id="reload">刷新记录</button><span role="alert" id="msg"></span></div>
 <div id="app" hidden><div id="overview"><div class="top"><div class="hero">
 <svg aria-hidden="true" viewBox="0 0 480 280" preserveAspectRatio="xMaxYMax slice">
@@ -114,7 +114,7 @@ summary{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:16px 0}
 <section class="archive"><div class="row"><h2 id="heading">学习记录</h2><small id="count" aria-live="polite"></small></div>
 <div class="tools"><input type="search" id="query" aria-label="搜索课程、题目或词块" placeholder="搜索课程、题目或词块"><input aria-label="选择日期" id="day" type="date"><select id="filter" aria-label="学习状态"><option>全部状态</option><option>待作答</option><option>部分完成</option><option>已完成</option><option>已跳过</option><option>未提交</option><option>待纠错</option></select><button id="reset">重置</button></div>
 <div id="list"></div><button hidden id="more">查看更多</button></section>
-</div><footer>按北京时间统计 · 正确率仅统计已批改的首答，跳过或未提交不扣分。</footer></main>
+</div><footer>按北京时间统计今天及前六天，早期课程自动归档 · 正确率仅统计已批改的首答，跳过或未提交不扣分。</footer></main>
 <script>
 const el=id=>document.getElementById(id);
 function summarize(d){
@@ -134,25 +134,28 @@ async function refresh(){
  const response=await fetch('./data.json',{cache:'no-store'});
  if(!response.ok)throw Error();
  const rows=(await response.json()).map(summarize).sort((a,b)=>b.id.localeCompare(a.id));
- mount(rows);el('mode').textContent='Alan 的英语手账 · '+rows.length+' 节课';
+ const count=mount(rows);el('mode').textContent='Alan 的英语手账 · 近七天 '+count+' 节课';
  el('msg').textContent='';el('app').hidden=false;
  }catch{el('mode').textContent='英语手账';el('msg').textContent='最新记录暂时无法读取，请稍后刷新。'}
  finally{el('reload').disabled=false}
 }
-function mount(data){
+function mount(source){
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');
 const date=i=>new Date(Date.now()+28800000-i*86400000).toISOString().slice(0,10),key=i=>date(i).replaceAll('-','');
-const today=key(0),sum=k=>data.reduce((s,d)=>s+d[k],0);
+const today=key(0),start=key(6);
+const data=source.filter(d=>d.id.slice(0,8)>=start&&d.id.slice(0,8)<=today);
+$('day').min=date(6);$('day').max=date(0);
+const sum=k=>data.reduce((s,d)=>s+d[k],0);
 $('now').textContent=date(0).replaceAll('-',' / ');
 for(const d of data)if(d.status==='待作答'&&d.id.slice(0,8)<today)d.status='未提交';
 const current=data.find(d=>d.id.startsWith(today)&&['待作答','部分完成'].includes(d.status))||data[0];
 $('label').textContent=current?(current.id.startsWith(today)?'今日课程':'最近课程')+'　/　'+current.id.slice(-2)+':00　·　'+current.status:'ENGLISH JOURNAL';
 $('focus').textContent=current?.title.split(' · ')[0]||'英语手账';
-$('desc').textContent=current?current.questions.length+' 道练习　·　'+current.tags.slice(0,2).join(' / '):'还没有学习记录';
+$('desc').textContent=current?current.questions.length+' 道练习　·　'+current.tags.slice(0,2).join(' / '):'近七天暂无学习记录';
 $('go').hidden=!current;
 const errors=data.reduce((n,d)=>n+d.errors.length,0);
-$('stats').innerHTML=[['累计课程',data.length,'节'],['已答题目',sum('done'),'题'],['首答正确率',sum('graded')?Math.round(100*sum('correct')/sum('graded'))+'%':'—',''],['待纠错',errors,'题']].map(([k,v,u])=>'<div>'+k+'<strong>'+v+'<small>'+u+'</small></strong></div>').join('');
+$('stats').innerHTML=[['近七天课程',data.length,'节'],['已答题目',sum('done'),'题'],['首答正确率',sum('graded')?Math.round(100*sum('correct')/sum('graded'))+'%':'—',''],['待纠错',errors,'题']].map(([k,v,u])=>'<div>'+k+'<strong>'+v+'<small>'+u+'</small></strong></div>').join('');
 const days=Array.from({length:7},(_,i)=>6-i);
 const counts=days.map(i=>data.filter(d=>d.id.startsWith(key(i))).reduce((s,d)=>s+d.done,0));
 $('total').textContent='共答 '+counts.reduce((a,b)=>a+b,0)+' 题';
@@ -172,7 +175,7 @@ function show(id,day=''){
 view=id;limit=20;
 for(const name of ['home','all','review']){$(name).className=name===id?'active':'';$(name).setAttribute('aria-pressed',String(name===id))}
 $('overview').hidden=id!=='home';
-$('heading').textContent={home:'学习记录',all:'全部课程',review:'错题复习'}[id];
+$('heading').textContent={home:'学习记录',all:'近七天课程',review:'错题复习'}[id];
 $('filter').value=id==='review'?'待纠错':'全部状态';$('filter').hidden=id==='review';
 $('query').value='';$('day').value=day;render()
 }
@@ -182,8 +185,11 @@ $('reset').onclick=()=>show(view);
 $('more').onclick=()=>{limit+=20;render()};
 $('week').onclick=e=>{const btn=e.target.closest('button');if(btn)show('all',btn.dataset.day)};
 $('go').onclick=()=>{show('all');limit=Math.max(20,selected.indexOf(current)+1);render();const row=$('lesson'+current.id);row.open=true;row.querySelector('summary').focus();row.scrollIntoView({block:'start'})};
-show('home');
+show('home');return data.length;
 }
 el('reload').onclick=refresh;
 refresh();
+const openedDay=Math.floor((Date.now()+28800000)/86400000);
+function checkDay(){if(Math.floor((Date.now()+28800000)/86400000)!==openedDay)location.reload()}
+document.addEventListener('visibilitychange',checkDay);setInterval(checkDay,60000);
 </script></body></html>
