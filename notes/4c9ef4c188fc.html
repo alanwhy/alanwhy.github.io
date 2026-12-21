@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>一、需求分析 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>一、需求分析 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>一、需求分析</h1><p>通过点击一组图片中的某一张图片，显示出当前的图片在对话框中，并可以通过走马灯的方式左右切换出其他图片，图片大小和对话框大小为自适应 #二、实现步骤</p>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>一、需求分析</h1><p>通过点击一组图片中的某一张图片，显示出当前的图片在对话框中，并可以通过走马灯的方式左右切换出其他图片，图片大小和对话框大小为自适应 #二、实现步骤</p>
 <h3>1、布局代码</h3>
 <pre><code class="language-html">&lt;!--图片略缩图展示--&gt;
 &lt;span class=&quot;tab-pic&quot; v-if=&quot;isTabContentShow&quot; v-for=&quot;data of tabledata&quot;&gt;

@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>搞懂前端页面性能监控 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>搞懂前端页面性能监控 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端性能优化</div><h1>搞懂前端页面性能监控</h1><h4>为什么要监控页面性能？</h4>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端性能优化 · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>搞懂前端页面性能监控</h1><h4>为什么要监控页面性能？</h4>
 <p>一个页面性能差的话会大大影响用户体验。用户打开页面等待的太久，可能会直接关掉页面，甚至就不再使用了，这种情况在移动端更加明显，移动端用户对页面响应延迟容忍度很低。
 虽然页面性能很重要，但是在实际使用中，页面性能差的情况并不少见。首先，在产品的迭代演进过程中，页面性能可能会被忽略，性能随着版本迭代而有所衰减；其次，性能优化是一项复杂而挑战的事情，需要明确的优化方向和具体的优化手段才能快速落地取效。
 所以我们需要一个性能监控系统，持续监控和预警页面性能的状况，并且在发现瓶颈的时候指导优化工作。</p>

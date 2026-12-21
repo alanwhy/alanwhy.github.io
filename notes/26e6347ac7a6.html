@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>requestAnimationFrame 执行机制探索 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>requestAnimationFrame 执行机制探索 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>requestAnimationFrame 执行机制探索</h1><p>[TOC]</p>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识 · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>requestAnimationFrame 执行机制探索</h1><p>[TOC]</p>
 <h3>什么是 requestAnimationFrame</h3>
 <p><code>window.requestAnimationFrame()</code> 告诉浏览器——你希望执行一个动画，并且要求浏览器在下次重绘之前调用指定的回调函数更新动画。</p>
 <p>该方法需要传入一个回调函数作为参数，该回调函数会在浏览器下一次重绘之前执行。根据以上 MDN 的定义，<code>requestAnimationFrame</code> 是浏览器提供的一个按帧对网页进行重绘的 API 。</p>

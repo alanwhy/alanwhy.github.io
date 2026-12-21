@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Async 函数是一块 语法糖 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>Async 函数是一块 语法糖 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>Async 函数是一块 语法糖</h1><p>原文链接：<a href="https://zhuanlan.zhihu.com/p/42649246">小哥哥小姐姐，来尝尝 Async 函数这块语法糖</a></p>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识 · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>Async 函数是一块 语法糖</h1><p>原文链接：<a href="https://zhuanlan.zhihu.com/p/42649246">小哥哥小姐姐，来尝尝 Async 函数这块语法糖</a></p>
 <p>ES7（ECMAScript 2016）推出了 Async 函数（<code>async/await</code>），实现了以顺序、同步代码的编写方式来控制异步流程，彻底解决了困扰 JavaScript 开发者的“回调地狱”问题。</p>
 <pre><code class="language-js">const result = [];
 // pseudo-code, ajax stand for an asynchronous request

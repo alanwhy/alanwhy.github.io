@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>前端基于 husky 通过 eslint 检测提交代码 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>前端基于 husky 通过 eslint 检测提交代码 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具</div><h1>前端基于 husky 通过 eslint 检测提交代码</h1><h4>配置代码风格</h4>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具 · <time datetime="2022-10-10T15:48:39+08:00" title="原博客首次提交 · 2022-10-10">2022-10-10</time></div><h1>前端基于 husky 通过 eslint 检测提交代码</h1><h4>配置代码风格</h4>
 <p><code>eslint</code> 配置代码风格、质量的校验，<code>prettier</code> 用于代码格式的校验，<code>lint-staged</code> 过滤文件</p>
 <p>首先明确一下，<code>Lint-staged</code> 仅仅是文件过滤器，不会帮你格式化任何东西，所以没有代码规则配置文件，需要自己配置一下，如：<code>.eslintrc</code>、<code>.stylelintrc</code> 等，然后在 <code>package.json</code> 中引入。</p>
 <p><code>eslint</code> 和 <code>prettier</code> 两者配合使用，即 使用 <code>prettier</code> 做格式化， <code>eslint</code> 做代码校验。</p>

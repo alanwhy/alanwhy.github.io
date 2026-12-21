@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Eslint 的实现原理 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>Eslint 的实现原理 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / 工程化</div><h1>Eslint 的实现原理</h1><h3>Linter</h3>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 工程化 · <time datetime="2022-07-09T16:18:24+08:00" title="原博客首次提交 · 2022-07-09">2022-07-09</time></div><h1>Eslint 的实现原理</h1><h3>Linter</h3>
 <p>Linter 是 eslint 最核心的类了，它提供了这几个 api：</p>
 <pre><code class="language-js">verify; // 检查
 verifyAndFix; // 检查并修复

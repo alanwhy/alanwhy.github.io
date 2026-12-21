@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>vue性能优化 续 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>vue性能优化 续 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>vue性能优化 续</h1><h4>v-for、v-if 不要一起使用</h4>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>vue性能优化 续</h1><h4>v-for、v-if 不要一起使用</h4>
 <p>（老生常谈的东西，主要是有个比较好的图片来解释）</p>
 <p><code>v-for</code>  的优先级其实是比 <code>v-if</code>  高的，所以当两个指令出现来一个 DOM 中，那么 <code>v-for</code>  渲染的当前列表，每一次都需要进行一次 <code>v-if</code>  的判断。而相应的列表也会重新变化，这个看起来是非常不合理的。因此当你需要进行同步指令的时候。尽量使用计算属性，先将 <code>v-if</code>  不需要的值先过滤掉。他看起像是下面这样的。</p>
 <pre><code class="language-javascript">// 计算属性

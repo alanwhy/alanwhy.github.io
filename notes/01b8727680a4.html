@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>01 前缀和 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>01 前缀和 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / 算法必修</div><h1>01 前缀和</h1><p>时间复杂度的优化：O(N) =&gt; O(1)</p>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 算法必修 · <time datetime="2026-01-06T16:43:59+08:00" title="原博客首次提交 · 2026-01-06">2026-01-06</time></div><h1>01 前缀和</h1><p>时间复杂度的优化：O(N) =&gt; O(1)</p>
 <p>简单来说就是针对调用频率很高的重复性求和类的操作，进行一次性的计算，把上下左右等方向的和或者积等提前算好维护起来，需要用的时候直接取值即可</p>
 <p><img src="../img/algorithm/1.jpeg" alt="图解" loading="lazy" referrerpolicy="no-referrer" /></p>
 <pre><code class="language-js">var NumArray = (nums) =&gt; {

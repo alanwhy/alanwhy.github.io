@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>转 JavaScript的观察者模式 Vue双向绑定原理 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>转 JavaScript的观察者模式 Vue双向绑定原理 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>转 JavaScript的观察者模式 Vue双向绑定原理</h1><p>关于 Vue 实现数据双向绑定的原理，请点击：<a href="https://www.jianshu.com/p/eed4c3a1cc81">Vue 实现数据双向绑定的原理</a>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>转 JavaScript的观察者模式 Vue双向绑定原理</h1><p>关于 Vue 实现数据双向绑定的原理，请点击：<a href="https://www.jianshu.com/p/eed4c3a1cc81">Vue 实现数据双向绑定的原理</a>
 原文链接：<a href="https://juejin.im/post/5bce9a35f265da0abd355715">JavaScript 设计模式之观察者模式</a> ##什么是观察者模式？</p>
 <blockquote>
 <p>**观察者模式（Observer）**通常又被称为 <strong>发布-订阅者模式</strong> 或 <strong>消息机制</strong>，它定义了对象间的一种一对多的依赖关系，只要当一个对象的状态发生改变时，所有依赖于它的对象都得到通知并被自动更新，解决了主体对象与观察者之间功能的耦合，即一个对象状态改变给其他对象通知的问题。</p>

@@ -1,8 +1,8 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>JavaScript 的 this 原理是什么 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<title>JavaScript 的 this 原理是什么 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>JavaScript 的 this 原理是什么</h1><h3>场景 1：全局环境下的 this</h3>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识 · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>JavaScript 的 this 原理是什么</h1><h3>场景 1：全局环境下的 this</h3>
 <p>这种情况相对简单直接，函数在浏览器全局环境中被简单调用，非严格模式下 <code>this</code> 指向 <code>window</code>; 在 <code>use strict</code> 指明严格模式的情况下就是 <code>undefined</code>:</p>
 <pre><code class="language-js">function f1() {
   console.log(this);
