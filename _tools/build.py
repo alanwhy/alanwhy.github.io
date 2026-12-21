@@ -51,10 +51,13 @@ for f in files:
    key='src' if t.type=='image' else 'href'
    v=t.attrGet(key)
    if key=='src':t.attrSet('loading','lazy');t.attrSet('referrerpolicy','no-referrer')
+   if v:
+    v=re.sub(r'^https?://(?:raw.githubusercontent.com/alanwhy/blog/(?:main|master)|github.com/alanwhy/blog/(?:raw|blob)/(?:main|master))/img/', '/img/',v)
    if not v or re.match(r'^(?:[a-zA-Z]+:|//|#)',v):continue
    target=urljoin('/doc/'+quote(str(path)),v)
    dest=P(unquote(target.split('#')[0]).removeprefix('/doc/'))
-   if (src/dest).is_file() and dest.suffix=='.md':v=slug(dest)
+   if target.startswith('/img/') and P(unquote(target[1:])).is_file():v='..'+target
+   elif (src/dest).is_file() and dest.suffix=='.md':v=slug(dest)
    elif (P('media')/dest).is_file():v='../media/'+quote(str(dest))
    else:v='https://'+('raw.githubusercontent.com/alanwhy/blog/main' if key=='src' else 'github.com/alanwhy/blog/blob/main')+target
    t.attrSet(key,v)
@@ -66,13 +69,13 @@ for f in files:
  rows.append(f'<a class="row" href="./notes/{name}"><span>{title}</span> <span class="tag">{cat}</span></a>')
 items='\n'.join(rows)
 options=''.join(f'<option>{c}</option>' for c in sorted(topics))
-home=f'''<section class="intro"><h1>Alan Wu<i></i></h1><p>前端开发者，做 WebGIS。这里记录地图、代码和踩过的坑。</p>{mesh()}</section>
+home=f'''<section class="intro"><h1>Alan Wu<i></i></h1><p>前端开发者 / WebGIS · 记录地图渲染与前端工程实践。</p>{mesh()}</section>
 <section id="notes"><div class="bar"><h2>文章<span class="count" aria-live="polite">{len(rows)}</span></h2>
 <label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" aria-label="搜索文章标题或主题" placeholder="搜索文章"><kbd>/</kbd></label>
 <select aria-label="筛选主题"><option value="">全部主题</option>{options}</select></div>
 {items}
 <p id="empty" hidden>没有匹配的文章，按 Esc 清空筛选。</p><button hidden></button></section>
-<section id="projects"><h2>项目</h2><div class="links"><a href="./english-journal/">英语手账</a><a href="./english-writing/">英语二写作复习册</a></div></section><script src="./notes.js"></script>'''
+<section id="projects"><h2>项目</h2><div class="links"><a href="./lab/">Three.js 实验室</a><a href="./english-journal/">英语手账</a><a href="./english-writing/">英语二写作复习册</a></div></section><script src="./notes.js"></script>'''
 assert len(set(re.findall(r'href="./notes/(.*?)"',items)))==len(rows)
 assert all(P(d,'index.html').exists() for d in ['english-journal','english-writing'])
 P('index.html').write_text(page('前端与 WebGIS 手记',home))
