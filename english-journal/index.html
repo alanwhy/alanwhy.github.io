@@ -161,8 +161,12 @@ const counts=days.map(i=>data.filter(d=>d.id.startsWith(key(i))).reduce((s,d)=>s
 $('total').textContent='共答 '+counts.reduce((a,b)=>a+b,0)+' 题';
 $('week').innerHTML=days.map((i,j)=>'<button data-day="'+date(i)+'" aria-label="'+date(i)+' 已答 '+counts[j]+' 题，筛选当天课程"><b>'+counts[j]+'</b><i><span style="height:'+100*counts[j]/Math.max(1,...counts)+'%"></span></i>'+(i?date(i).slice(5).replace('-','/'):'今天')+'</button>').join('');
 let limit=20,view='home',selected=[];
+function referenceAnswer(d,i){
+ const answer=Array.isArray(d.referenceAnswers)?d.referenceAnswers[i]:null;
+ return typeof answer==='string'&&answer.trim()?'<aside><small>参考答案</small>\n'+esc(answer)+'</aside>':'';
+}
 function body(d,only){
-return (d.skip?'<aside>跳过记录 · '+esc(d.skip)+'</aside>':'')+'<p>'+esc(d.material)+'</p><ol>'+d.questions.map((x,i)=>only&&!d.errors.includes(i+1)?'':'<li value="'+(i+1)+'">'+esc(x)+d.attempts.filter(a=>a.n===i+1).map(a=>'<aside class="'+(a.result==='错'?'wrong':'')+'"><small>'+'第 '+a.n+' 题'+'　'+esc(a.result)+'</small>\n'+esc(a.answer)+'\n'+esc(a.feedback)+'</aside>').join('')+'</li>').join('')+'</ol>';
+return (d.skip?'<aside>跳过记录 · '+esc(d.skip)+'</aside>':'')+'<p>'+esc(d.material)+'</p><ol>'+d.questions.map((x,i)=>only&&!d.errors.includes(i+1)?'':'<li value="'+(i+1)+'">'+esc(x)+d.attempts.filter(a=>a.n===i+1).map(a=>'<aside class="'+(a.result==='错'?'wrong':'')+'"><small>'+'第 '+a.n+' 题'+'　'+esc(a.result)+'</small>\n'+esc(a.answer)+'\n'+esc(a.feedback)+'</aside>').join('')+referenceAnswer(d,i)+'</li>').join('')+'</ol>';
 }
 function render(){
 const f=$('filter').value,q=$('query').value.trim().toLowerCase(),day=$('day').value.replaceAll('-',''),only=f==='待纠错';
@@ -185,7 +189,13 @@ $('reset').onclick=()=>show(view);
 $('more').onclick=()=>{limit+=20;render()};
 $('week').onclick=e=>{const btn=e.target.closest('button');if(btn)show('all',btn.dataset.day)};
 $('go').onclick=()=>{show('all');limit=Math.max(20,selected.indexOf(current)+1);render();const row=$('lesson'+current.id);row.open=true;row.querySelector('summary').focus();row.scrollIntoView({block:'start'})};
-show('home');return data.length;
+show('home');
+const anchor=location.hash.slice(1);
+if(/^lesson\d{8}-\d{2}$/.test(anchor)){
+ const row=$(anchor);
+ if(row){row.open=true;requestAnimationFrame(()=>row.scrollIntoView({block:'start'}));}
+}
+return data.length;
 }
 el('reload').onclick=refresh;
 refresh();
