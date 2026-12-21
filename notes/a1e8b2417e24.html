@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端基于 husky 通过 eslint 检测提交代码 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具</div><h1>前端基于 husky 通过 eslint 检测提交代码</h1><h4>配置代码风格</h4>
+<p><code>eslint</code> 配置代码风格、质量的校验，<code>prettier</code> 用于代码格式的校验，<code>lint-staged</code> 过滤文件</p>
+<p>首先明确一下，<code>Lint-staged</code> 仅仅是文件过滤器，不会帮你格式化任何东西，所以没有代码规则配置文件，需要自己配置一下，如：<code>.eslintrc</code>、<code>.stylelintrc</code> 等，然后在 <code>package.json</code> 中引入。</p>
+<p><code>eslint</code> 和 <code>prettier</code> 两者配合使用，即 使用 <code>prettier</code> 做格式化， <code>eslint</code> 做代码校验。</p>
+<p>第一，<code>ESLint</code> 推出 <code>--fix</code> 参数前，ESLint 并没有自动格式化代码的功能，而 <code>Prettier</code> 可以自动格式化代码。</p>
+<p>第二，虽然 <code>ESLint</code> 也可以校验代码格式，但 <code>Prettier</code> 更擅长。
+所以还需要 <code>eslint-config-prettier</code>,<code>eslint-plugin-prettier</code> 加强两者的配合</p>
+<p><code>eslint-plugin-prettier</code>  是一个 <code>ESLint</code> 插件， 由 <code>Prettier</code> 生态提供，用于报告错误给 <code>ESLint</code></p>
+<p><code>eslint-config-prettier</code> 的作用是使用 <code>Prettier</code> 默认推荐配置，并且关闭 <code>eslint</code> 自身的格式化功能，防止  <code>Prettier</code>  和  <code>ESLint</code>  的自动格式化冲突</p>
+<p>安装所需的 NPM 包</p>
+<pre><code class="language-bash">npm i eslint prettier lint-staged eslint-plugin-prettier eslint-config-prettier
+</code></pre>
+<p>常用的配置 <code>.prettier.js</code></p>
+<pre><code class="language-js">module.exports = {
+  printWidth: 120, // 换行字符串阈值
+  tabWidth: 2, // 设置工具每一个水平缩进的空格数
+  useTabs: false,
+  semi: false, // 句末是否加分号
+  vueIndentScriptAndStyle: true,
+  singleQuote: true, // 用单引号
+  trailingComma: &quot;none&quot;, // 最后一个对象元素加逗号
+  bracketSpacing: true, // 对象，数组加空格
+  jsxBracketSameLine: true, // jsx &gt; 是否另起一行
+  arrowParens: &quot;always&quot;, // (x) =&gt; {} 是否要有小括号
+  requirePragma: false, // 不需要写文件开头的 @prettier
+  insertPragma: false, // 不需要自动在文件开头插入 @prettier
+};
+</code></pre>
+<p><code>.eslintrc.js</code> 建议采用自己的项目配置</p>
+<pre><code class="language-js">module.exports = {
+  root: true,
+  env: {
+    browser: true,
+    node: true,
+    es6: true,
+  },
+  extends: [&quot;prettier&quot;, &quot;plugin:prettier/recommended&quot;],
+  rules: { ...yourselfConfig },
+};
+</code></pre>
+<h4>自动配置 husky</h4>
+<pre><code class="language-bash">yarn add husky --dev   # must install
+npm install husky --save-dev
+
+npx husky-init install # npm
+npx husky-init # Yarn 1
+yarn dlx husky-init # Yarn 2+
+pnpm dlx husky-init # pnpm
+</code></pre>
+<p>它将设置 <code>husky</code>，修改<code>package.json</code>并创建一个<code>pre-commit</code>您可以编辑的示例挂钩。默认情况下，它将<code>npm test</code>在您提交时运行。</p>
+<p>把示例 <code>npm test</code> 修改成 <code>yarn lint-staged</code> 或者 您自己定义的命令</p>
+<p>在 <code>package.json</code> 中添加 <code>lint-staged</code> 命令</p>
+<pre><code class="language-json">&quot;lint-staged&quot;: &quot;lint-staged --allow-empty&quot;,
+&quot;lint-staged:js&quot;: &quot;eslint --ext .js,.jsx,.ts,.tsx &quot;,
+&quot;lint-staged&quot;: {
+    &quot;**/*.{js,jsx,ts,tsx}&quot;: &quot;yarn run lint-staged:js&quot;,
+    &quot;**/*.{js,jsx,tsx,ts,less,md,json}&quot;: [
+      &quot;prettier --write&quot;
+    ]
+  },
+</code></pre>
+<p>在 <code>git commit</code> 的时候，就会触发 <code>.husky/pre-commit</code> 文件下 的命令行 <code>yarn lint-staged</code> 或者 您自己定义的命令</p>
+<p>在检查代码成功的时候会自动格式化代码然后帮您提交，如果检测到错误就会停止提交并告知错误行，及时改正后可以再次提交</p>
+<p>当我 <code>git commit</code> 时，它会自动检测到不符合规范的代码，如果无法自主修复 则会抛出错误文件给您！</p>
+<p>在此之前，配置好 <code>eslint</code> 和 <code>prettier</code> 是有必要的~</p>
+<p>原文：<a href="https://juejin.cn/post/7137158040565841951">前端基于 husky 通过 eslint 检测提交代码</a></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/%E5%89%8D%E7%AB%AF%E5%9F%BA%E4%BA%8Ehusky%E9%80%9A%E8%BF%87eslint%E6%A3%80%E6%B5%8B%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

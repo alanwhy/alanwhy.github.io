@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q72 为什么普通 for 循环的性能远远高于 forEach 的性能 请解释其中的原因 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q72 为什么普通 for 循环的性能远远高于 forEach 的性能 请解释其中的原因</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/118">为什么普通 <code>for</code> 循环的性能远远高于 <code>forEach</code> 的性能，请解释其中的原因。</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<ul>
+<li>for 循环没有任何额外的函数调用栈和上下文；</li>
+<li>forEach 函数签名实际上是<code>array.forEach(function(currentValue, index, arr), thisValue)</code></li>
+</ul>
+<p>它不是普通的 <code>for</code> 循环的语法糖，还有诸多参数和上下文需要在执行的时候考虑进来，这里可能拖慢性能；</p>
+<p>我之前用浏览器的做的实验，现在改为 node 发现了不一样的结果</p>
+<pre><code class="language-js">let arrs = new Array(100000);
+
+console.time(&quot;for&quot;);
+for (let i = 0; i &lt; arrs.length; i++) {}
+console.timeEnd(&quot;for&quot;);
+
+console.time(&quot;forEach&quot;);
+arrs.forEach((arr) =&gt; {});
+console.timeEnd(&quot;forEach&quot;);
+</code></pre>
+<ul>
+<li>for: 2.263ms</li>
+<li>forEach: 0.254ms</li>
+</ul>
+<p>在 10 万这个级别下， forEach 的性能是 for 的十倍</p>
+<ul>
+<li>for: 2.263ms</li>
+<li>forEach: 0.254ms</li>
+</ul>
+<p>在 100 万这个量级下， forEach 的性能是和 for 的一致</p>
+<ul>
+<li>for: 2.844ms</li>
+<li>forEach: 2.652ms</li>
+</ul>
+<p>在 1000 万级以上的量级上 ， forEach 的性能远远低于 for 的性能</p>
+<ul>
+<li>for: 8.422ms</li>
+<li>forEach: 30.328m</li>
+</ul>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q72-%E4%B8%BA%E4%BB%80%E4%B9%88%E6%99%AE%E9%80%9A-for-%E5%BE%AA%E7%8E%AF%E7%9A%84%E6%80%A7%E8%83%BD%E8%BF%9C%E8%BF%9C%E9%AB%98%E4%BA%8E-forEach-%E7%9A%84%E6%80%A7%E8%83%BD-%E8%AF%B7%E8%A7%A3%E9%87%8A%E5%85%B6%E4%B8%AD%E7%9A%84%E5%8E%9F%E5%9B%A0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

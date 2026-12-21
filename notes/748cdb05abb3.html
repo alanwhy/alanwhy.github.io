@@ -1,0 +1,89 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q88 实现 convert 方法 把原始 list 转换成树形结构 要求尽可能降低时间复杂度 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q88 实现 convert 方法 把原始 list 转换成树形结构 要求尽可能降低时间复杂度</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/139">实现 convert 方法，把原始 list 转换成树形结构，要求尽可能降低时间复杂度</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<h6>题目</h6>
+<p>以下数据结构中，id 代表部门编号，name 是部门名称，parentId 是父部门编号，为 0 代表一级部门，现在要求实现一个 convert 方法，把原始 list 转换成树形结构，parentId 为多少就挂载在该 id 的属性 children 数组下，结构如下：</p>
+<pre><code class="language-js">// 原始 list 如下
+let list =[
+    {id:1,name:'部门A',parentId:0},
+    {id:2,name:'部门B',parentId:0},
+    {id:3,name:'部门C',parentId:1},
+    {id:4,name:'部门D',parentId:1},
+    {id:5,name:'部门E',parentId:2},
+    {id:6,name:'部门F',parentId:3},
+    {id:7,name:'部门G',parentId:2},
+    {id:8,name:'部门H',parentId:4}
+];
+const result = convert(list, ...);
+
+// 转换后的结果如下
+let result = [
+    {
+      id: 1,
+      name: '部门A',
+      parentId: 0,
+      children: [
+        {
+          id: 3,
+          name: '部门C',
+          parentId: 1,
+          children: [
+            {
+              id: 6,
+              name: '部门F',
+              parentId: 3
+            }, {
+              id: 16,
+              name: '部门L',
+              parentId: 3
+            }
+          ]
+        },
+        {
+          id: 4,
+          name: '部门D',
+          parentId: 1,
+          children: [
+            {
+              id: 8,
+              name: '部门H',
+              parentId: 4
+            }
+          ]
+        }
+      ]
+    },
+  ···
+];
+</code></pre>
+<h6>回答</h6>
+<pre><code class="language-js">// 时间复杂度O(n)
+function convert(list) {
+  const res = [];
+  const map = list.reduce((res, v) =&gt; ((res[v.id] = v), res), {});
+  for (const item of list) {
+    if (item.parentId === 0) {
+      res.push(item);
+      continue;
+    }
+    if (item.parentId in map) {
+      const parent = map[item.parentId];
+      parent.children = parent.children || [];
+      parent.children.push(item);
+    }
+  }
+  return res;
+}
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q88-%E5%AE%9E%E7%8E%B0-convert-%E6%96%B9%E6%B3%95-%E6%8A%8A%E5%8E%9F%E5%A7%8B-list-%E8%BD%AC%E6%8D%A2%E6%88%90%E6%A0%91%E5%BD%A2%E7%BB%93%E6%9E%84-%E8%A6%81%E6%B1%82%E5%B0%BD%E5%8F%AF%E8%83%BD%E9%99%8D%E4%BD%8E%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

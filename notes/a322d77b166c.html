@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q78 Vue 的父组件和子组件生命周期钩子执行顺序是什么 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q78 Vue 的父组件和子组件生命周期钩子执行顺序是什么</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/128">Vue 的父组件和子组件生命周期钩子执行顺序是什么</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<ul>
+<li>父组建： beforeCreate -&gt; created -&gt; beforeMount</li>
+<li>子组件： -&gt; beforeCreate -&gt; created -&gt; beforeMount -&gt; mounted</li>
+<li>父组件： -&gt; mounted</li>
+<li>总结：从外到内，再从内到外</li>
+</ul>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q78-Vue-%E7%9A%84%E7%88%B6%E7%BB%84%E4%BB%B6%E5%92%8C%E5%AD%90%E7%BB%84%E4%BB%B6%E7%94%9F%E5%91%BD%E5%91%A8%E6%9C%9F%E9%92%A9%E5%AD%90%E6%89%A7%E8%A1%8C%E9%A1%BA%E5%BA%8F%E6%98%AF%E4%BB%80%E4%B9%88.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>对于WFS服务封装的SGSSFS服务查询参数说明 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / SuperMap</div><h1>对于WFS服务封装的SGSSFS服务查询参数说明</h1><pre><code class="language-js">$.ajax({
+  type: &quot;GET&quot;,
+  // httpproxy.jsp解决跨域问题
+  url:
+    &quot;./httpproxy.jsp?url=&quot; + &quot;http://127.0.0.1:8080/dfc/services/sgssfs/2429&quot;, // 此处为DM保存原始地址
+  // mule代理地址（需要解决跨域问题）
+  // http://127.0.0.1:8081/geoesb/proxy/d8bf2c050e3d4428800004f7a4868f01/886e60bb7e014f22a707de23e6f6505d
+  data: {
+    request: &quot;GETFEATURE&quot;, // wfs服务和sfs必须的请求参数方式，即获取图层 必要参数
+    filter: &quot;SMID &gt; 0&quot;, // 过滤器 将字段中SMID&gt;0（即全部数据）查询出来 必要参数
+    page: 1, // 分页参数
+    rp: 10, // 分页参数 每一页展示的条数
+  },
+  success: function (res) {
+    console.log(&quot;success&quot;);
+  },
+});
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/SuperMap/%E5%AF%B9%E4%BA%8EWFS%E6%9C%8D%E5%8A%A1%E5%B0%81%E8%A3%85%E7%9A%84SGSSFS%E6%9C%8D%E5%8A%A1%E6%9F%A5%E8%AF%A2%E5%8F%82%E6%95%B0%E8%AF%B4%E6%98%8E.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

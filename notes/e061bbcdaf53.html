@@ -1,0 +1,35 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端性能优化大纲 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端性能优化</div><h1>前端性能优化大纲</h1><h3>性能指标</h3>
+<p>FP (First Paint) 首次绘制
+FCP (First Contentful Paint) 首次内容绘制
+FMP（First Meaningful Paint）首次绘制页面主要内容
+LCP (Largest Contentful Paint) 最大内容渲染
+TTI (Time to Interactive) 可交互时间
+DCL (DomContentloaded)
+L（load)
+performance.now()</p>
+<h3>加载时优化</h3>
+<ul>
+<li>网络：DNS 优化，减少 HTTP 请求，减少重定向，使用 HTTP2，CDN，Gzip，设置缓存(三级)，</li>
+<li>加载：延迟（async），异步（defer），预加载（preload，prefetch），懒加载（IntersectionObserver），CSS 放头部，JS 放尾部，骨架屏，动态 Polyfill</li>
+<li>图片：预加载，懒加载，iconfont，webp 嗅探</li>
+<li>webpack：base64，压缩，Tree shaking，动态 Import，拆包 chunk，Dll<a href="https://blog.flqin.com/385.html">1</a></li>
+<li>服务端渲染（SSR），客户端预渲染（Prerendering）</li>
+<li>数据预取，包括接口数据，和加载详情页图片</li>
+</ul>
+<h3>运行时优化</h3>
+<ul>
+<li>减少回流重绘<a href="https://blog.flqin.com/336.html">2</a></li>
+<li>变量保存属性，使用事件委托，节流，防抖</li>
+<li>减少组件层级，首页不加载不可视组件</li>
+<li>Web Workers</li>
+<li>合并接口请求</li>
+<li>避免页面卡顿 (16ms 内完成操作并渲染）requestAnimationFrame，requestIdleCallback，IntersectionObserver，MutationObserver，ResizeObserver，PostMessage。</li>
+</ul>
+<blockquote>
+<p>原文链接：<a href="https://blog.flqin.com/410.html">前端性能优化大纲</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96/%E5%89%8D%E7%AB%AF%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96%E5%A4%A7%E7%BA%B2.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

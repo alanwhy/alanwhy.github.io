@@ -1,0 +1,29 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>下载页面上的所有图片 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>下载页面上的所有图片</h1><p>这个技巧并不限定于任何浏览器，只要可以执行 JavaScript，就可以在任何地方运行。如果要下载网页上的所有图片，可以打开 <code>Devtools</code> 工具，粘贴以下代码，然后按 <code>Enter</code></p>
+<pre><code class="language-js">$$(&quot;img&quot;).forEach(async (img) =&gt; {
+  try {
+    const src = img.src;
+    // Fetch the image as a blob.
+    const fetchResponse = await fetch(src);
+    const blob = await fetchResponse.blob();
+    const mimeType = blob.type;
+    // Figure out a name for it from the src and the mime-type.
+    const start = src.lastIndexOf(&quot;/&quot;) + 1;
+    const end = src.indexOf(&quot;.&quot;, start);
+    let name = src.substring(start, end === -1 ? undefined : end);
+    name = name.replace(/[^a-zA-Z0-9]+/g, &quot;-&quot;);
+    name += &quot;.&quot; + mimeType.substring(mimeType.lastIndexOf(&quot;/&quot;) + 1);
+    // Download the blob using a &lt;a&gt; element.
+    const a = document.createElement(&quot;a&quot;);
+    a.setAttribute(&quot;href&quot;, URL.createObjectURL(blob));
+    a.setAttribute(&quot;download&quot;, name);
+    a.click();
+  } catch (e) {}
+});
+</code></pre>
+<p>注意 ：有的网页会下载失败，可能是网页上的 CSP 策略阻止了。</p>
+<p>如果你可能经常会用到这个功能，可以把它粘贴到 <code>Sources</code> 下的 <code>Snoppets</code> 下：</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E4%B8%8B%E8%BD%BD%E9%A1%B5%E9%9D%A2%E4%B8%8A%E7%9A%84%E6%89%80%E6%9C%89%E5%9B%BE%E7%89%87.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

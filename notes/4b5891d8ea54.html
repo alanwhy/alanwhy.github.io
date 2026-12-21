@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q11 将多维数组扁平化后去重 最终得到一个升序的新数组 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q11 将多维数组扁平化后去重 最终得到一个升序的新数组</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/8">将数组扁平化并去除其中重复数据，最终得到一个升序且不重复的数组</a></p>
+</blockquote>
+<h4>正文回答</h4>
+<h5>考点</h5>
+<p>数组扁平、去重、升序排列</p>
+<h5>几种解决思路</h5>
+<pre><code class="language-js">Array.from(new Set(arr.flat(Infinity))).sort((a, b) =&gt; {
+  return a - b;
+});
+</code></pre>
+<pre><code class="language-js">// 此方法没有解决重复
+arr
+  .toString()
+  .split(&quot;,&quot;)
+  .sort((a, b) =&gt; {
+    return a - b;
+  })
+  .map(Number);
+</code></pre>
+<pre><code class="language-js">// 扁平化
+Array.prototype.flat = function () {
+  return [].concat(
+    ...this.map((item) =&gt; (Array.isArray(item) ? item.flat() : [item]))
+  );
+};
+
+// 去重
+Array.prototype.unique = function () {
+  return [...new Set(this)];
+};
+
+// 排序
+const sort = (a, b) =&gt; a - b;
+</code></pre>
+<pre><code class="language-js">var old_arr = [
+  [1, 2, 2],
+  [3, 4, 5, 5],
+  [6, 7, 8, 9, [11, 12, [12, 13, [14]]]],
+  10,
+];
+
+// 数组拍平
+var level_arr = old_arr.flat(4);
+
+//数组去重
+var Distinct = Array.from(new Set(level_arr));
+
+// 排序
+var sort = Distinct.sort((a, b) =&gt; a - b);
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q11-%E5%B0%86%E5%A4%9A%E7%BB%B4%E6%95%B0%E7%BB%84%E6%89%81%E5%B9%B3%E5%8C%96%E5%90%8E%E5%8E%BB%E9%87%8D-%E6%9C%80%E7%BB%88%E5%BE%97%E5%88%B0%E4%B8%80%E4%B8%AA%E5%8D%87%E5%BA%8F%E7%9A%84%E6%96%B0%E6%95%B0%E7%BB%84.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

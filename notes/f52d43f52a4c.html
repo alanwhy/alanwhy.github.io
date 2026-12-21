@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>element ui修改表头及每行的样式 不使用border属性 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>element ui修改表头及每行的样式 不使用border属性</h1><p>标签代码：</p>
+<pre><code class="language-html">&lt;el-table :data=&quot;tabledata&quot; :header-cell-style=&quot;rowClass&quot; :cell-style=&quot;cellStyle&quot; height=&quot;13.65em&quot;&gt;
+  &lt;el-table-column prop=&quot;level&quot; label=&quot;级别&quot;&gt;&lt;/el-table-column&gt;
+  &lt;el-table-column prop=&quot;name&quot; label=&quot;景点名称&quot;&gt;&lt;/el-table-column&gt;
+  &lt;el-table-column prop=&quot;address&quot; label=&quot;地址&quot;&gt;&lt;/el-table-column&gt;
+  &lt;el-table-column prop=&quot;introduction&quot; label=&quot;简介&quot;&gt;&lt;/el-table-column&gt;
+&lt;/el-table&gt;
+</code></pre>
+<p>通过 methods 中的方法返回样式：</p>
+<pre><code class="language-js">  methods: {
+    rowClass() {
+      return 'background: #fff;color: #909399;font-weight: 600;border-right: 1px solid #ebeef5'
+    },
+    cellStyle() {
+      return 'border-right: 1px solid #ebeef5'
+    }
+  }
+</code></pre>
+<p>样式效果图：
+<img src="https://upload-images.jianshu.io/upload_images/12877063-1943e3655e117bbf.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="样式效果图.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/element-ui%E4%BF%AE%E6%94%B9%E8%A1%A8%E5%A4%B4%E5%8F%8A%E6%AF%8F%E8%A1%8C%E7%9A%84%E6%A0%B7%E5%BC%8F-%E4%B8%8D%E4%BD%BF%E7%94%A8border%E5%B1%9E%E6%80%A7.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

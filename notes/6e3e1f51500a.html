@@ -1,0 +1,897 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端基础知识 示例代码 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web基础知识</div><h1>前端基础知识 示例代码</h1><p>2.0 链接：<a href="https://www.jianshu.com/p/e37281affe87">前端基础知识-示例代码 2.0</a></p>
+<p>###1、ajax</p>
+<pre><code>var xhr = new XMLHttpRequest(); // 声明一个请求对象
+
+// 前端设置是否带cookie
+xhr.withCredentials = true;
+
+xhr.open('GET', 'xxxx');
+//xhr.open('post', 'http://www.domain2.com:8080/login', true);
+
+// 如何设置请求头? xhr.setRequestHeader(header, value);
+xhr.setRequestHeader('Content-Type', 'application/json');
+
+xhr.onreadystatechange = function(){
+    if(xhr.readyState === 4){  // readyState 4 代表已向服务器发送请求
+        if(xhr.status === 200){ // status 200 代表服务器返回成功
+            console.log(xhr.responseText); // 这是返回的文本
+        } else{
+            console.log(&quot;Error: &quot;+ xhr.status); // 连接失败的时候抛出错误
+        }
+    }
+}
+
+xhr.send(null);
+//xhr.send('user=admin');
+// get方法 send null(亦或者不传,则直接是传递 header) ,post 的 send 则是传递值
+</code></pre>
+<p>###2、jsonp
+#####a、原生实现方式</p>
+<pre><code> &lt;script&gt;
+    var script = document.createElement('script');
+    script.type = 'text/javascript';
+
+    // 传参并指定回调执行函数为onBack
+    script.src = 'http://www.domain2.com:8080/login?user=admin&amp;callback=onBack';
+    document.head.appendChild(script);
+
+    // 回调执行函数
+    function onBack(res) {
+        alert(JSON.stringify(res));
+    }
+ &lt;/script&gt;
+</code></pre>
+<p>#####b、jquery ajax：</p>
+<pre><code>$.ajax({
+    url: 'http://www.domain2.com:8080/login',
+    type: 'get',
+    dataType: 'jsonp',  // 请求方式为jsonp
+    jsonpCallback: &quot;onBack&quot;,    // 自定义回调函数名
+    data: {}
+});
+</code></pre>
+<p>#####c、vue.js</p>
+<pre><code>this.$http.jsonp('http://www.domain2.com:8080/login', {
+    params: {},
+    jsonp: 'onBack'
+}).then((res) =&gt; {
+    console.log(res);
+})
+</code></pre>
+<p>#####d、npm 包 jsonp</p>
+<pre><code>npm install jsonp --save
+</code></pre>
+<pre><code>import originJSONP from 'jsonp'   //引入jsonp
+
+//进行封装并export
+export default function jsonp(url,data,option) {
+    url += (url.indexOf('?')&lt;0? '?' : '&amp;')+param(data)
+
+    return new Promise((resolve,reject)=&gt;{
+        originJSONP(url,option,(err,data)=&gt;{
+            if(!err){
+                resolve(data)
+            }else{
+                reject(err)
+            }
+        })
+    })
+}
+
+//对data进行处理，并encodeURIComponent()进行转码。
+function param(data) {
+    let url = ''
+    for(var k in data) {
+          let value = data[k] !== undefined? data[k] : ''
+          url += '&amp;' + k + '=' + encodeURIComponent(value)
+    }
+    return url ? url.substring(1) : ''
+}
+</code></pre>
+<p>###3、实现一个简单的 Promise
+promise 对象的调用</p>
+<pre><code>let p =new Promise(function(resolve, reject){
+    if(/* 异步操作成功 */){
+        resolve(data)
+    }else{
+        reject(err)
+    }
+})
+</code></pre>
+<pre><code>p.then((res)=&gt;{
+  console.log(res)
+},(err)=&gt;{
+  console.log(err)
+})
+</code></pre>
+<p>实现一个简单的 promise</p>
+<pre><code>function Promise(fn){
+  var status = 'pending'
+  function successNotify(){
+      status = 'fulfilled'//状态变为fulfilled
+      toDoThen.apply(undefined, arguments)//执行回调
+  }
+  function failNotify(){
+      status = 'rejected'//状态变为rejected
+      toDoThen.apply(undefined, arguments)//执行回调
+  }
+  function toDoThen(){
+      setTimeout(()=&gt;{ // 保证回调是异步执行的
+          if(status === 'fulfilled'){
+              for(let i =0; i&lt; successArray.length;i ++)    {
+                  successArray[i].apply(undefined, arguments)//执行then里面的回掉函数
+              }
+          }else if(status === 'rejected'){
+              for(let i =0; i&lt; failArray.length;i ++)    {
+                  failArray[i].apply(undefined, arguments)//执行then里面的回掉函数
+              }
+          }
+      })
+  }
+  var successArray = []
+  var failArray = []
+  fn.call(undefined, successNotify, failNotify)
+  return {
+      then: function(successFn, failFn){
+          successArray.push(successFn)
+          failArray.push(failFn)
+          return undefined // 此处应该返回一个Promise
+      }
+  }
+}
+</code></pre>
+<p>Promise 中的 resolve 和 reject 用于改变 Promise 的状态和传参，then 中的参数必须是作为回调执行的函数。因此，当 Promise 改变状态之后会调用回调函数，根据状态的不同选择需要执行的回调函数。</p>
+<p>示例 2：</p>
+<pre><code>const PENDING = &quot;pending&quot;; //等待
+const FULFILLED = &quot;fulfilled&quot;; //已完成
+const REJECTED = &quot;rejected&quot;; // 已拒绝
+
+function Promise(executor) {
+    let self = this;
+    self.status = PENDING;
+
+    self.value;
+    self.reason;
+
+
+    function resolve(value) {
+        if (self.status === PENDING) {
+            self.status = FULFILLED;
+            self.value = value;
+        }
+    }
+
+    function reject(reason) {
+        if (self.status === PENDING) {
+            self.status = REJECTED;
+            self.reason = reason;
+        }
+    }
+    try { // 规范提到，执行器抛异常会reject
+        executor(resolve, reject);
+    } catch(e) {
+        reject(e)
+    }
+}
+// then方法实现
+Promise.prototype.then = function (onFulfilled, onRjected) {
+    let self = this;
+    /**
+     * onFulfilled 和 onRejected 都是可选参数。
+     * 如果 onFulfilled 不是函数，其必须被忽略
+     * 如果 onRejected 不是函数，其必须被忽略
+     */
+    onFulfilled = typeof onFulfilled === 'function' ? onFulfilled : function(value) {
+        return value;
+    };
+    onRjected = typeof onRjected === 'function' ? onRjected : function(reason) {
+        throw reason;
+    }
+
+    if (self.status === FULFILLED) {
+        onFulfilled(self.value);
+    }
+    if (self.status === REJECTED) {
+        onRjected(self.reason);
+    }
+}
+</code></pre>
+<p>###4、闭包</p>
+<pre><code>var fn = function() {
+    var divs = document.querySelectorAll('div');
+    for (var i = 0; i &lt; 3; i++) {
+        divs[i].onclick = (function(i) {
+            return function() {
+                    alert(i);
+            };
+        })(i);
+    }
+};
+fn();
+</code></pre>
+<p>或者</p>
+<pre><code>var fn = function() {
+    var divs = document.querySelectorAll('div');
+    for (var i = 0; i &lt; 3; i++) {
+        (function(i) {
+            divs[i].onclick = function() {
+                    alert(i);
+            };
+        })(i);
+    }
+};
+fn();
+</code></pre>
+<pre><code>for (var i = 0; i &lt; 3; i++) {
+    setTimeout((function(i) {
+        return function() {
+            console.log(i);
+        };
+    })(i), 0);
+    console.log(i);
+}
+</code></pre>
+<p>###5、事件处理</p>
+<blockquote>
+<p>事件代理（Event Delegation），又称之为事件委托。是 JavaScript 中常用绑定事件的常用技巧。“事件代理”即是把原本需要绑定的事件委托给父元素，让父元素担当事件监听的职务。事件代理的原理是 DOM 元素的事件冒泡。</p>
+</blockquote>
+<ul>
+<li>减少事件注册,节省内存占用,提高性能</li>
+<li>可以实现当新增子对象时无需再次对其绑定</li>
+</ul>
+<pre><code>  &lt;div class=&quot;wrap&quot; id=&quot;wrap&quot;&gt;
+    &lt;div class=&quot;btn&quot; data-type=&quot;btn&quot; data-feat=&quot;add&quot;&gt;添加&lt;/div&gt;
+    &lt;div class=&quot;btn&quot; data-type=&quot;btn&quot; data-feat=&quot;delete&quot;&gt;绘画&lt;/div&gt;
+    &lt;div class=&quot;btn&quot; data-type=&quot;btn&quot; data-feat=&quot;delete&quot;&gt;散步&lt;/div&gt;
+    &lt;div class=&quot;btn&quot; data-type=&quot;btn&quot; data-feat=&quot;delete&quot;&gt;静坐&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;script type=&quot;text/javascript&quot;&gt;
+    var n = 0
+    document.getElementById('wrap').addEventListener('click', function(e) {
+      var target = e.target;
+      var type = target.dataset.type;
+      var feat = target.dataset.feat;
+
+      if (type == 'btn') {
+        switch (feat) {
+          case 'add':
+            this.innerHTML += `&lt;div class=&quot;btn&quot; data-type=&quot;btn&quot; data-feat=&quot;delete&quot;&gt;静坐${n}&lt;/div&gt;`
+            n++
+            return;
+          case 'delete':
+            target.parentNode.removeChild(target);
+            return;
+        }
+      }
+
+    }, false);
+&lt;/script&gt;
+</code></pre>
+<p>###6、封装 DOM 查询（面向对象）</p>
+<pre><code>function Elem(id){
+  this.elem = document.getElementById(id)
+}
+
+ Elem.prototype.html = function(val){
+   var elem = this.elem
+   if(val) {
+     elem.innerHTML = val
+     return this  //链式
+   } else {
+     return elem.innerHTML
+   }
+ }
+
+ Elem.prototype.on = function(type,fn){
+   var elem = this.elem
+   elem.addEventListener(type, fn)
+   return this  //链式
+ }
+
+//调用
+var div = new Elem('id')
+div.html('&lt;p&gt;hello&lt;/p&gt;').on('click',function(){
+  console.log('suceess')
+})
+</code></pre>
+<p>###7、DOM 劫持</p>
+<pre><code> function nodeToFragment (node) {
+      var flag = document.createDocumentFragment();
+      var child;
+      // 首先，所有表达式必然会返回一个值，赋值表达式亦不例外
+      // 理解了上面这一点，就能理解 while (child = node.firstChild) 这种用法
+      // 其次，appendChild 调用以后 child 会从原来 DOM 中移除
+      // 所以，第二次循环时，node.firstChild 已经不再是之前的第一个子元素了
+      while (child = node.firstChild) {
+        flag.appendChild(child); // 将子节点劫持到文档片段中
+      }
+      return flag
+    }
+</code></pre>
+<p>###8、添加 className</p>
+<pre><code>// 为元素添加类名
+export function addClass(el, className) {
+  // 先判断一下元素是否含有需要添加的类名，有则直接 return
+  if(hasClass(el, className)) {
+    return
+  }
+  // 把该元素含有的类名以空格分割
+  let newClass = el.className.split(' ')
+  // 把需要的类名 push 进来
+  newClass.push(className)
+  // 最后以空格拼接
+  el.className = newClass.join(' ')
+}
+
+// 判断是否有要查看的 className，有则返回true，否则返回 false
+export function hasClass(el, className) {
+  let reg = new RegExp('(^|\\s)' + className + '(\\s|$)')
+
+  return reg.test(el.className)
+}
+</code></pre>
+<p>###9、自动添加浏览器前缀</p>
+<pre><code>let elementStyle = document.createElement('div').style
+// 主流浏览器内核
+let vendor = (() =&gt; {
+  let transfromNames = {
+    webkit: 'webkitTransform',
+    Moz: 'MozTransform',
+    ms: 'msTransform',
+    O: 'OTransform',
+    standard: 'transform'
+  }
+  for(let key in transfromNames) {
+    if(elementStyle[transfromNames[key]] !== undefined) {
+
+      return key
+    }
+  }
+
+  return false
+})()
+
+// 添加样式的浏览器前缀
+export function prefixStyle(style) {
+  if(vendor === false) {
+    return false
+  }
+
+  if(vendor === 'standard') {
+    return style
+  }
+
+  return vendor + style.charAt(0).toUpperCase() + style.substr(1)
+}
+</code></pre>
+<p>###10、图片懒加载</p>
+<blockquote>
+<p>定义：延迟加载也称为惰性加载，即在长网页中延迟加载图像。用户滚动到它们之前，视口外的图像不会加载。这与图像预加载相反，在长网页上使用延迟加载将使网页加载更快。在某些情况下，它还可以帮助减少服务器负载。</p>
+</blockquote>
+<pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot;&gt;
+    &lt;title&gt;Lazyload 1&lt;/title&gt;
+    &lt;style&gt;
+        img {
+        display: block;
+        margin-bottom: 50px;
+        height: 200px;
+    }
+    &lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/1.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/2.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/3.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/4.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/5.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/6.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/7.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/8.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/9.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/10.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/11.png&quot;&gt;
+    &lt;img src=&quot;images/loading.gif&quot; data-src=&quot;images/12.png&quot;&gt;
+  &lt;!--  &lt;script&gt;
+        var num = document.getElementsByTagName('img').length;
+        var img = document.getElementsByTagName(&quot;img&quot;);
+        var n = 0; //存储图片加载到的位置，避免每次都从第一张图片开始遍历
+        lazyload(); //页面载入完毕加载可是区域内的图片
+        window.onscroll = lazyload;
+        function lazyload() { //监听页面滚动事件
+            var seeHeight = document.documentElement.clientHeight; //可见区域高度
+            var scrollTop = document.documentElement.scrollTop || document.body.scrollTop; //滚动条距离顶部高度
+            for (var i = n; i &lt; num; i++) {
+                if (img[i].offsetTop &lt; seeHeight + scrollTop) {
+                    if (img[i].getAttribute(&quot;src&quot;) == &quot;images/loading.gif&quot;) {
+                        img[i].src = img[i].getAttribute(&quot;data-src&quot;);
+                    }
+                    n = i + 1;
+                }
+            }
+        }
+    &lt;/script&gt;--&gt;
+    //对比一下上下两种代码，一个变量是全局变量，一个是函数的局部作用域，
+    &lt;script&gt;
+        function lazyload() {
+            var images = document.getElementsByTagName('img');
+            var len    = images.length;
+            var n      = 0;      //存储图片加载到的位置，避免每次都从第一张图片开始遍历
+            return function() {
+                var seeHeight = document.documentElement.clientHeight;
+                var scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+                for(var i = n; i &lt; len; i++) {
+                    if(images[i].offsetTop &lt; seeHeight + scrollTop) {
+                        if(images[i].getAttribute('src') === 'images/loading.gif') {
+                          images[i].src = images[i].getAttribute('data-src');
+                        }
+                        n = n + 1;
+                     }
+                 }
+             }
+        }
+
+        var loadImages = lazyload();
+
+        loadImages();          //初始化首页的页面图片
+
+        window.addEventListener('scroll', loadImages, false);
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>jQuery</p>
+<pre><code>&lt;script&gt;
+    var n = 0,
+        imgNum = $(&quot;img&quot;).length,
+        img = $('img');
+    lazyload();
+    $(window).scroll(lazyload);
+    function lazyload(event) {
+        for (var i = n; i &lt; imgNum; i++) {
+            if (img.eq(i).offset().top &lt; parseInt($(window).height()) + parseInt($(window).scrollTop())) {
+                if (img.eq(i).attr(&quot;src&quot;) == &quot;default.jpg&quot;) {
+                    var src = img.eq(i).attr(&quot;data-src&quot;);
+                    img.eq(i).attr(&quot;src&quot;, src);
+                    n = i + 1;
+                }
+            }
+        }
+    }
+&lt;/script&gt;
+</code></pre>
+<p>###11、img 加载图片失败时，使用默认图片</p>
+<ul>
+<li>img 标签自带 onError 属性，当图片加载失败时，触发 error 事件：</li>
+</ul>
+<pre><code>&lt;img src=&quot;image.png&quot; onError='this.src=&quot;http://ww.jpg&quot;' /&gt;
+</code></pre>
+<ul>
+<li>jQuery 的 error 事件</li>
+</ul>
+<pre><code>$('img').error(function(){
+    $(this).attr('src',&quot;http://ww.jpg&quot;);
+});
+</code></pre>
+<ul>
+<li>jquery 的 one 绑定
+使用<code>onerror</code>或者 jQuery 的<code>error</code>事件时，如果默认图片也发生加载失败，则会形成死循环，最好的办法是使用 one 绑定事件，只执行一次</li>
+</ul>
+<pre><code>$(&quot;img&quot;).one(&quot;error&quot;, function(e){
+     $(this).attr(&quot;src&quot;, &quot;http://ww.jpg&quot;);
+});
+</code></pre>
+<p>###12、图片按比例响应式缩放、裁剪</p>
+<pre><code>&lt;div class=&quot;zoomImage&quot; style=&quot;background-image:url(images/test1.jpg)&quot;&gt;&lt;/div&gt;
+
+.zoomImage{
+    width:100%;
+    height:0;
+    padding-bottom: 100%;
+    overflow:hidden;
+    //padding为百分比的时候根据他父层的宽度来进行计算
+    background-position: center center;
+    background-repeat: no-repeat;
+    -webkit-background-size:cover;
+    -moz-background-size:cover;
+    //把背景图像扩展至完全覆盖背景区域
+    background-size:cover;
+}
+</code></pre>
+<p>总结：你所需要的比例，就是 width 与 padding-bottom 的比例 。用的时候，直接把.zoomImage 当成 img 标签来用就可以了。</p>
+<p>扩展
+很多轮播的插件本来是响应式的， 但可能有两个问题： 1.这个轮播图你必须要给他一个高度，但高度不是固定死的，是需要按比例的... 2.轮播图里的图片不是需要的比例...
+所以我们可以用刚刚上面的 padding 方法
+拿 swiper 轮播图插件举例</p>
+<p>原代码：
+<img src="https://upload-images.jianshu.io/upload_images/12877063-72f44403c0afe543.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>优化后：
+<img src="https://upload-images.jianshu.io/upload_images/12877063-d9e7387cd6c136c8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>详细可以看：<a href="http://blog.csdn.net/oulihong123/article/details/54601030">如何让图片按比例响应式缩放、并自动裁剪的 css 技巧</a></p>
+<p>###13、选项卡切换</p>
+<pre><code>&lt;style type=&quot;text/css&quot;&gt;
+        #div1 div{
+            width: 200px;
+            height:200px;
+            border: 1px #000 solid;
+            display: none;
+        }
+        .active{
+            background: red;
+        }
+&lt;/style&gt;
+&lt;body&gt;
+    &lt;div id=&quot;div1&quot;&gt;
+        &lt;button class=&quot;active&quot;&gt;1&lt;/button&gt;
+        &lt;button&gt;2&lt;/button&gt;
+        &lt;button&gt;3&lt;/button&gt;
+        &lt;div style=&quot;display: block;&quot;&gt;111&lt;/div&gt;
+        &lt;div&gt;222&lt;/div&gt;
+        &lt;div&gt;333&lt;/div&gt;
+    &lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+<pre><code>//过程式的编程思想
+window.onload=function(){
+    //获取元素
+    var oParent=document.getElementById('div1');
+    var btns=oParent.getElementsByTagName('button');
+    var divs=oParent.getElementsByTagName('div');
+    //通过循环给每个btn添加点击事件
+    for (var i = 0; i &lt; btns.length; i++) {
+        btns[i].index=i;//存储当前btn的下标
+        btns[i].onclick=function(){
+            for (var i = 0; i &lt; btns.length; i++) {
+                btns[i].className='';
+                divs[i].style.display='none';
+            }
+            this.className='active';
+            divs[this.index].style.display='block';//让对应当前btn的div显示
+        }
+    }
+}
+</code></pre>
+<pre><code>//面向对象
+window.onload = function(){
+    var t1=new Tab();
+    t1.init();
+};
+
+ function Tab() {
+     this.btns=oParent.getElementsByTagName('button');
+    this.divs=oParent.getElementsByTagName('div');
+ }
+
+Tab.prototype.init=function(){
+    var This=this;
+    for (var i = 0; i &lt; this.btns.length; i++) {
+        this.btns[i].index=i;
+        this.btns[i].onclick=function(){
+            This.change(this);
+        }
+    }
+}
+Tab.prototype.change=function(btn) {
+    for (var i = 0; i &lt; this.btns.length; i++) {
+        this.btns[i].className='';
+        this.divs[i].style.display='none';
+    }
+    btn.className='active';
+    this.divs[btn.index].style.display='block';
+};
+</code></pre>
+<p>###14、元素拖拽</p>
+<pre><code>#div1{
+    width: 100px;
+    height: 100px;
+    background: red;
+    position: absolute;
+}
+&lt;body&gt;
+    &lt;div id='div1'&gt;&lt;/div&gt;
+&lt;/body&gt;
+</code></pre>
+<pre><code>//过程式的编程思想
+window.onload=function(){
+    var oDiv=document.getElementById('div1');
+
+    var disX=0;
+    var disY=0;
+
+    oDiv.onmousedown=function(ev){
+        var ev=ev || window.event;
+        disX=ev.clientX-oDiv.offsetLeft;
+        disY=ev.clientY-oDiv.offsetTop;
+
+        document.onmousemove=function(ev){
+            var ev=ev || window.event;
+            oDiv.style.left=ev.clientX-disX+'px';
+            oDiv.style.top=ev.clientY-disY+'px';
+        };
+        document.onmouseup=function(){
+            document.onmousemove=null;
+            document.onmouseup=null;
+        }
+        return false;
+    }
+}
+</code></pre>
+<pre><code>//面向对象
+window.onload = function() {
+  var d1 = new Drag('div1');
+  d1.init();
+};
+
+function Drag(id) {
+  this.oDiv = document.getElementById(id);
+  this.disX = 0;
+  this.disY = 0;
+}
+Drag.prototype.init = function() {
+  var This = this;
+  this.oDiv.onmousedown = function(ev) {
+    var ev = ev || window.event;
+    This.fnDown(ev);
+    return false;
+  };
+};
+
+Drag.prototype.fnDown = function(ev) {
+  var This = this;
+  this.disX = ev.clientX - this.oDiv.offsetLeft;
+  this.disY = ev.clientY - this.oDiv.offsetTop;
+
+  document.onmousemove = function(ev) {
+    var ev = ev || window.event;
+    This.fnMove(ev);
+  };
+  document.onmouseup = function() {
+    This.fnUp();
+  }
+};
+
+
+Drag.prototype.fnMove = function(ev) {
+
+  this.oDiv.style.left = ev.clientX - this.disX + 'px';
+  this.oDiv.style.top = ev.clientY - this.disY + 'px';
+};
+
+Drag.prototype.fnUp = function() {
+  document.onmousemove = null;
+  document.onmouseup = null;
+};
+</code></pre>
+<p>###15、函数节流（throttle）</p>
+<pre><code>//fn 要执行的函数
+//delay 延迟
+//atleast  在time时间内必须执行一次
+function throttle(fn, delay, atleast) {
+    var timeout = null,
+         startTime = new Date();
+    return function() {
+        var curTime = new Date();
+        clearTimeout(timeout);
+         // 如果达到了规定的触发时间间隔，触发 handler
+        if(curTime - startTime &gt;= atleast) {
+            fn();
+            startTime = curTime;
+        }else {
+         // 没达到触发间隔，重新设定定时器
+            timeout = setTimeout(fn, delay);
+        }
+    }
+}
+
+// 实际想绑定在 scroll 事件上的 handler
+function lazyload(event) {
+  console.log('触发了')
+}
+</code></pre>
+<pre><code>// 采用了节流函数
+window.addEventListener('scroll',throttle(lazyload,500,1000));
+</code></pre>
+<p>###17、分时函数
+如果一次获得了很多数据(比如有 10W 数据)，然后在前端渲染的时候会卡到爆,所以在处理这么多数据的时候，我们可以选择分批进行。</p>
+<pre><code>function timeChunk(data, fn, count = 1, wait) {
+    let obj, timer;
+
+    function start() {
+        let len = Math.min(count, data.length);
+        for (let i = 0; i &lt; len; i++) {
+            val = data.shift();     // 每次取出一个数据，传给fn当做值来用
+            fn(val);
+        }
+    }
+
+    return function() {
+        timer = setInterval(function() {
+            if (data.length === 0) {    // 如果数据为空了，就清空定时器
+                return clearInterval(timer);
+            }
+            start();
+        }, wait);   // 分批执行的时间间隔
+    }
+}
+
+// 测试用例
+let arr = [];
+for (let i = 0; i &lt; 100000; i++) {  // 这里跑了10万数据
+    arr.push(i);
+}
+let render = timeChunk(arr, function(n) {   // n为data.shift()取到的数据
+    let div = document.createElement('div');
+    div.innerHTML = n;
+    document.body.appendChild(div);
+}, 8, 20);
+
+render();
+</code></pre>
+<p>###18、惰性载入函数
+假如你要写一个函数，里面有一些判断语句</p>
+<pre><code>function foo(){
+    if(a != b){
+        console.log('aaa')
+    }else{
+        console.log('bbb')
+    }
+}
+</code></pre>
+<p>如果你的 a 和 b 是不变的，那么这个函数不论执行多少次，结果都是不变的，但是每次执行还要进行 if 判断，这就造成了不必要的浪费。
+惰性载入表示函数执行的分支只会发生一次，这里有两种解决方式。</p>
+<pre><code>// 常见的例子
+if (window.addEventListener) {
+    ele.addEventListener(type, fn, false);
+} else  if (window.attachEvent) {
+    ele.attachEvent('on' + type, fn);
+}
+</code></pre>
+<p>在函数被调用时再处理函数</p>
+<pre><code>function foo(){
+    if(a != b){
+        foo = function(){
+            console.log('aaa')
+        }
+    }else{
+        foo = function(){
+            console.log('bbb')
+        }
+    }
+    return foo();
+}
+</code></pre>
+<p>这样进入每个分支后都会对 foo 进行赋值，覆盖了之前的函数，之后每次调用 foo 就不会再执行 if 判断</p>
+<p>在声明函数时就指定适当的函数</p>
+<pre><code>var foo = (function foo(){
+    if(a != b){
+        return function(){
+            console.log('aaa')
+        }
+    }else{
+        return function(){
+            console.log('bbb')
+        }
+    }
+})();
+</code></pre>
+<p>###19、实现 once 函数</p>
+<pre><code>function test(){
+  alert('hello');
+}
+var once = function (fn) {
+  var isFirst = true;
+  return function () {
+    if (isFirst) {
+      isFirst = !isFirst;
+      fn();
+    }
+  };
+};
+once(test);
+once(test);
+</code></pre>
+<p>###20、requirejs 架子
+require.js 解决了两个问题</p>
+<ul>
+<li>实现 js 文件的异步加载，避免网页失去响应</li>
+<li>管理模块之间的依赖性，便于代码的编写和维护</li>
+</ul>
+<pre><code>/** 网页中引入require.js及main.js **/
+&lt;script src=&quot;js/require.js&quot; data-main=&quot;js/main&quot;&gt;&lt;/script&gt;
+
+/** main.js 入口文件/主模块 **/
+// 首先用config()指定各模块路径和引用名
+require.config({
+  baseUrl: &quot;js/lib&quot;,
+  paths: {
+    &quot;jquery&quot;: &quot;jquery.min&quot;,  //实际路径为js/lib/jquery.min.js
+    &quot;underscore&quot;: &quot;underscore.min&quot;,
+  }
+});
+// 执行基本操作
+require([&quot;jquery&quot;,&quot;underscore&quot;],function($,_){
+  // some code here
+});
+</code></pre>
+<p>引用模块的时候，我们将模块名放在[]中作为 reqiure()的第一参数；如果我们定义的模块本身也依赖其他模块,那就需要将它们放在[]中作为 define()的第一参数。</p>
+<pre><code>// 定义math.js模块
+define(function () {
+    var basicNum = 0;
+    var add = function (x, y) {
+        return x + y;
+    };
+    return {
+        add: add,
+        basicNum :basicNum
+    };
+});
+// 定义一个依赖underscore.js的模块
+define(['underscore'],function(_){
+  var classify = function(list){
+    _.countBy(list,function(num){
+      return num &gt; 30 ? 'old' : 'young';
+    })
+  };
+  return {
+    classify :classify
+  };
+})
+
+// 引用模块，将模块放在[]内
+require(['jquery', 'math'],function($, math){
+  var sum = math.add(10,20);
+  $(&quot;#sum&quot;).html(sum);
+});
+</code></pre>
+<p>理论上，require.js 加载的模块，必须是按照 AMD 规范、用 define()函数定义的模块。但是实际上，虽然已经有一部分流行的函数库（比如 jQuery）符合 AMD 规范，更多的库并不符合。那么，require.js 是否能够加载非规范的模块呢？</p>
+<blockquote>
+<p>这样的模块在用 require()加载之前，要先用 require.config()方法，定义它们的一些特征。举例来说，underscore 和 backbone 这两个库，都没有采用 AMD 规范编写。如果要加载它们的话，必须先定义它们的特征。</p>
+</blockquote>
+<pre><code>require.config({
+　　　　shim: {
+　　　　　　'underscore':{
+　　　　　　　　exports: '_'
+　　　　　　},
+　　　　　　'backbone': {
+　　　　　　　　deps: ['underscore', 'jquery'],
+　　　　　　　　exports: 'Backbone'
+　　　　　　}
+　　　　}
+});
+</code></pre>
+<p>require.config()接受一个配置对象，这个对象除了有前面说过的 paths 属性之外，还有一个 shim 属性，专门用来配置不兼容的模块。具体来说，每个模块要定义（1）exports 值（输出的变量名），表明这个模块外部调用时的名称；（2）deps 数组，表明该模块的依赖性。</p>
+<p>比如，jQuery 的插件可以这样定义</p>
+<pre><code>shim: {
+　　　　'jquery.scroll': {
+　　　　　　deps: ['jquery'],
+　　　　　　exports: 'jQuery.fn.scroll'
+　　　　}
+}
+</code></pre>
+<p>######require.js 插件
+require.js 还提供一系列插件，实现一些特定的功能。domready 插件，可以让回调函数在页面 DOM 结构加载完成后再运行。</p>
+<pre><code>require(['domready!'], function (doc){
+　　// called once the DOM is ready
+});
+</code></pre>
+<p>text 和 image 插件，则是允许 require.js 加载文本和图片文件。</p>
+<pre><code>define([
+　　'text!review.txt',
+　　'image!cat.jpg'
+　],
+    function(review,cat){
+　　　　console.log(review);
+　　　　document.body.appendChild(cat);
+　　}
+　);
+</code></pre>
+<blockquote>
+<p>参考原文： <a href="https://segmentfault.com/a/1190000017875258">前端基本功-示例代码（一）</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E5%89%8D%E7%AB%AF%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86-%E7%A4%BA%E4%BE%8B%E4%BB%A3%E7%A0%81.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,243 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>转 如何搭建一个免费的个人博客 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 其他</div><h1>转 如何搭建一个免费的个人博客</h1><p>##此为转载文章，内容为实践过内容，原文链接在底部~</p>
+<p>##使用 Gitee+Hexo 搭建个人博客
+为何使用 Gitee 而不是 GitHub。
+目前国内访问 GitHub 速度慢，还可能被墙，所以 Gitee 来构建个人博客。Gitee 类似国内版的 GitHub，访问速度有保证。 ##环境要求</p>
+<ul>
+<li>Git</li>
+<li>NodeJs</li>
+<li>默认你已经安装了 Git 和 NodeJS (推荐使用 cnpm) ##开始搭建
+###1.安装 Hexo
+打开 shell 终端，输入命令：</li>
+</ul>
+<pre><code>npm install -g hexo
+</code></pre>
+<p>注：如果提示权限错误，命令前加 sudo,cnpm 是淘宝的开源镜像，国内访问比 npm 快。
+###2.初始化 Hexo
+在你的电脑上创建 Hexo 文件夹，在 shell 终端中切换到 Hexo 目录，输入命令</p>
+<pre><code>hexo init
+</code></pre>
+<p>###3. 获取博客主题
+####3.1.安装样式解析</p>
+<pre><code>npm install hexo-renderer-scss --save
+</code></pre>
+<p>####3.2.克隆主题</p>
+<pre><code>git clone https://gitee.com/xiuxiuing/hexo-theme-even themes/even
+</code></pre>
+<p>克隆完成后，在/Hexo/themes 目录下，可以看到 landscape 和 even 两个文件夹。
+我们所要使用的主题都是放在这个目录下，Hexo 默认使用的是 landscape 主题，由于第二步 Hexo 初始化时主题没有 clone 成功，所以我们这一步克隆了 even 主题，接下来会使用 even 主题进行演示。
+想获取更多主题，可在网站：https://hexo.io/themes/ 选择自己喜欢的主题，按照此步的步骤 clone 下来。
+###4._config.yml 对博客进行基础配置
+_config.yml 文件修改，保存</p>
+<pre><code>title: 浩原君的博客
+subtitle:
+description:
+keywords:
+author: 浩原君
+language:
+timezone:
+......
+# Extensions
+## Plugins: https://hexo.io/plugins/
+## Themes: https://hexo.io/themes/
+theme: even
+</code></pre>
+<p>###5. 本地预览博客
+编译项目，输入命令：</p>
+<pre><code>hexo g
+</code></pre>
+<p>运行项目，输入命令：</p>
+<pre><code>hexo s
+</code></pre>
+<p>在浏览器中输入 http://localhost:4000/就可以看到效果啦 ##部署博客到 Gitee 上
+###1. 创建 Gitee 账号
+到码云：https://gitee.com/ 上申请注册账号，码云类似国内版的 GitHub，所以操作界面跟 GitHub 差不多，多了一些国产化的东西，这里不做更多介绍了，自己研究下。
+###2. 创建项目
+创建完成后，在项目中复制项目地址。
+###3. 在_config.yml 中配置 Git</p>
+<pre><code># Deployment
+## Docs: https://hexo.io/docs/deployment.html
+deploy:
+  type: git
+  repo: https://gitee.com/alanwhy/blog.git
+  branch: master
+</code></pre>
+<p>注意：冒号后面一定要有空格，否则不能正确识别。</p>
+<p>###4. 发布到 Gitee
+输入命令，安装自动部署发布工具</p>
+<pre><code>npm install hexo-deployer-git --save
+</code></pre>
+<p>输入命令， 发布博客，首次发布需要在 shell 中输入账号和密码。</p>
+<pre><code>hexo clean &amp;&amp; hexo g &amp;&amp; hexo d
+</code></pre>
+<p>###5. Gitee Pages 设置
+在项目的服务中选择 Pages 选项
+<img src="https://upload-images.jianshu.io/upload_images/12877063-9b66c90e07cf70ce.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Pages选项.png" loading="lazy" referrerpolicy="no-referrer" />
+稍等一会儿博客就发布成功啦，访问博客地址：https://alanwhy.gitee.io/blog/，就可预览在线博客啦！！！</p>
+<p>如果博客的样式不对，则需要在_config.yml 中配置下博客地址和路径：</p>
+<pre><code># URL
+## If your site is put in a subdirectory, set url as 'http://yoursite.com/child' and root as '/child/'
+url: https://alanwhy.gitee.io/blog/
+root: /blog
+</code></pre>
+<p>再执行命令</p>
+<pre><code>hexo clean &amp;&amp; hexo g &amp;&amp; hexo d
+</code></pre>
+<p>就可以啦。
+至此，我们的博客就搭建完成。
+在/Hexo/source/_posts 目录下就可以写我们的博客。
+接下来讲介绍 如何开始写作 和 Even 主题的常用配置 。 ##如何开始写作 ####新建文章
+使用命令来新建一篇文章：</p>
+<pre><code>hexo new [layout] &lt;title&gt;
+</code></pre>
+<p>layout 是文章的布局，默认为 post，可以先不写。
+例如：创建名为 demo 的文章</p>
+<pre><code>hexo new demo
+</code></pre>
+<p>则在 source/_post 目录下自动生成了 demo.md 文件
+使用 MarkDown 编辑器打开文件就可以开始写作了。
+####Front-matter 设置
+<img src="https://upload-images.jianshu.io/upload_images/12877063-310623a049c1cc6d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Front-matter.png" loading="lazy" referrerpolicy="no-referrer" /> ######文章分类和标签
+只有文章支持分类和标签，您可以在 Front-matter 中设置。在其他系统中，分类和标签听起来很接近，但是在 Hexo 中两者有着明显的差别：分类具有顺序性和层次性，也就是说 Foo, Bar 不等于 Bar, Foo；而标签没有顺序和层次。在 demo.md 增加如下设置，示例：</p>
+<pre><code>categories:
+- Demo
+tags:
+- 示例
+</code></pre>
+<p>######文章截断
+在文章内容中添加</p>
+<pre><code>&lt;!-- more --&gt;
+</code></pre>
+<p>即可在首页显示时只显示其之上的内容。
+并且会在</p>
+<pre><code> &lt;!-- more --&gt;
+</code></pre>
+<p>添加一个 Read more（阅读更多） 的链接。
+##Even 主题常用配置
+我们博客搭建完成后 Hexo 的目录结构如下：</p>
+<pre><code>.
+├── _config.yml
+├── package.json
+├── scaffolds
+├── source
+|   ├── _drafts
+|   └── _posts
+├── themes
+|   ├── even
+|   └── landscape
+</code></pre>
+<p>我们 Even 主题的配置则主要在 even 目录下进行，配置文件_config.yml，目录结构如下：</p>
+<pre><code>.
+├── _config.yml
+├── package.json
+├── scaffolds
+├── source
+|   ├── css
+|   └── js
+├── languages
+|   ├── default.yml
+|   └── zh-cn.yml
+|──  layout
+</code></pre>
+<p>######1、修改主题颜色
+修改主题配置文件中 theme 字段的 color 属性可改变主题色：</p>
+<pre><code># ===========================================
+# Theme Settings
+# ===========================================
+# color: Default | Mint Green | Cobalt Blue | Hot Pink | Dark Violet
+color: Cobalt Blue
+</code></pre>
+<p>除了能够修改为主题自带的 5 种颜色之外，还可以使用自定义的其他颜色。
+在 source/css/_custom/_custom.scss 中添加样式变量 $theme-color 修改主题色。</p>
+<pre><code>$theme-color: #xxxxxx;
+</code></pre>
+<p>同时需要修改 $deputy-color 主题副颜色，该值主要使用在代码块背景以及文章目录。</p>
+<pre><code>$deputy-color: #xxxxxx;
+</code></pre>
+<p>_variables.scss 中的样式变量都可以在 _custom.scss 中进行覆盖，从而自定义主题样式。
+######2、添加分类页
+使用命令新建一个 categories 页面：</p>
+<pre><code>hexo new page categories
+</code></pre>
+<p>编辑生成的 categories/index.md 文件，设置布局为 categories:（默认开启评论（如果使用了多说或 Disqus），添加 comments 字段并设置为 false 可关闭。）</p>
+<pre><code>title: categories
+layout: categories
+</code></pre>
+<p>在主题配置文件(_config.yml)中添加链接:</p>
+<pre><code># ===========================================
+# Menu Settings
+# ===========================================
+menu:
+ Home: /
+ Archives: /archives/
+ Categories: /categories/
+</code></pre>
+<p>######3、添加标签页
+与步骤 2 中提到的思路几乎一样，以下提供命令及修改配置项</p>
+<pre><code>hexo new page tags
+</code></pre>
+<pre><code>title: tags
+layout: tags
+</code></pre>
+<pre><code># ===========================================
+# Menu Settings
+# ===========================================
+menu:
+ Home: /
+ Archives: /archives/
+ Tags: /tags
+</code></pre>
+<p>######4、添加自定义页面
+与步骤 2 中提到的思路几乎一样，以下提供命令及修改配置项</p>
+<pre><code>hexo new page about
+</code></pre>
+<pre><code>title: about
+layout: page
+</code></pre>
+<pre><code># ===========================================
+# Menu Settings
+# ===========================================
+menu:
+ Home: /
+ Archives: /archives/
+ About: /about/
+</code></pre>
+<p>发布博客后，在首页的菜单中就可以看到我们设置的标签 分类 关于菜单啦！！！
+######5、设置文章打赏
+通过主题配置文件中的 reward 字段开启/关闭：</p>
+<pre><code>reward:
+enable: true
+qrCode:
+  wechat: /image/reward/wechat.png
+  alipay: /image/reward/alipay.png
+</code></pre>
+<p>######6、设置底部社交链接
+目前支持：Email, Stack Overflow, Twitter, Facebook, Github, 微博以及知乎
+修改主题配置文件中的 social 字段下的各个字段开启，为空时即为关闭：</p>
+<pre><code>social:
+ email: your@email.com
+ stack-overflow:
+ twitter:
+ facebook:
+ github:
+ weibo:
+ zhihu:
+</code></pre>
+<p>主题使用的是自定义的 iconfont 图标库。
+######7、设置文章版权
+修改主题配置文件中的 copyright 字段开启/关闭：</p>
+<pre><code>copyright:
+ enable: true
+ # https://creativecommons.org/
+ license: '本文采用&lt;a rel=&quot;license&quot; href=&quot;http://creativecommons.org/licenses/by-nc/4.0/&quot;&gt;知识共享署名-非商业性使用 4.0 国际许可协议&lt;/a&gt;进行许可'
+</code></pre>
+<p>默认显示作者，来源，链接以及版权说明，版权说明可通过 copyright.lincese 自定义。
+copyright.license 的值可以是 HTML ##个人博客效果参考：
+https://alanwhy.gitee.io/blog/</p>
+<blockquote>
+<p>转载：https://mp.weixin.qq.com/s?__biz=MzIwMzYwMTk1NA==&amp;mid=2247490500&amp;idx=1&amp;sn=c523af99e686ecbe1d3f66f1cae7fb83&amp;chksm=96cdba89a1ba339f569e3b5f8944b22a9cfafe40533c2181e83a85baefccc040460a2535ca6f&amp;mpshare=1&amp;scene=23&amp;srcid=0828c8mTyqg5fgKqGCK2xOcF#rd</p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%85%B6%E4%BB%96/%E8%BD%AC-%E5%A6%82%E4%BD%95%E6%90%AD%E5%BB%BA%E4%B8%80%E4%B8%AA%E5%85%8D%E8%B4%B9%E7%9A%84%E4%B8%AA%E4%BA%BA%E5%8D%9A%E5%AE%A2.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,454 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>重写js原生方法理解函数定义 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>重写js原生方法理解函数定义</h1><pre><code class="language-javascript">// 一、实现一个call函数
+// 思路：将要改变this指向的方法挂到目录this上执行并返回
+Function.prototype.mycall = function (context) {
+  if (typeof this !== &quot;function&quot;) {
+    throw new TypeError(&quot;not function&quot;);
+  }
+  context = context || window;
+  context.fn = this;
+  let arg = [...arguments].slice(1);
+  let result = context.fn(...arg);
+  delete context.fn;
+  return result;
+};
+
+// 二、实现一个apply函数
+// 思路：将要改变this指向的方法挂到目标this上执行并返回
+Function.prototype.myapply = function (context) {
+  if (typeof this !== &quot;function&quot;) {
+    throw new TypeError(&quot;not function&quot;);
+  }
+  context = context || window;
+  context.fn = this;
+  let result;
+  if (arguments[1]) {
+    result = context.fn(...arguments[1]);
+  } else {
+    result = context.fn();
+  }
+  delete context.fn;
+  return result;
+};
+
+// 三、实现一个bind函数
+// 类似call，但返回的是函数
+Function.prototype.mybind = function (context) {
+  if (typeof this !== &quot;function&quot;) {
+    throw new TypeError(&quot;not function&quot;);
+  }
+  let _this = this;
+  let arg = [...arguments].slice(1);
+  return function F() {
+    // 处理函数使用new的情况
+    if (this instanceof F) {
+      return new _this(...arg, ...arguments);
+    } else {
+      return _this.apply(context, arg.concat(...arguments));
+    }
+  };
+};
+
+// 四、instanceof原理
+// 思路：右边变量的原型存在于左边变量的原型链上
+function instanceOf(left, right) {
+  let leftValue = left.__proto__;
+  let rightValue = right.prototype;
+  while (true) {
+    if (leftValue === null) {
+      return false;
+    }
+    if (leftValue === rightValue) {
+      return true;
+    }
+    leftValue = leftValue.__proto__;
+  }
+}
+
+// 五、Object.create原理
+// 思路：将传入的对象作为原型
+function create(obj) {
+  function F() {}
+  F.prototype = obj;
+  return new F();
+}
+
+// 六、new 本质
+function myNew(fun) {
+  return function () {
+    // 创建一个新对象且将其隐式原型指向构造函数原型
+    let obj = {
+      __proto__: fun.prototype,
+    };
+    // 执行构造函数
+    fun.call(obj, ...arguments);
+    // 返回该对象
+    return obj;
+  };
+}
+
+function person(name, age) {
+  (this.name = name), (this.age = age);
+}
+let obj = myNew(person)(&quot;chen&quot;, 18); // {name: &quot;chen&quot;, age: 18}
+
+// 七、实现一个基本的promise
+// 未添加异步处理等其他边界情况
+// ①自动执行函数②三个状态③then
+class Promise {
+  constructor(fn) {
+    //  三个状态
+    this.state = &quot;pending&quot;;
+    this.value = undefined;
+    this.reason = undefined;
+    let resolve = (value) =&gt; {
+      if (this.state === &quot;pending&quot;) {
+        this.state = &quot;fulfilled&quot;;
+        this.value = value;
+      }
+    };
+    let reject = (value) =&gt; {
+      if (this.state === &quot;pending&quot;) {
+        this.state = &quot;rejected&quot;;
+        this.reason = value;
+      }
+    };
+    // 自动执行函数
+    try {
+      fn(resolve, reject);
+    } catch (e) {
+      reject(e);
+    }
+  }
+  // then
+  then(onFulfilled, onRejected) {
+    switch (this.state) {
+      case &quot;fulfilled&quot;:
+        onFulfilled();
+        break;
+      case &quot;rejected&quot;:
+        onRejected();
+        break;
+      default:
+    }
+  }
+}
+
+// 八、实现浅拷贝
+// 1 ...实现
+let copy1 = {
+  ...{
+    x: 1,
+  },
+};
+//2 Object.assign实现
+let copy2 = Object.assign(
+  {},
+  {
+    x: 1,
+  }
+);
+
+// 九、实现一个基本的深拷贝
+// 1 JOSN.stringify()/JSON.parse()
+let obj = {
+  a: 1,
+  b: {
+    x: 3,
+  },
+};
+JSON.parse(JSON.stringify(obj));
+// 2 递归拷贝
+function deepClone(obj) {
+  let copy = obj instanceof Array ? [] : {};
+  for (let i in obj) {
+    if (obj.hasOwnProperty(i)) {
+      copy[i] = typeof obj[i] === &quot;object&quot; ? deepClone(obj[i]) : obj[i];
+    }
+  }
+  return copy;
+}
+
+// 十、使用setTimeout模拟setInterval
+// 可避免setInterval因执行时间导致的间隔时间不一致
+setTimeout(function () {
+  //do sth.
+  setTimeout(arguments.callee, 500);
+}, 500);
+
+// 十一、js实现一个继承方法
+// 借用构造函数继承实例属性
+function Child() {
+  Parent.call(this);
+}
+// 寄生继承原型属性
+(function () {
+  let Super = function () {};
+  Super.prototype = Parent.prototype;
+  Child.prototype = new Super();
+})();
+
+// 十二、实现一个基本的EventBus
+// 组件通信，一个触发与监听的过程
+class EventEmitter {
+  constructor() {
+    // 存储事件
+    this.events = this.events || new Map();
+  }
+  // 监听事件
+  addListener(type, fn) {
+    if (!this.events.get(type)) {
+      this.events.set(type, fn);
+    }
+  }
+  // 触发事件
+  emit(type) {
+    let handle = this.events.get(type);
+    handle.apply(this, [...arguments].slice(1));
+  }
+}
+// 测试
+let emitter = new EventEmitter();
+// 监听事件
+emitter.addListener(&quot;ages&quot;, (age) =&gt; {
+  console.log(age);
+});
+// 触发事件
+emitter.emit(&quot;ages&quot;, 18); // 18
+
+// 十三、实现一个双向数据绑定
+let obj = {};
+let input = document.getElementById(&quot;input&quot;);
+let span = document.getElementById(&quot;span&quot;);
+// 数据劫持
+Object.defineProperty(obj, &quot;text&quot;, {
+  configurable: true,
+  enumerable: true,
+  get() {
+    console.log(&quot;获取数据了&quot;);
+  },
+  set(newVal) {
+    input.value = newVal;
+    span.innerHTML = newVal;
+    console.log(&quot;数据更新了&quot;);
+  },
+});
+// 输入监听
+input.addEventListener(&quot;keyup&quot;, function (e) {
+  obj.text = e.target.value;
+});
+
+// 十四、实现一个简单路由
+// hash路由
+class Route {
+  constructor() {
+    // 路由存储对象
+    this.routes = {};
+    // 当前hash
+    this.currentHash = &quot;&quot;;
+    // 绑定this,避免监听时this指向改变
+    this.freshRoute = this.freshRoute.bind(this);
+    // 监听
+    window.addEventListener(&quot;load&quot;, this.freshRoute, false);
+    window.addEventListener(&quot;hashchange&quot;, this.freshRoute, false);
+  }
+  // 存储
+  storeRoute(path, cb) {
+    this.routes[path] = cb || function () {};
+  }
+  // 更新
+  freshRoute() {
+    this.currentHash = location.hash.slice(1) || &quot;/&quot;;
+    this.routes[this.currentHash]();
+  }
+}
+
+// 十五、实现图片懒加载
+let imgs = document.querySelectorAll(&quot;img&quot;);
+// 可视区高度
+let clientHeight = window.innterHeight || document.documentElement.clientHeight || document.body.clientHeight;
+
+function lazyload() {
+  // 滚动卷去的高度
+  let scrollTop = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop;
+  for (let i = 0; i &lt; imgs.length; i++) {
+    // 图片在可视区冒出的高度
+    let x = clientHeight + scrollTop - imgs[i].offsetTop;
+    // 图片在可视区内
+    if (x &gt; 0 &amp;&amp; x &lt; clientHeight + imgs[i].height) {
+      imgs[i].src = imgs[i].getAttribute(&quot;data&quot;);
+    }
+  }
+}
+// addEventListener(&quot;scroll&quot;, lazyload)
+// setInterval(lazyload, 1000)
+
+// 十六、rem基本设置
+// 原始配置
+function setRem() {
+  let doc = document.documentElement;
+  let width = doc.getBoundingClientRect().width;
+  let rem = width / 75;
+  doc.style.fontSize = rem + &quot;px&quot;;
+}
+// 监听窗口变化
+addEventListener(&quot;resize&quot;, setRem);
+
+// 十七、手写实现AJAX
+// 1 简单流程
+// 实例化
+let xhr = new XMLHttpRequest();
+// 初始化
+xhr.open(method, url, async);
+// 发送请求
+xhr.send(data);
+// 设置状态变化回调处理请求结果
+xhr.onreadystatechange = () =&gt; {
+  if (xhr.readyState === 4 &amp;&amp; xhr.status === 200) {
+    console.log(xhr.responseText);
+  }
+};
+
+// 2 基于promise实现
+function ajax(options) {
+  // 请求地址
+  const url = options.url;
+  // 请求方法
+  const method = options.method.toLocaleLowerCase() || &quot;get&quot;;
+  // 默认为异步true
+  const async = options.async;
+  // 请求参数
+  const data = options.data;
+  // 实例化
+  const xhr = new XMLHttpRequest();
+  // 请求超时
+  if (options.timeout &amp;&amp; options.timeout &gt; 0) {
+    xhr.timeout = options.timeout;
+  }
+  // 返回一个Promise实例
+  return new Promise((resolve, reject) =&gt; {
+    xhr.ontimeout = () =&gt; reject &amp;&amp; reject(&quot;请求超时&quot;);
+    // 监听状态变化回调
+    xhr.onreadystatechange = () =&gt; {
+      if (xhr.readyState == 4) {
+        // 200-300 之间表示请求成功，304资源未变，取缓存
+        if ((xhr.status &gt;= 200 &amp;&amp; xhr.status &lt; 300) || xhr.status == 304) {
+          resolve &amp;&amp; resolve(xhr.responseText);
+        } else {
+          reject &amp;&amp; reject();
+        }
+      }
+    };
+    // 错误回调
+    xhr.onerror = (err) =&gt; reject &amp;&amp; reject(err);
+    let paramArr = [];
+    let encodeData;
+    // 处理请求参数
+    if (data instanceof Object) {
+      for (let key in data) {
+        // 参数拼接需要通过 encodeURIComponent 进行编码
+        paramArr.push(encodeURIComponent(key) + &quot;=&quot; + encodeURIComponent(data[key]));
+      }
+      encodeData = paramArr.join(&quot;&amp;&quot;);
+    }
+    // get请求拼接参数
+    if (method === &quot;get&quot;) {
+      // 检查url中是否已经存在？及其位置
+      const index = url.indexOf(&quot;?&quot;);
+      if (index === -1) {
+        url += &quot;?&quot;;
+      } else if (index !== url.length - 1) {
+        url += &quot;&amp;&quot;;
+      }
+      // 拼接url
+      xhr.open(method, url, async);
+      // 发送请求
+      if (method === &quot;get&quot;) xhr.send(null);
+      else {
+        // post 方式需要设置请求头
+        xhr.setRequestHeader(&quot;Content-type&quot;, &quot;application/x-www-form-urlencoded;charset=utf-8&quot;);
+        xhr.send(encodeData);
+      }
+    }
+  });
+}
+
+// 十八、实现拖拽
+window.onload = function () {
+  // drag 处于绝对定位状态
+  let drag = document.getElementById(&quot;box&quot;);
+  drag.onmousedown = function (e) {
+    var e = e || window.event;
+    // 鼠标与拖拽元素边界的距离 = 鼠标与可视区边界的距离 - 拖拽元素与边界的距离
+    let diffX = e.clientX - drag.offsetLeft;
+    let diffY = e.clientY - drag.offsetTop;
+    drag.onmousemove = function (e) {
+      // 拖拽元素移动距离 = 鼠标与可视区边界的距离 - 鼠标与拖拽元素边界的距离
+      let left = e.clientX - diffX;
+      let top = e.clientY - diffY;
+      // 避免拖拽出可视区
+      if (left &lt; 0) {
+        left = 0;
+      } else if (left &gt; window.innerWidth - drag.offsetWidth) {
+        left = window.innerWidth - drag.offsetWidth;
+      }
+      if (top &lt; 0) {
+        top = 0;
+      } else if (top &gt; window.innerHeight - drag.offsetHeight) {
+        top = window.innerHeight - drag.offsetHeight;
+      }
+      drag.style.left = left + &quot;px&quot;;
+      drag.style.top = top + &quot;px&quot;;
+    };
+    drag.onmouseup = function (e) {
+      this.onmousemove = null;
+      this.onmouseup = null;
+    };
+  };
+};
+
+// 十九、实现一个节流函数
+function throttle(fn, delay) {
+  // 利用闭包保存时间
+  let prev = Date.now();
+  return function () {
+    let context = this;
+    let arg = arguments;
+    let now = Date.now();
+    if (now - prev &gt;= delay) {
+      fn.apply(context, arg);
+      prev = Date.now();
+    }
+  };
+}
+
+function fn() {
+  console.log(&quot;节流&quot;);
+}
+addEventListener(&quot;scroll&quot;, throttle(fn, 1000));
+
+// 二十、实现一个防抖函数
+// 思路：在规定时间内未触发第二次，则执行
+function debounce(fn, delay) {
+  // 利用闭包保存定时器
+  let timer = null;
+  return function () {
+    let context = this;
+    let arg = arguments;
+    // 在规定时间内再次触发会先清除定时器后再重设定时器
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      fn.apply(context, arg);
+    }, delay);
+  };
+}
+
+function fn() {
+  console.log(&quot;防抖&quot;);
+}
+addEventListener(&quot;scroll&quot;, debounce(fn, 1000));
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E9%87%8D%E5%86%99js%E5%8E%9F%E7%94%9F%E6%96%B9%E6%B3%95%E7%90%86%E8%A7%A3%E5%87%BD%E6%95%B0%E5%AE%9A%E4%B9%89.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

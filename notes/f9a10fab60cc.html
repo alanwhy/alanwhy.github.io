@@ -1,0 +1,187 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纯CSS实现动态的天气图标 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>纯CSS实现动态的天气图标</h1><blockquote>
+<p>原文链接：<a href="https://juejin.im/post/5d2716ab5188257b775d35ba">单标签！纯 CSS 实现动态晴阴雨雪</a></p>
+</blockquote>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;title&gt;单标签！纯CSS实现动态晴阴雨雪&lt;/title&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;div class=&quot;weather sunny&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;weather cloudy&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;weather rainy&quot;&gt;&lt;/div&gt;
+    &lt;div class=&quot;weather snowy&quot;&gt;&lt;/div&gt;
+  &lt;/body&gt;
+  &lt;style&gt;
+    .weather {
+      position: relative;
+      display: inline-block;
+      width: 180px;
+      height: 240px;
+      background: #23b7e5;
+      border-radius: 8px;
+    }
+
+    .sunny:before {
+      content: &quot;&quot;;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: 60px;
+      height: 60px;
+      background: #f6d963;
+      border-radius: 50%;
+      box-shadow: 0 0 20px #ff0;
+      z-index: 2;
+    }
+
+    .sunny:after {
+      content: &quot;&quot;;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      margin: -45px 0 0 -45px;
+      width: 90px;
+      height: 90px;
+      background: #ffeb3b;
+      clip-path: polygon(
+        50% 0%,
+        65.43% 25%,
+        93.3% 25%,
+        78.87% 50%,
+        93.3% 75%,
+        64.43% 75%,
+        50% 100%,
+        35.57% 75%,
+        6.7% 75%,
+        21.13% 50%,
+        6.7% 25%,
+        35.57% 25%
+      );
+      z-index: 1;
+      animation: sunScale 2s linear infinite;
+    }
+
+    @keyframes sunScale {
+      0% {
+        transform: scale(1);
+      }
+
+      50% {
+        transform: scale(1.1);
+      }
+
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    .cloudy:before,
+    .rainy:before,
+    .snowy:before {
+      content: &quot;&quot;;
+      position: absolute;
+      top: 50%;
+      left: 25%;
+      transform: translate(-50%, -50%);
+      width: 36px;
+      height: 36px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: #fff 22px -15px 0 6px, #fff 57px -6px 0 2px, #fff 87px 4px 0 -4px, #fff 33px 6px 0 6px,
+        #fff 61px 6px 0 2px, #ccc 29px -23px 0 6px, #ccc 64px -14px 0 2px, #ccc 94px -4px 0 -4px;
+      z-index: 2;
+    }
+
+    .cloudy:before {
+      animation: cloudMove 2s linear infinite;
+    }
+
+    @keyframes cloudMove {
+      0% {
+        transform: translate(-50%, -50%);
+      }
+
+      50% {
+        transform: translate(-50%, -60%);
+      }
+
+      100% {
+        transform: translate(-50%, -50%);
+      }
+    }
+
+    .rainy:after {
+      content: &quot;&quot;;
+      position: absolute;
+      top: 50%;
+      left: 25%;
+      width: 4px;
+      height: 14px;
+      background: #fff;
+      border-radius: 2px;
+      box-shadow: #fff 25px -10px 0, #fff 50px 0 0, #fff 75px -10px 0, #fff 0 25px 0, #fff 25px 15px 0, #fff 50px 25px 0,
+        #fff 75px 15px 0, #fff 0 50px 0, #fff 25px 40px 0, #fff 50px 50px 0, #fff 75px 40px 0;
+      animation: rainDrop 2s linear infinite;
+    }
+
+    @keyframes rainDrop {
+      0% {
+        transform: translate(0, 0) rotate(10deg);
+      }
+
+      100% {
+        transform: translate(-4px, 24px) rotate(10deg);
+        box-shadow: #fff 25px -10px 0, #fff 50px 0 0, #fff 75px -10px 0, #fff 0 25px 0, #fff 25px 15px 0, #fff 50px 25px
+            0, #fff 75px 15px 0, rgba(255, 255, 255, 0) 0 50px 0, rgba(255, 255, 255, 0) 25px 40px 0, rgba(
+              255,
+              255,
+              255,
+              0
+            ) 50px 50px 0, rgba(255, 255, 255, 0) 75px 40px 0;
+      }
+    }
+
+    .snowy:after {
+      content: &quot;&quot;;
+      position: absolute;
+      top: 50%;
+      left: 25%;
+      width: 8px;
+      height: 8px;
+      background: #fff;
+      border-radius: 50%;
+      box-shadow: #fff 25px -10px 0, #fff 50px 0 0, #fff 75px -10px 0, #fff 0 25px 0, #fff 25px 15px 0, #fff 50px 25px 0,
+        #fff 75px 15px 0, #fff 0 50px 0, #fff 25px 40px 0, #fff 50px 50px 0, #fff 75px 40px 0;
+      animation: snowDrop 2s linear infinite;
+    }
+
+    @keyframes snowDrop {
+      0% {
+        transform: translateY(0);
+      }
+
+      100% {
+        transform: translateY(25px);
+        box-shadow: #fff 25px -10px 0, #fff 50px 0 0, #fff 75px -10px 0, #fff 0 25px 0, #fff 25px 15px 0, #fff 50px 25px
+            0, #fff 75px 15px 0, rgba(255, 255, 255, 0) 0 50px 0, rgba(255, 255, 255, 0) 25px 40px 0, rgba(
+              255,
+              255,
+              255,
+              0
+            ) 50px 50px 0, rgba(255, 255, 255, 0) 75px 40px 0;
+      }
+    }
+  &lt;/style&gt;
+&lt;/html&gt;
+</code></pre>
+<h4>效果图（动态）</h4>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-ec5839640e61a3e1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E7%BA%AFCSS%E5%AE%9E%E7%8E%B0%E5%8A%A8%E6%80%81%E7%9A%84%E5%A4%A9%E6%B0%94%E5%9B%BE%E6%A0%87.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

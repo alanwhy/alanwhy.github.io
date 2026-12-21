@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mac 安装 nginx 踩坑 M1 芯片 ARM 架构芯片 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / macOS</div><h1>mac 安装 nginx 踩坑 M1 芯片 ARM 架构芯片</h1><h3>问题一 没有 brew</h3>
+<p>安装 brew</p>
+<pre><code class="language-shell">$ /bin/bash -c &quot;$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)&quot;
+
+# version
+$ brew -v
+</code></pre>
+<h3>问题二 brew update 报错</h3>
+<pre><code class="language-shell"># 报错信息
+$ brew update
+error: Not a valid ref: refs/remotes/origin/master
+fatal: Could not resolve HEAD to a revision
+Already up-to-date.
+</code></pre>
+<pre><code class="language-shell">$ cd /usr/local/Homebrew/Library/Taps/homebrew/homebrew-core
+$ ls -al
+total 0
+drwxr-xr-x   3 zuige  admin   96  7 11 00:21 .
+drwxr-xr-x   3 zuige  admin   96  7 11 02:15 ..
+drwxr-xr-x  12 zuige  admin  384  7 18 01:03 .git
+
+# 发现只有一个.git文件
+
+# 在该路径下执行
+$ git fetch --prune origin
+$ git pull --rebase origin master
+From https://mirrors.tuna.tsinghua.edu.cn/git/homebrew/homebrew-core
+ * branch                  master     -&gt; FETCH_HEAD
+Updating files: 100% (5370/5370), done.
+</code></pre>
+<p>问题解决</p>
+<pre><code class="language-shell">$ brew update
+Already up-to-date.
+</code></pre>
+<h3>问题三 不支持安装 ARM 架构的 nginx</h3>
+<pre><code class="language-shell"># 报错内容
+
+Cannot install in Homebrew on ARM processor in Intel default prefix (/usr/local)!
+</code></pre>
+<ol>
+<li>关闭所有的终端</li>
+<li>访达 =&gt; 应用程序 =&gt; 实用工具</li>
+<li>右键终端.app，显示简介</li>
+<li>将 【使用 Rosetta】勾选</li>
+<li>重新打开终端，执行<code>brew install</code></li>
+</ol>
+<p>p.s. <strong>安装完成后，记得将勾选去掉</strong></p>
+<h3>问题四 权限不足</h3>
+<p>报错内容</p>
+<pre><code class="language-shell">Error: The following directories are not writable by your user:
+/usr/local/lib/pkgconfig
+
+You should change the ownership of these directories to your user.
+  sudo chown -R $(whoami) /usr/local/lib/pkgconfig
+
+And make sure that your user has write permission.
+  chmod u+w /usr/local/lib/pkgconfig
+</code></pre>
+<p>直接用</p>
+<pre><code class="language-shell">$ sudo brew install nginx
+
+# 报错
+
+Error: Running Homebrew as root is extremely dangerous and no longer supported.
+As Homebrew does not drop privileges on installation you would be giving all
+build scripts full access to your system.
+</code></pre>
+<p>按照提示解决</p>
+<pre><code class="language-bash">sudo chown -R $(whoami) /usr/local/lib/pkgconfig
+chmod u+w /usr/local/lib/pkgconfig
+</code></pre>
+<p>安装 nginx</p>
+<pre><code class="language-shell">$ brew install nginx
+
+# success log
+...
+
+Docroot is: /usr/local/var/www
+
+The default port has been set in /usr/local/etc/nginx/nginx.conf to 8080 so that
+nginx can run without sudo.
+
+nginx will load all files in /usr/local/etc/nginx/servers/.
+
+To restart nginx after an upgrade:
+  brew services restart nginx
+Or, if you don't want/need a background service you can just run:
+  /usr/local/opt/nginx/bin/nginx -g daemon off;
+</code></pre>
+<h3>问题五 如何启动/停止/重启 nginx</h3>
+<pre><code class="language-shell"># 启动
+$ brew services start nginx
+
+# 关闭
+$ brew services stop nginx
+
+# 重启
+$ brew services restart nginx
+</code></pre>
+<p>但是这种启动方式会存在修改的配置文件不生效</p>
+<pre><code class="language-shell"># 启动
+$ nginx
+
+# 重新加载配置文件
+$ nginx -s reload
+
+# 停止
+$ nginx -s stop
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/macos%E7%9A%84%E5%90%84%E7%B1%BB%E9%97%AE%E9%A2%98/2021-12-13-mac-%E5%AE%89%E8%A3%85-nginx-%E8%B8%A9%E5%9D%91-M1-%E8%8A%AF%E7%89%87-ARM-%E6%9E%B6%E6%9E%84%E8%8A%AF%E7%89%87.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

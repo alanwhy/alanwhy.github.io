@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vue性能优化 续 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>vue性能优化 续</h1><h4>v-for、v-if 不要一起使用</h4>
+<p>（老生常谈的东西，主要是有个比较好的图片来解释）</p>
+<p><code>v-for</code>  的优先级其实是比 <code>v-if</code>  高的，所以当两个指令出现来一个 DOM 中，那么 <code>v-for</code>  渲染的当前列表，每一次都需要进行一次 <code>v-if</code>  的判断。而相应的列表也会重新变化，这个看起来是非常不合理的。因此当你需要进行同步指令的时候。尽量使用计算属性，先将 <code>v-if</code>  不需要的值先过滤掉。他看起像是下面这样的。</p>
+<pre><code class="language-javascript">// 计算属性
+computed: {
+  filterList: function () {
+  return this.showData.filter(function (data) {
+    return data.isShow
+  })
+}
+
+// DOM
+
+&lt;ul&gt;
+  &lt;li v-for=&quot;item in filterList&quot; :key=&quot;item.id&quot;&gt;
+  {{ item.name }}
+  &lt;/li&gt;
+&lt;/ul&gt;
+</code></pre>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-dd77811e4eb4ce99.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h4>v-for key 避免使用 index 作为标识</h4>
+<p>其实大家都知道 <code>v-for</code>  是不推荐使用 index  下标来作为 key  的值，这是一个非常好理解的知识点，可以从图中看到，当 index 作为标识的时候，插入一条数据的时候，列表中它后面的 key 都发生了变化，那么当前的 <code>v-for</code>  都会对 key 变化的 Element  重新渲染，但是其实它们除了插入的 Element  数据都没有发生改变，这就导致了没有必要的开销。所以，尽量不要用 index 作为标识，而去采用数据中的唯一值，如 id  等字段。</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-664a9d812be21f17.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h4>长列表</h4>
+<p>项目当中，会涉及到非常多的长列表场景，区别于普通的分页来说，大部分的前端在做这种 无限列表   的时候，大部分新手前端都是通过一个 <code>v-for</code>  将数据遍历出来，想的多一点的就是做一个分页。滚动到底部的时候就继续请求 API 。其实这也是未思考妥当的。随着数据的加载，DOM 会越来越多，这样就导致了性能开销的问题产生了，当页面上的 DOM 太多的时候，难免给我的客户端造成一定的压力，所以对于长列表渲染的时候，建议将 DOM 移除掉，类似于图片懒加载的模式，只有出现在视图上的 DOM 才是重要的 DOM。网络上有一些很好的解决方案，如 <a href="https://github.com/Akryum/vue-virtual-scroller">vue-virtual-scroller</a> 库等等，大家可以理性的选择。</p>
+<blockquote>
+<p>接上文：<a href="https://www.jianshu.com/p/def55b3aef81">Vue 项目性能优化</a>
+参考链接：<a href="https://juejin.im/post/6850037281559543821">总结我对 Vue 项目上线做的一些基本优化</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/vue%E6%80%A7%E8%83%BD%E4%BC%98%E5%8C%96-%E7%BB%AD.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

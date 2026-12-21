@@ -1,0 +1,137 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q63 如何设计实现无缝轮播 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q63 如何设计实现无缝轮播</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/108">如何设计实现无缝轮播</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<p>代码千万种，这里主要说一下两种实现思想：</p>
+<ol>
+<li>每次轮播元素动画执行到末尾的时候迅速让其位置恢复原位，造成视觉上的无缝轮播</li>
+<li>将轮播元素复制一份，第一个 <code>item</code> 元素轮播执行完后将其删除后添加在整个轮播列表的最后，造成循环轮播</li>
+</ol>
+<pre><code class="language-html">&lt;div class=&quot;slide&quot;&gt;
+  &lt;ul&gt;
+    &lt;li&gt;图片1&lt;/li&gt;
+    &lt;li&gt;图片2&lt;/li&gt;
+    &lt;li&gt;图片3&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+</code></pre>
+<p>1、最外层 <code>div.slide</code> 定宽、相对定位 <code>relative</code></p>
+<p>2、<code>ul</code> 足够宽，最起码 <code>li 数\*li 宽度</code>，这里有个技巧，直接 <code>width: 9999em</code>，目的是让里面的所有 <code>li</code> 一字排开</p>
+<p>3、滚动效果通过控制 <code>ul</code> 的 <code>left</code> 或者 <code>transform</code> 来进行滚动效果</p>
+<p>4、到了最后一个 <code>li</code>，往后看第一个 <code>li</code> 的时：</p>
+<p>4.1、准备继续滚动，把最后一个的 <code>li</code> 设置为相对定位 <code>relative</code>，<code>left</code> 值为此时此刻相对 <code>ul</code> 的位置（设置的时候不要带缓动效果），目的是让最后一个 <code>li</code> 不动。</p>
+<p>4.2、然后把 <code>ul</code> 的 <code>left</code> 或者 <code>transform</code> 设为 0（这步没有缓动效果），</p>
+<p>4.3、然后再正常的开始一样出现第一个 <code>li</code> 的滚动效果（这步有缓动效果）</p>
+<p>4.4、最后等无缝的第一个 <code>li</code> 效果完成后，把最后一个 <code>li</code> 的 <code>left</code> 值复原为 0</p>
+<p>5、到第一个 <code>li</code>，往前看最后一个 <code>li</code> 时，也是和上面同理</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;ie=edge&quot; /&gt;
+    &lt;title&gt;轮播&lt;/title&gt;
+    &lt;style&gt;
+      * {
+        padding: 0;
+        margin: 0;
+        list-style: none;
+      }
+      #continer {
+        width: 300px;
+        height: 200px;
+        position: relative;
+        margin: 20px auto;
+        border: 1px solid;
+        overflow: hidden;
+      }
+      #lunbo {
+        width: 9999em;
+        height: 100%;
+        position: absolute;
+        top: 0;
+        left: 0;
+      }
+      li {
+        float: left;
+        width: 300px;
+        height: 200px;
+        text-align: center;
+        line-height: 200px;
+        color: brown;
+        font-size: 30px;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;continer&quot;&gt;
+      &lt;ul class=&quot;ul&quot; id=&quot;lunbo&quot;&gt;
+        &lt;li class=&quot;list&quot;&gt;1&lt;/li&gt;
+        &lt;li class=&quot;list&quot;&gt;2&lt;/li&gt;
+        &lt;li class=&quot;list&quot;&gt;3&lt;/li&gt;
+        &lt;li class=&quot;list&quot;&gt;4&lt;/li&gt;
+        &lt;li class=&quot;list&quot;&gt;5&lt;/li&gt;
+      &lt;/ul&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+  &lt;script src=&quot;./js/jquery3.0.min.js&quot;&gt;&lt;/script&gt;
+  &lt;script&gt;
+    let selectNum = 0;
+    function lunboFun(selectNum, time) {
+      $(&quot;#lunbo&quot;).animate(
+        {
+          left: -1 * selectNum * 300,
+        },
+        time,
+        () =&gt; {
+          selectNum++;
+          setTimeout(() =&gt; {
+            if (selectNum &gt; 4) {
+              selectNum = 0;
+              $(&quot;ul li:last&quot;).css(
+                {
+                  position: &quot;absolute&quot;,
+                },
+                0
+              );
+              $(&quot;ul li:last&quot;).animate(
+                {
+                  left: -300,
+                },
+                0
+              );
+              $(&quot;#lunbo&quot;).animate(
+                {
+                  left: 300,
+                },
+                0
+              );
+            } else if (selectNum &lt; 3) {
+              $(&quot;ul li:last&quot;).css(
+                {
+                  position: &quot;relative&quot;,
+                  left: 0,
+                },
+                0
+              );
+            }
+            lunboFun(selectNum, 1000);
+          }, 2000);
+        }
+      );
+    }
+    lunboFun(selectNum, 1000);
+  &lt;/script&gt;
+&lt;/html&gt;
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q63-%E5%A6%82%E4%BD%95%E8%AE%BE%E8%AE%A1%E5%AE%9E%E7%8E%B0%E6%97%A0%E7%BC%9D%E8%BD%AE%E6%92%AD.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

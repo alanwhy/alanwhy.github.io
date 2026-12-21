@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>加减乘除精度丢失算法 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>加减乘除精度丢失算法</h1><h3>加法函数（精度丢失问题）</h3>
+<pre><code class="language-js">/**
+ * @param { number } arg1
+ * @param { number } arg2
+ */
+export function add(arg1, arg2) {
+  let r1, r2, m;
+  try {
+    r1 = arg1.toString().split(&quot;.&quot;)[1].length;
+  } catch (e) {
+    r1 = 0;
+  }
+  try {
+    r2 = arg2.toString().split(&quot;.&quot;)[1].length;
+  } catch (e) {
+    r2 = 0;
+  }
+  m = Math.pow(10, Math.max(r1, r2));
+  return (arg1 * m + arg2 * m) / m;
+}
+</code></pre>
+<h3>减法函数（精度丢失问题）</h3>
+<pre><code class="language-js">/**
+ * @param { number } arg1
+ * @param { number } arg2
+ */
+export function sub(arg1, arg2) {
+  let r1, r2, m, n;
+  try {
+    r1 = arg1.toString().split(&quot;.&quot;)[1].length;
+  } catch (e) {
+    r1 = 0;
+  }
+  try {
+    r2 = arg2.toString().split(&quot;.&quot;)[1].length;
+  } catch (e) {
+    r2 = 0;
+  }
+  m = Math.pow(10, Math.max(r1, r2));
+  n = r1 &gt;= r2 ? r1 : r2;
+  return Number(((arg1 * m - arg2 * m) / m).toFixed(n));
+}
+</code></pre>
+<h3>除法函数（精度丢失问题）</h3>
+<pre><code class="language-js">/**
+ * @param { number } num1
+ * @param { number } num2
+ */
+export function division(num1, num2) {
+  let t1, t2, r1, r2;
+  try {
+    t1 = num1.toString().split(&quot;.&quot;)[1].length;
+  } catch (e) {
+    t1 = 0;
+  }
+  try {
+    t2 = num2.toString().split(&quot;.&quot;)[1].length;
+  } catch (e) {
+    t2 = 0;
+  }
+  r1 = Number(num1.toString().replace(&quot;.&quot;, &quot;&quot;));
+  r2 = Number(num2.toString().replace(&quot;.&quot;, &quot;&quot;));
+  return (r1 / r2) * Math.pow(10, t2 - t1);
+}
+</code></pre>
+<h3>乘法函数（精度丢失问题）</h3>
+<pre><code class="language-js">/**
+ * @param { number } num1
+ * @param { number } num2
+ */
+export function mcl(num1, num2) {
+  let m = 0,
+    s1 = num1.toString(),
+    s2 = num2.toString();
+  try {
+    m += s1.split(&quot;.&quot;)[1].length;
+  } catch (e) {}
+  try {
+    m += s2.split(&quot;.&quot;)[1].length;
+  } catch (e) {}
+  return (
+    (Number(s1.replace(&quot;.&quot;, &quot;&quot;)) * Number(s2.replace(&quot;.&quot;, &quot;&quot;))) /
+    Math.pow(10, m)
+  );
+}
+</code></pre>
+<blockquote>
+<p>原文：<a href="https://juejin.cn/post/6844904090313424903#heading-105">https://juejin.cn/post/6844904090313424903#heading-105</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E5%8A%A0%E5%87%8F%E4%B9%98%E9%99%A4%E7%B2%BE%E5%BA%A6%E4%B8%A2%E5%A4%B1%E7%AE%97%E6%B3%95.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

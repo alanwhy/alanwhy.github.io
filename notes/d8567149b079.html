@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>centos docker 常用命令 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Linux</div><h1>centos docker 常用命令</h1><p>docker --version</p>
+<p>systemctl start docker</p>
+<p>systemctl status docker 查看运行状态</p>
+<p>docker run -itd --name mysql -p 3306:3306 -e=MYSQL_ROOT_PASSWORD=123456 mysql</p>
+<p>docker run 命令来创建</p>
+<p>itd 交互式终端后台运行</p>
+<p>name 指定容器名称</p>
+<p>p 指定映射端口</p>
+<p>最后 Mysql 比较特殊，需要指定 MYSQL_ROOT_PASSWORD 变量</p>
+<ul>
+<li>mysql 镜像名称</li>
+</ul>
+<p>docker ps 查看运行的镜像</p>
+<p>docker ps -a 查看所有镜像</p>
+<p>修改镜像加速</p>
+<p>vi /etc/docker/daemon.json</p>
+<p>{</p>
+<p>&quot;registry-mirrors&quot;: [&quot;https://registry.docker-cn.com&quot;]</p>
+<p>}</p>
+<p>systemctl daemon-reload</p>
+<p>systemctl restart docker</p>
+<p>删除停止容器</p>
+<p>docker rm names/id</p>
+<p>删除运行中的容器</p>
+<p>docker stop names/id</p>
+<p>docker rm names/id</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/linux/centos-docker-%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,122 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>面试题flex 关于弹性盒子中 flex 0 1 auto 的一系列问题 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 面经</div><h1>面试题flex 关于弹性盒子中 flex 0 1 auto 的一系列问题</h1><h4>第一问 弹性盒子中 flex: 0 1 auto 表示什么意思</h4>
+<p>三个参数分别对应的是 <code>flex-grow</code>, <code>flex-shrink</code> 和 <code>flex-basis</code>，默认值为 0 1 auto。</p>
+<p>1.<code>flex-grow</code> 属性定义项目的放大比例，默认为 0，即如果存在剩余空间，也不放大。</p>
+<p>2.<code>flex-shrink</code> 属性定义了项目的缩小比例，默认为 1，即如果空间不足，该项目将缩小。</p>
+<p>3.<code>flex-basis</code> 属性定义了在分配多余空间之前，项目占据的主轴空间（main size）。</p>
+<h4>第二问 求最终 left、right 的宽度</h4>
+<pre><code class="language-html">&lt;div class=&quot;container&quot;&gt;
+  &lt;div class=&quot;left&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;right&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  * {
+    padding: 0;
+    margin: 0;
+  }
+  .container {
+    width: 600px;
+    height: 300px;
+    display: flex;
+  }
+  .left {
+    flex: 1 2 500px;
+    background: red;
+  }
+  .right {
+    flex: 2 1 400px;
+    background: blue;
+  }
+&lt;/style&gt;
+</code></pre>
+<p>样式说明</p>
+<ol>
+<li>
+<p>父元素 container 的 width 为 600px</p>
+</li>
+<li>
+<p>left 元素 <code>flex-grow</code> 为 1，<code>flex-shrink</code> 为 2，<code>flex-basis</code> 为 500px</p>
+</li>
+<li>
+<p>right 元素 <code>flex-grow</code> 为 2，<code>flex-shrink</code> 为 1，<code>flex-basis</code> 为 400px</p>
+</li>
+</ol>
+<p>解题</p>
+<p>left 和 right 的主轴空间和大于父元素的宽度 超了 300px</p>
+<blockquote>
+<p>500 + 400 = 900 - 600 = 300</p>
+</blockquote>
+<p>总权重为</p>
+<blockquote>
+<p>2 <em>500 + 1</em> 400 = 1400</p>
+</blockquote>
+<p>超出了 所以是收缩 则分别的收缩长度</p>
+<blockquote>
+<p>left：300 <em>2</em> 500 / 1400 = 214.28
+right: 300 <em>1</em> 400 / 1400 = 85.72</p>
+</blockquote>
+<p>最终宽度</p>
+<blockquote>
+<p>leftWidth：500 - 214.28 = 285.72
+rightWidth：400 - 85.72 = 314.28</p>
+</blockquote>
+<h4>第三问 求最终 left、right 的宽度（变形）</h4>
+<pre><code class="language-html">&lt;div class=&quot;container&quot;&gt;
+  &lt;div class=&quot;left&quot;&gt;&lt;/div&gt;
+  &lt;div class=&quot;right&quot;&gt;&lt;/div&gt;
+&lt;/div&gt;
+
+&lt;style&gt;
+  * {
+    padding: 0;
+    margin: 0;
+  }
+  .container {
+    width: 600px;
+    height: 300px;
+    display: flex;
+  }
+  .left {
+    flex: 1 2 300px;
+    background: red;
+  }
+  .right {
+    flex: 2 1 200px;
+    background: blue;
+  }
+&lt;/style&gt;
+</code></pre>
+<p>样式说明</p>
+<ol>
+<li>
+<p>父元素 container 的 width 为 600px</p>
+</li>
+<li>
+<p>left 元素 <code>flex-grow</code> 为 1，<code>flex-shrink</code> 为 2，<code>flex-basis</code> 为 300px</p>
+</li>
+<li>
+<p>right 元素 <code>flex-grow</code> 为 2，<code>flex-shrink</code> 为 1，<code>flex-basis</code> 为 200px</p>
+</li>
+</ol>
+<p>剩余空间，是超出的情况</p>
+<blockquote>
+<p>600 - 300 - 200 = 100</p>
+</blockquote>
+<p>所以多出来的均分则是用 flex-grow</p>
+<blockquote>
+<p>100 / (1 + 2) = 33.33</p>
+</blockquote>
+<p>所以最后宽度</p>
+<blockquote>
+<p>leftWidth：300 + 1 <em>33.33 = 333.33
+rightWidth：200 + 2</em> 33.33 = 266.67</p>
+</blockquote>
+<blockquote>
+<p>原文链接：
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/380">弹性盒子中 flex: 0 1 auto 表示什么意思</a> &gt; <a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/381">求最终 left、right 的宽度</a> &gt; <a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/382">求最终 left、right 的宽度（变形）</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E9%9D%A2%E7%BB%8F/%E9%9D%A2%E8%AF%95%E9%A2%98flex-%E5%85%B3%E4%BA%8E%E5%BC%B9%E6%80%A7%E7%9B%92%E5%AD%90%E4%B8%AD-flex-0-1-auto-%E7%9A%84%E4%B8%80%E7%B3%BB%E5%88%97%E9%97%AE%E9%A2%98.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

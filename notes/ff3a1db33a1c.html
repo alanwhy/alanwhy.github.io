@@ -1,0 +1,159 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实现一个数组 包含对象等类型元素 去重函数 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>实现一个数组 包含对象等类型元素 去重函数</h1><p>我们之前看过了 手写数组去重、扁平化函数 ，以及 不产生新数组，删除数组里的重复元素 ，这里再次加深一下，如果是数组元素包含对象等类型，又该如何去重喃？</p>
+<p>示例如下：</p>
+<ol>
+<li>如传入的数组元素为 <code>[123, &quot;meili&quot;, &quot;123&quot;, &quot;mogu&quot;, 123]</code> ，则输出： <code>[123, &quot;meili&quot;, &quot;123&quot;, &quot;mogu&quot;]</code></li>
+<li>如传入的数组元素为 <code>[123, [1, 2, 3], [1, &quot;2&quot;, 3], [1, 2, 3], &quot;meili&quot;]</code> ，则输出： <code>[123, [1, 2, 3], [1, &quot;2&quot;, 3], &quot;meili&quot;]</code></li>
+<li>如传入的数组元素为 <code>[123, {a: 1}, {a: {b: 1}}, {a: &quot;1&quot;}, {a: {b: 1}}, &quot;meili&quot;]</code> ，则输出： <code>[123, {a: 1}, {a: {b: 1}}, {a: &quot;1&quot;}, &quot;meili&quot;]</code></li>
+</ol>
+<h3>基础：JSON.stringify 去重</h3>
+<pre><code class="language-js">const removeDuplicates = (arr) =&gt; {
+  let map = new Map();
+  arr.forEach((item) =&gt; {
+    map.set(JSON.stringify(item), item);
+  });
+  return [...map.values()];
+};
+
+// 测试
+removeDuplicates([123, &quot;meili&quot;, &quot;123&quot;, &quot;mogu&quot;, 123]);
+// [123, &quot;meili&quot;, &quot;123&quot;, &quot;mogu&quot;]
+removeDuplicates([123, [1, 2, 3], [1, &quot;2&quot;, 3], [1, 2, 3], &quot;meili&quot;]);
+// [123, [1, 2, 3], [1, &quot;2&quot;, 3], &quot;meili&quot;]
+removeDuplicates([
+  123,
+  { a: 1 },
+  { a: { b: 1 } },
+  { a: &quot;1&quot; },
+  { a: { b: 1 } },
+  &quot;meili&quot;,
+]);
+// [123, {a: 1}, a: {b: 1}, {a: &quot;1&quot;}, &quot;meili&quot;]
+</code></pre>
+<h3>深入一下</h3>
+<p>使用 <code>JSON.stringify</code> ，如果数组元素是 <code>object</code> 类型且里面键的顺序不同则会认为是两个不同放入数组元素</p>
+<pre><code class="language-js">let o1 = { a: 1, b: 2 };
+let o2 = { b: 2, a: 1 };
+JSON.stringify(o1);
+// &quot;{&quot;a&quot;:1,&quot;b&quot;:2}&quot;
+JSON.stringify(o2);
+// &quot;{&quot;b&quot;:2,&quot;a&quot;:1}&quot;
+JSON.stringify(o1) === JSON.stringify(o2);
+// false
+</code></pre>
+<p>解决思路：</p>
+<p>一个数组（包含对象等类型元素）去重函数，需要在基础类型判断相等条件下满足以下条件：</p>
+<ul>
+<li>如果元素是数组类型，则需要数组中的每一项相等</li>
+<li>如果元素是对象类型，则需要对象中的每个键值对相等</li>
+</ul>
+<p>去重本身就是遍历数组，然后比较数组中的每一项是否相等而已，所以关键步骤有两步：<strong>比较</strong>、<strong>去重</strong></p>
+<p>比较：</p>
+<ul>
+<li>首先判断类型是否一致，类型不一致则返回认为两个数组元素是不同的，否则继续</li>
+<li>如果是数组类型，则递归比较数组中的每个元素是否相等</li>
+<li>如果是对象类型，则递归比较对象中的每个键值对是否相等</li>
+<li>否则，直接 <code>===</code> 比较</li>
+</ul>
+<p>去重：</p>
+<ul>
+<li>采用 <code>reduce</code> 去重，初始 <code>accumulator</code> 为 <code>[]</code></li>
+<li>采用 <code>findIndex</code> 找到 <code>accumulator</code> 是否包含相同元素，如果不包含则加入，否则不加入</li>
+<li>返回最终的 <code>accumulator</code> ，则为去重后的数组</li>
+</ul>
+<p>代码实现：</p>
+<pre><code class="language-js">// 获取类型
+const getType = (function () {
+  const class2type = {
+    &quot;[object Boolean]&quot;: &quot;boolean&quot;,
+    &quot;[object Number]&quot;: &quot;number&quot;,
+    &quot;[object String]&quot;: &quot;string&quot;,
+    &quot;[object Function]&quot;: &quot;function&quot;,
+    &quot;[object Array]&quot;: &quot;array&quot;,
+    &quot;[object Date]&quot;: &quot;date&quot;,
+    &quot;[object RegExp]&quot;: &quot;regexp&quot;,
+    &quot;[object Object]&quot;: &quot;object&quot;,
+    &quot;[object Error]&quot;: &quot;error&quot;,
+    &quot;[object Symbol]&quot;: &quot;symbol&quot;,
+  };
+
+  return function getType(obj) {
+    if (obj == null) {
+      return obj + &quot;&quot;;
+    }
+    // javascript高级程序设计中提供了一种方法,可以通用的来判断原始数据类型和引用数据类型
+    const str = Object.prototype.toString.call(obj);
+    return typeof obj === &quot;object&quot; || typeof obj === &quot;function&quot;
+      ? class2type[str] || &quot;object&quot;
+      : typeof obj;
+  };
+})();
+
+/**
+ * 判断两个元素是否相等
+ * @param {any} o1 比较元素
+ * @param {any} o2 其他元素
+ * @returns {Boolean} 是否相等
+ */
+const isEqual = (o1, o2) =&gt; {
+  const t1 = getType(o1);
+  const t2 = getType(o2);
+
+  // 比较类型是否一致
+  if (t1 !== t2) return false;
+
+  // 类型一致
+  if (t1 === &quot;array&quot;) {
+    // 首先判断数组包含元素个数是否相等
+    if (o1.length !== o2.length) return false;
+    // 比较两个数组中的每个元素
+    return o1.every((item, i) =&gt; {
+      // return item === target
+      return isEqual(item, o2[i]);
+    });
+  }
+
+  if (t2 === &quot;object&quot;) {
+    // object类型比较类似数组
+    const keysArr = Object.keys(o1);
+    if (keysArr.length !== Object.keys(o2).length) return false;
+    // 比较每一个元素
+    return keysArr.every((k) =&gt; {
+      return isEqual(o1[k], o2[k]);
+    });
+  }
+
+  return o1 === o2;
+};
+
+// 数组去重
+const removeDuplicates = (arr) =&gt; {
+  return arr.reduce((accumulator, current) =&gt; {
+    const hasIndex = accumulator.findIndex((item) =&gt; isEqual(current, item));
+    if (hasIndex === -1) {
+      accumulator.push(current);
+    }
+    return accumulator;
+  }, []);
+};
+
+// 测试
+removeDuplicates([
+  123,
+  { a: 1 },
+  { a: { b: 1 } },
+  { a: &quot;1&quot; },
+  { a: { b: 1 } },
+  &quot;meili&quot;,
+  { a: 1, b: 2 },
+  { b: 2, a: 1 },
+]);
+// [123, {a: 1}, a: {b: 1}, {a: &quot;1&quot;}, &quot;meili&quot;, {a: 1, b: 2}]
+</code></pre>
+<blockquote>
+<p>原文链接：<a href="https://mp.weixin.qq.com/s/UAnAMDMt2dAsYMFXYn5G9Q">实现一个数组（包含对象等类型元素）去重函数</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E6%95%B0%E7%BB%84-%E5%8C%85%E5%90%AB%E5%AF%B9%E8%B1%A1%E7%AD%89%E7%B1%BB%E5%9E%8B%E5%85%83%E7%B4%A0-%E5%8E%BB%E9%87%8D%E5%87%BD%E6%95%B0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

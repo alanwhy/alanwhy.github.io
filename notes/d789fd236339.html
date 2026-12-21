@@ -1,0 +1,346 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>常用开发小技巧 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>常用开发小技巧</h1><h4>写在前面</h4>
+<h4>JavaScript 篇</h4>
+<p>1.格式化金钱</p>
+<pre><code class="language-js">const ThousandNum = (num) =&gt; num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, &quot;,&quot;);
+const money = ThousandNum(20190214);
+// money =&gt; &quot;20,190,214&quot;
+</code></pre>
+<p>2.取整</p>
+<p>代替正数的 <code>Math.floor()</code>，代替负数的 <code>Math.ceil()</code></p>
+<pre><code class="language-js">const num1 = ~~1.69;
+const num2 = 1.69 | 0;
+const num3 = 1.69 &gt;&gt; 0;
+// num1 num2 num3 =&gt; 1 1 1
+</code></pre>
+<p>3.转数值</p>
+<p>只对 <code>null</code> 、<code>&quot;&quot;</code> 、<code>false</code> 、<code>数值字符串</code> 有效</p>
+<pre><code class="language-js">const num1 = +null;
+const num2 = +&quot;&quot;;
+const num3 = +false;
+const num4 = +&quot;169&quot;;
+// num1 num2 num3 num4 =&gt; 0 0 0 169
+</code></pre>
+<p>4.精确小数</p>
+<pre><code class="language-js">const RoundNum = (num, decimal) =&gt; Math.round(num * 10 ** decimal) / 10 ** decimal;
+const num = RoundNum(1.69, 1);
+// num =&gt; 1.7
+</code></pre>
+<p>5.取最小最大值</p>
+<pre><code class="language-js">const arr = [0, 1, 2];
+const min = Math.min(...arr);
+const max = Math.max(...arr);
+// min max =&gt; 0 2
+</code></pre>
+<p>6.判断数据类型</p>
+<pre><code class="language-js">function DataType(tgt, type) {
+  const dataType = Object.prototype.toString
+    .call(tgt)
+    .replace(/\[object (\w+)\]/, &quot;$1&quot;)
+    .toLowerCase();
+  return type ? dataType === type : dataType;
+}
+DataType(&quot;young&quot;); // &quot;string&quot;
+DataType(20190214); // &quot;number&quot;
+DataType(true); // &quot;boolean&quot;
+DataType([], &quot;array&quot;); // true
+DataType({}, &quot;array&quot;); // false
+</code></pre>
+<p>7.是否为空对象</p>
+<pre><code class="language-js">const obj = {};
+const flag = DataType(obj, &quot;object&quot;) &amp;&amp; !Object.keys(obj).length;
+// flag =&gt; true
+</code></pre>
+<p>8.克隆数组</p>
+<pre><code class="language-js">const _arr = [0, 1, 2];
+const arr = [..._arr];
+// arr =&gt; [0, 1, 2]
+</code></pre>
+<p>9.合并数组</p>
+<pre><code class="language-js">const arr1 = [0, 1, 2];
+const arr2 = [3, 4, 5];
+const arr = [...arr1, ...arr2];
+// arr =&gt; [0, 1, 2, 3, 4, 5];
+</code></pre>
+<p>10.去重数组</p>
+<pre><code class="language-js">const arr = [...new Set([0, 1, 1, null, null])];
+// arr =&gt; [0, 1, null]
+</code></pre>
+<p>11.截断数组</p>
+<pre><code class="language-js">const arr = [0, 1, 2];
+arr.length = 2;
+// arr =&gt; [0, 1]
+</code></pre>
+<p>12.交换赋值</p>
+<pre><code class="language-js">let a = 0;
+let b = 1;
+[a, b] = [b, a];
+// a b =&gt; 1 0
+</code></pre>
+<p>13.创建指定长度且值相等的数组</p>
+<pre><code class="language-javascript">const arr = new Array(3).fill(0);
+// arr =&gt; [0, 0, 0]
+</code></pre>
+<p>14.克隆对象</p>
+<pre><code class="language-javascript">const _obj = { a: 0, b: 1, c: 2 }; // 以下方法任选一种
+const obj = { ..._obj };
+const obj = JSON.parse(JSON.stringify(_obj));
+// obj =&gt; { a: 0, b: 1, c: 2 }
+</code></pre>
+<p>15.合并对象</p>
+<pre><code class="language-js">const obj1 = { a: 0, b: 1, c: 2 };
+const obj2 = { c: 3, d: 4, e: 5 };
+const obj = { ...obj1, ...obj2 };
+// obj =&gt; { a: 0, b: 1, c: 3, d: 4, e: 5 }
+</code></pre>
+<p>16.创建纯空对象</p>
+<pre><code class="language-javascript">const obj = Object.create(null);
+Object.prototype.a = 0;
+// obj =&gt; {}
+</code></pre>
+<p>17.优雅处理 Async/Await 参数</p>
+<pre><code class="language-js">function AsyncTo(promise) {
+  return promise.then((data) =&gt; [null, data]).catch((err) =&gt; [err]);
+}
+const [err, res] = await AsyncTo(Func());
+</code></pre>
+<h4>Vue 篇</h4>
+<p>1.路由懒加载</p>
+<pre><code class="language-js">import Vue from &quot;vue&quot;;
+import Router from &quot;vue-router&quot;;
+Vue.use(Router);
+
+const router = new Router({
+  routes: [
+    {
+      path: &quot;/&quot;,
+      component: () =&gt; import(&quot;xxx&quot;),
+    },
+  ],
+});
+</code></pre>
+<p>2.页面需要导入多个组件</p>
+<p>原来的写法</p>
+<pre><code class="language-js">import titleCom from &quot;@/components/home/titleCom&quot;;
+import bannerCom from &quot;@/components/home/bannerCom&quot;;
+import cellCom from &quot;@/components/home/cellCom&quot;;
+components: {
+  titleCom, bannerCom, cellCom;
+}
+</code></pre>
+<p>利用 require.context 可以写成</p>
+<pre><code class="language-js">const path = require(&quot;path&quot;);
+const files = require.context(&quot;@/components/home&quot;, false, /\.vue$/);
+const modules = {};
+files.keys().forEach((key) =&gt; {
+  const name = path.basename(key, &quot;.vue&quot;);
+  modules[name] = files(key).default || files(key);
+});
+components: modules;
+</code></pre>
+<p>API 说明</p>
+<blockquote>
+<p>实际上是 webpack 的方法,vue 工程一般基于 webpack,所以可以使用
+<code>require.context(directory,useSubdirectories,regExp)</code> &gt; &lt;br/&gt;接收三个参数:
+&lt;br/&gt;<code>directory</code>：说明需要检索的目录
+&lt;br/&gt;<code>useSubdirectories</code>：是否检索子目录
+&lt;br/&gt;<code>regExp</code>: 匹配文件的正则表达式,一般是文件名</p>
+</blockquote>
+<p>3.动态组件</p>
+<p>做一个 tab 切换时就会涉及到组件动态加载</p>
+<pre><code class="language-html">&lt;component v-bind:is=&quot;currentTabComponent&quot;&gt;&lt;/component&gt;
+</code></pre>
+<p>但是这样每次组件都会重新加载,会消耗大量性能,所以 <code>&lt;keep-alive&gt;</code> 就起到了作用</p>
+<pre><code class="language-html">&lt;keep-alive&gt;
+  &lt;component v-bind:is=&quot;currentTabComponent&quot;&gt;&lt;/component&gt;
+&lt;/keep-alive&gt;
+</code></pre>
+<p>这样切换效果没有动画效果,这个也不用着急,可以利用内置的 <code>&lt;transition&gt;</code></p>
+<pre><code class="language-html">&lt;transition&gt;
+  &lt;keep-alive&gt;
+    &lt;component v-bind:is=&quot;currentTabComponent&quot;&gt;&lt;/component&gt;
+  &lt;/keep-alive&gt;
+&lt;/transition&gt;
+</code></pre>
+<p>4.mixins</p>
+<p>有些组件有些重复的 js 逻辑,如校验手机验证码,解析时间等,mixins 就可以实现这种混入</p>
+<pre><code class="language-js">const mixin = {
+  created() {
+    this.dealTime();
+  },
+  methods: {
+    dealTime() {
+      console.log(&quot;这是mixin的dealTime里面的方法&quot;);
+    },
+  },
+};
+
+export default {
+  mixins: [mixin],
+};
+</code></pre>
+<p>5.为路径设置别名</p>
+<p>在开发过程中，我们经常需要引入各种文件，如图片、CSS、JS 等，为了避免写很长的相对路径（../），我们可以为不同的目录配置一个别名</p>
+<pre><code class="language-js">// vue-cli 2.x 配置
+// 在 webpack.base.config.js中的 resolve 配置项，在其 alias 中增加别名
+resolve: {
+    extensions: ['.js', '.vue', '.json'],
+    alias: {
+      'vue$': 'vue/dist/vue.esm.js',
+      '@': resolve('src'),
+    }
+  },
+
+// vue-cli 3.x 配置
+// 在根目录下创建vue.config.js
+var path = require('path')
+function resolve (dir) {
+  console.log(__dirname)
+  return path.join(__dirname, dir)
+}
+module.exports = {
+  chainWebpack: config =&gt; {
+    config.resolve.alias
+      .set(key, value) // key,value自行定义，比如.set('@@', resolve('src/components'))
+  }
+}
+</code></pre>
+<p>6.img 加载失败</p>
+<p>有些时候后台返回图片地址不一定能打开,所以这个时候应该加一张默认图片</p>
+<pre><code class="language-html">// page 代码
+&lt;img :src=&quot;imgUrl&quot; @error=&quot;handleError&quot; alt=&quot;&quot; /&gt;
+&lt;script&gt;
+  export default {
+    data() {
+      return {
+        imgUrl: &quot;&quot;,
+      };
+    },
+    methods: {
+      handleError(e) {
+        e.target.src = reqiure(&quot;图片路径&quot;);
+      },
+    },
+  };
+&lt;/script&gt;
+</code></pre>
+<p>7.页面统一判断</p>
+<p>在开发中经常会遇到权限判断的问题，我们又不可能在每一个页面的生命周期中去判断一下，那样太消耗时间了，处理方式：</p>
+<pre><code class="language-js">router.beforeEach((to, from, next) =&gt; {
+  myAccess.checkhaveAccess(to.path) === true ? next() : next(&quot;/forbid&quot;);
+});
+</code></pre>
+<p>8.路由的项目启动页和 404 页面</p>
+<p>404 页面指的是: 当进入一个没有 声明/没有匹配 的路由页面时就会跳转到 404 页面</p>
+<pre><code class="language-js">export default new Router({
+  routes: [
+    {
+      path: &quot;/&quot;, // 项目启动页
+      redirect: &quot;/login&quot;, // 重定向到下方声明的路由
+    },
+    {
+      path: &quot;*&quot;, // 404 页面
+      component: () =&gt; import(&quot;./notfind&quot;),
+    },
+  ],
+});
+</code></pre>
+<h4>CSS 篇</h4>
+<p>1.使用 text-align-last 对齐两端文本</p>
+<p><a href="https://codepen.io/JowayYoung/pen/ZgxZJa">在线演示</a></p>
+<pre><code class="language-html">&lt;div class=&quot;bruce flex-ct-x&quot;&gt;
+  &lt;ul class=&quot;justify-text&quot;&gt;
+    &lt;li&gt;账号&lt;/li&gt;
+    &lt;li&gt;密码&lt;/li&gt;
+    &lt;li&gt;电子邮件&lt;/li&gt;
+    &lt;li&gt;通讯地址&lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/div&gt;
+
+.justify-text { li { margin-top: 5px; padding: 0 20px; width: 100px; height: 40px; background-color: #f66; line-height:
+40px; text-align-last: justify; color: #fff; &amp;:first-child { margin-top: 0; } } }
+</code></pre>
+<p>2.使用 color 改变边框颜色</p>
+<p><code>border</code> 没有定义 <code>border-color</code> 时，设置 <code>color</code> 后，<code>border-color</code> 会被定义成 <code>color</code></p>
+<p>场景：边框颜色与文字颜色相同</p>
+<pre><code class="language-css">.elem {
+  border: 1px solid;
+  color: #f66;
+}
+</code></pre>
+<p>3.黑白图像</p>
+<p>让你的彩色照片显示黑白照片</p>
+<pre><code class="language-css">img.desaturate {
+  filter: grayscale(100%);
+  -webkit-filter: grayscale(100%);
+  -moz-filter: grayscale(100%);
+  -ms-filter: grayscale(100%);
+  -o-filter: grayscale(100%);
+}
+</code></pre>
+<p>4.将图片作为背景</p>
+<p>当给页面添加图片时，尤其需要图片是响应式的时候，最好使用 background 属性来引入图片，而不是 <code>&lt;img&gt;</code> 标签</p>
+<p>这看起来使用图片会更复杂，但实际上它会使设置图片的样式变得更加容易。有了 <code>background-size</code>, <code>background-position</code> 和其它的属性，保持或改变图片原始尺寸和宽高比会更方便</p>
+<p><code>background</code> 引入图片的一个缺点是页面的 Web 可访问性会受到轻微的影响，因为屏幕阅读器和搜索引擎无法正确地获取到图像。这个问题可以通过 CSS <code>object-fit</code> 属性解决，到目前为止除了 IE 浏览器其他的浏览器都可以使用 <code>object-fit</code>。</p>
+<pre><code class="language-html">&lt;section&gt;
+  &lt;p&gt;Img element&lt;/p&gt;
+  &lt;img src=&quot;https://tutorialzine.com/media/2016/08/bicycle.jpg&quot; alt=&quot;bicycle&quot; /&gt;
+&lt;/section&gt;
+
+&lt;section&gt;
+  &lt;p&gt;Div with background image&lt;/p&gt;
+  &lt;div&gt;&lt;/div&gt;
+&lt;/section&gt;
+</code></pre>
+<pre><code class="language-css">img {
+  width: 300px;
+  height: 200px;
+}
+
+div {
+  width: 300px;
+  height: 200px;
+  background: url(&quot;https://tutorialzine.com/media/2016/08/bicycle.jpg&quot;);
+  background-position: center center;
+  background-size: cover;
+}
+
+section {
+  float: left;
+  margin: 15px;
+}
+</code></pre>
+<p>5.保持选择器的低权重</p>
+<p>css 的选择器并不都是平等的。当初学习 CSS 时，我总是认为选择器会覆盖它上面的所有内容。然而，情况并非如此</p>
+<pre><code class="language-html">&lt;a href=&quot;#&quot; id=&quot;blue-btn&quot; class=&quot;active&quot;&gt;按钮&lt;/a&gt;
+
+a{ color: #fff; padding: 15px; } a#blue-btn { background-color: blue; } a.active { background-color: red; }
+</code></pre>
+<p>我们希望.active 类中设置的样式会生效使按钮变为红色。但是它并不会起作用，因为按钮在上面有一个 ID 选择器，它同样设置了 background-color，ID 选择器具有更高的权重，所以按钮的颜色是蓝色的</p>
+<p>权重也会叠加，于是 a#button.active 的权重要比 a#button 的高。一开始就使用高权重的选择器会导致你在后面的维护中不断的使用更高权重的选择器</p>
+<p>6.使用 rem 进行全局大小调整；使用 em 进行局部大小调整</p>
+<p>在设置根目录的基本字体大小后，例如 html 字体大小：15px；，可以将包含元素的字体大小设置为 rem</p>
+<pre><code class="language-css">article {
+  font-size: 1.25rem;
+}
+aside {
+  font-size: 0.9rem;
+}
+</code></pre>
+<p>将文本元素的字体大小设置为 em</p>
+<pre><code class="language-css">h2 {
+  font-size: 2em;
+}
+p {
+  font-size: 1em;
+}
+</code></pre>
+<h4>参考链接</h4>
+<p><a href="https://segmentfault.com/a/1190000020749133">灵活运用 JS 开发技巧</a></p>
+<p><a href="https://segmentfault.com/a/1190000020899202">灵活运用 CSS 开发技巧</a></p>
+<p><a href="https://www.jianshu.com/p/baedcedc3191">我在 vue 开发中的小技巧</a></p>
+<p><a href="http://www.imooc.com/article/283531">如何提升你的 CSS 技能，掌握这 20 个 css 技巧即可[完整版]</a></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91%E5%B0%8F%E6%8A%80%E5%B7%A7-Vue-JS-CSS.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,52 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q74 使用 JavaScript Proxy 实现简单的数据绑定 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q74 使用 JavaScript Proxy 实现简单的数据绑定</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/123">使用 JavaScript Proxy 实现简单的数据绑定</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<pre><code class="language-html">&lt;body&gt;
+  hello,world
+  &lt;input type=&quot;text&quot; id=&quot;model&quot; /&gt;
+  &lt;p id=&quot;word&quot;&gt;&lt;/p&gt;
+&lt;/body&gt;
+&lt;script&gt;
+  const model = document.getElementById(&quot;model&quot;);
+  const word = document.getElementById(&quot;word&quot;);
+  var obj = {};
+
+  // Proxy 对象用于创建一个对象的代理，从而实现基本操作的拦截和自定义（如属性查找、赋值、枚举、函数调用等）。
+  // https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Proxy
+  // const p = new Proxy(target, handler)
+  const newObj = new Proxy(obj, {
+    // 属性读取操作的捕捉器。
+    get: function (target, key, receiver) {
+      console.log(`getting ${key}!`);
+      // Reflect 是一个内置的对象，它提供拦截 JavaScript 操作的方法。这些方法与proxy handlers的方法相同。Reflect不是一个函数对象，因此它是不可构造的。
+      // https://developer.mozilla.org/zh-cn/docs/web/javascript/reference/global_objects/reflect
+      return Reflect.get(target, key, receiver);
+    },
+    // 属性设置操作的捕捉器。
+    set: function (target, key, value, receiver) {
+      console.log(&quot;setting&quot;, target, key, value, receiver);
+      if (key === &quot;text&quot;) {
+        model.value = value;
+        word.innerHTML = value;
+      }
+      return Reflect.set(target, key, value, receiver);
+    },
+  });
+
+  model.addEventListener(&quot;keyup&quot;, function (e) {
+    newObj.text = e.target.value;
+  });
+&lt;/script&gt;
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q74-%E4%BD%BF%E7%94%A8-JavaScript-Proxy-%E5%AE%9E%E7%8E%B0%E7%AE%80%E5%8D%95%E7%9A%84%E6%95%B0%E6%8D%AE%E7%BB%91%E5%AE%9A.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

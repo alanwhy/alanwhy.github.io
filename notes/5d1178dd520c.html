@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JS无形装逼 最为致命 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>JS无形装逼 最为致命</h1><h4>日历</h4>
+<p>创建过去七天的数组，如果将代码中的减号换成加号，你将得到未来 7 天的数组集合</p>
+<pre><code class="language-js">// 创建过去七天的数组
+[...Array(7).keys()].map((days) =&gt; new Date(Date.now() - 86400000 * days));
+</code></pre>
+<h4>生成随机 ID</h4>
+<pre><code class="language-js">// 生成长度为11的随机字母数字字符串
+Math.random().toString(36).substring(2);
+</code></pre>
+<h4>获取 URL 的查询参数</h4>
+<pre><code class="language-js">// 获取URL的查询参数
+q = {};
+location.search.replace(/([^?&amp;=]+)=([^&amp;]+)/g, (_, k, v) =&gt; (q[k] = v));
+q;
+</code></pre>
+<h4>本地时间</h4>
+<pre><code class="language-html">// 创建本地时间
+&lt;body onload=&quot;setInterval(()=&gt;document.body.innerHTML=new Date().toLocaleString().slice(10,19))&quot;&gt;&lt;/body&gt;
+</code></pre>
+<h4>数组混淆</h4>
+<pre><code class="language-js">// 随机更改数组元素顺序，混淆数组
+(arr) =&gt; arr.slice().sort(() =&gt; Math.random() - 0.5);
+</code></pre>
+<h4>生成随机十六进制代码（生成随机颜色）</h4>
+<pre><code class="language-js">// 生成随机十六进制代码 如：'#c618b2'
+&quot;#&quot; +
+  Math.floor(Math.random() * 0xffffff)
+    .toString(16)
+    .padEnd(6, &quot;0&quot;);
+</code></pre>
+<h4>数组去重</h4>
+<pre><code class="language-js">// 数组去重
+[...new Set(arr)];
+</code></pre>
+<h4>创建特定大小的数组</h4>
+<pre><code class="language-js">[...Array(3).keys()];
+</code></pre>
+<h4>返回一个键盘（惊呆了）</h4>
+<pre><code class="language-js">// 用字符串返回一个键盘图形
+((_) =&gt;
+  [...&quot;`1234567890-=~~QWERTYUIOP[]\\~ASDFGHJKL;'~~ZXCVBNM,./~&quot;].map(
+    (x) =&gt;
+      ((o += `/${(b = &quot;_&quot;.repeat(
+        (w = x &lt; y ? 2 : &quot; 667699&quot;[((x = [&quot;BS&quot;, &quot;TAB&quot;, &quot;CAPS&quot;, &quot;ENTER&quot;][p++] || &quot;SHIFT&quot;), p)])
+      ))}\\|`),
+      (m += y + (x + &quot;    &quot;).slice(0, w) + y + y),
+      (n += y + b + y + y),
+      (l += &quot; __&quot; + b))[73] &amp;&amp; (k.push(l, m, n, o), (l = &quot;&quot;), (m = n = o = y)),
+    (m = n = o = y = &quot;|&quot;),
+    (p = l = k = [])
+  ) &amp;&amp;
+  k.join`
+`)();
+</code></pre>
+<blockquote>
+<p>原文链接：<a href="https://juejin.im/post/5cc55eb5e51d456e577f93f0">JS 无形装逼，最为致命</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/JS%E6%97%A0%E5%BD%A2%E8%A3%85%E9%80%BC-%E6%9C%80%E4%B8%BA%E8%87%B4%E5%91%BD.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

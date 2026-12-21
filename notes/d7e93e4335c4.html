@@ -1,0 +1,259 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript条件语句优化 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>JavaScript条件语句优化</h1><blockquote>
+<p>原文链接：<a href="https://mp.weixin.qq.com/s/BESZtabG3faeZ7QDgWxPBQ">微信公众号：前端大学</a></p>
+</blockquote>
+<h3>一、使用 Array.includes 来处理多重条件</h3>
+<p>举个例子：</p>
+<pre><code class="language-js">// 条件语句
+function test(fruit) {
+  if (fruit == &quot;apple&quot; || fruit == &quot;strawberry&quot;) {
+    console.log(&quot;red&quot;);
+  }
+}
+</code></pre>
+<p>如果我们想要匹配更多的红色水果呢，比方说『樱桃』和『蔓越莓』？我们是不是得用更多的<code>||</code>来扩展这条语句？
+利用<code>Array.includes(Array.includes)</code>重写</p>
+<pre><code class="language-js">function test(fruit) {
+  // 把条件提取到数组中
+  const redFruits = [&quot;apple&quot;, &quot;strawberry&quot;, &quot;cherry&quot;, &quot;cranberries&quot;];
+
+  if (redFruits.includes(fruit)) {
+    console.log(&quot;red&quot;);
+  }
+}
+</code></pre>
+<h3>二、少写嵌套，尽早返回</h3>
+<p>为之前的例子添加两个条件：</p>
+<ul>
+<li>如果没有提供水果，抛出错误。</li>
+<li>如果该水果的数量大于 10，将其打印出来。</li>
+</ul>
+<pre><code class="language-js">function test(fruit, quantity) {
+  const redFruits = [&quot;apple&quot;, &quot;strawberry&quot;, &quot;cherry&quot;, &quot;cranberries&quot;];
+
+  // 条件 1：fruit 必须有值
+  if (fruit) {
+    // 条件 2：必须为红色
+    if (redFruits.includes(fruit)) {
+      console.log(&quot;red&quot;);
+
+      // 条件 3：必须是大量存在
+      if (quantity &gt; 10) {
+        console.log(&quot;big quantity&quot;);
+      }
+    }
+  } else {
+    throw new Error(&quot;No fruit!&quot;);
+  }
+}
+
+// 测试结果
+test(null); // 报错：No fruits
+test(&quot;apple&quot;); // 打印：red
+test(&quot;apple&quot;, 20); // 打印：red，big quantity
+</code></pre>
+<p>从嵌套来看，一共是有 3 层的判断，我们应该遵循<strong>当发现无效条件时尽早返回</strong></p>
+<pre><code class="language-js">function test(fruit, quantity) {
+  const redFruits = [&quot;apple&quot;, &quot;strawberry&quot;, &quot;cherry&quot;, &quot;cranberries&quot;];
+
+  // 条件 1：尽早抛出错误
+  if (!fruit) throw new Error(&quot;No fruit!&quot;);
+
+  // 条件2：必须为红色
+  if (redFruits.includes(fruit)) {
+    console.log(&quot;red&quot;);
+
+    // 条件 3：必须是大量存在
+    if (quantity &gt; 10) {
+      console.log(&quot;big quantity&quot;);
+    }
+  }
+}
+</code></pre>
+<p>这是种很好的代码风格，尤其是在 if 语句很长的时候
+如果反转一下条件，我们还可以进一步地减少嵌套层级。</p>
+<pre><code class="language-js">function test(fruit, quantity) {
+  const redFruits = [&quot;apple&quot;, &quot;strawberry&quot;, &quot;cherry&quot;, &quot;cranberries&quot;];
+
+  if (!fruit) throw new Error(&quot;No fruit!&quot;); // 条件 1：尽早抛出错误
+  if (!redFruits.includes(fruit)) return; // 条件 2：当 fruit 不是红色的时候，直接返回
+
+  console.log(&quot;red&quot;);
+
+  // 条件 3：必须是大量存在
+  if (quantity &gt; 10) {
+    console.log(&quot;big quantity&quot;);
+  }
+}
+</code></pre>
+<p>然而，并没有任何硬性规则要求你这么做。试想一个问题：这个版本的代码（没有嵌套）是否要比之前那个版本（条件 2 有嵌套）的更好、可读性更强？
+我觉得：我会选择前一个版本（条件 2 有嵌套）。原因在于：这样的代码比较简短和直白，一个嵌套的 if 使得结构更加清晰。条件反转会导致更多的思考过程（增加认知负担）。 ##三、使用函数默认参数和解构
+在 JavaScript 中我们经常需要检查 null / undefined 并赋予默认值</p>
+<pre><code class="language-js">function test(fruit, quantity) {
+  if (!fruit) return;
+  const q = quantity || 1; // 如果没有提供 quantity，默认为 1
+
+  console.log(`We have ${q} ${fruit}!`);
+}
+
+//测试结果
+test(&quot;banana&quot;); // We have 1 banana!
+test(&quot;apple&quot;, 2); // We have 2 apple!
+</code></pre>
+<p>我们可以通过函数的默认参数来去掉变量 q</p>
+<pre><code class="language-js">function test(fruit, quantity = 1) {
+  // 如果没有提供 quantity，默认为 1
+  if (!fruit) return;
+  console.log(`We have ${quantity} ${fruit}!`);
+}
+
+//测试结果
+test(&quot;banana&quot;); // We have 1 banana!
+test(&quot;apple&quot;, 2); // We have 2 apple!
+</code></pre>
+<p>请注意，所有的函数参数都可以有其默认值。举例来说，我们同样可以为 fruit 赋予一个默认值：<code>function test(fruit = 'unknown', quantity = 1)</code>。
+那么如果 fruit 是一个对象（Object）呢？我们还可以使用默认参数吗？</p>
+<pre><code class="language-js">function test(fruit) {
+  // 如果有值，则打印出来
+  if (fruit &amp;&amp; fruit.name) {
+    console.log(fruit.name);
+  } else {
+    console.log(&quot;unknown&quot;);
+  }
+}
+
+//测试结果
+test(undefined); // unknown
+test({}); // unknown
+test({ name: &quot;apple&quot;, color: &quot;red&quot; }); // apple
+</code></pre>
+<p>观察上面的例子，当水果名称属性存在时，我们希望将其打印出来，否则打印<code>unknown</code>。我们可以通过默认参数和解构赋值的方法来避免写出<code>fruit &amp;&amp; fruit.name</code>这种条件。
+既然我们只需要 fruit 的 name 属性，我们可以使用 {name} 来将其解构出来，之后我们就可以在代码中使用 name 变量来取代 fruit.name。
+我们还使用 {} 作为其默认值。如果我们不这么做的话，在执行 test(undefined) 时，你会得到一个错误 <code>Cannot destructure property name of 'undefined' or 'null'.</code>，因为 undefined 上并没有 name 属性。
+如果你不介意使用第三方库的话，有一些方法可以帮助减少空值（null）检查</p>
+<ul>
+<li><a href="https://lodash.com/docs/4.17.11#get">Lodash get</a> 函数</li>
+<li>Facebook 开源的 <a href="https://github.com/facebookincubator/idx">idx 库</a>（需搭配 Babeljs）</li>
+</ul>
+<p>一个使用 Lodash 的例子：</p>
+<pre><code class="language-js">//  使用 lodash 库提供的 _ 方法
+function test(fruit) {
+  console.log(_.get(fruit, 'name', 'unknown'); // 获取属性 name 的值，如果没有，设为默认值 unknown
+}
+
+//测试结果
+test(undefined); // unknown
+test({ }); // unknown
+test({ name: 'apple', color: 'red' }); // apple
+</code></pre>
+<h3>四、相较于 Switch，Map / Object 也许是更好的选择</h3>
+<pre><code class="language-js">function test(color) {
+  // 使用 switch case 来找到对应颜色的水果
+  switch (color) {
+    case &quot;red&quot;:
+      return [&quot;apple&quot;, &quot;strawberry&quot;];
+    case &quot;yellow&quot;:
+      return [&quot;banana&quot;, &quot;pineapple&quot;];
+    case &quot;purple&quot;:
+      return [&quot;grape&quot;, &quot;plum&quot;];
+    default:
+      return [];
+  }
+}
+
+//测试结果
+test(null); // []
+test(&quot;yellow&quot;); // ['banana', 'pineapple']
+</code></pre>
+<p>上面的代码看上去并没有错，但它看上去很冗长。我们可以这样写：</p>
+<pre><code class="language-js">// 使用对象字面量来找到对应颜色的水果
+const fruitColor = {
+  red: [&quot;apple&quot;, &quot;strawberry&quot;],
+  yellow: [&quot;banana&quot;, &quot;pineapple&quot;],
+  purple: [&quot;grape&quot;, &quot;plum&quot;],
+};
+
+function test(color) {
+  return fruitColor[color] || [];
+}
+</code></pre>
+<p>也可以使用<code>Map</code>来实现同样的效果（<code>Map</code>是 ES2015 引入的新的对象类型，允许你存放键值对。）</p>
+<pre><code class="language-js">// 使用 Map 来找到对应颜色的水果
+const fruitColor = new Map()
+  .set(&quot;red&quot;, [&quot;apple&quot;, &quot;strawberry&quot;])
+  .set(&quot;yellow&quot;, [&quot;banana&quot;, &quot;pineapple&quot;])
+  .set(&quot;purple&quot;, [&quot;grape&quot;, &quot;plum&quot;]);
+
+function test(color) {
+  return fruitColor.get(color) || [];
+}
+</code></pre>
+<pre><code class="language-js">// 懒人版：重构语法
+// 使用 Array.filter 实现同样的效果
+const fruits = [
+  { name: &quot;apple&quot;, color: &quot;red&quot; },
+  { name: &quot;strawberry&quot;, color: &quot;red&quot; },
+  { name: &quot;banana&quot;, color: &quot;yellow&quot; },
+  { name: &quot;pineapple&quot;, color: &quot;yellow&quot; },
+  { name: &quot;grape&quot;, color: &quot;purple&quot; },
+  { name: &quot;plum&quot;, color: &quot;purple&quot; },
+];
+
+function test(color) {
+  // 使用 Array filter 来找到对应颜色的水果
+
+  return fruits.filter((f) =&gt; f.color == color);
+}
+</code></pre>
+<h3>五、使用 Array.every 和 Array.some 来处理全部/部分满足条件</h3>
+<p>观察以下的代码，我们想要检查是否所有的水果都是红色的：</p>
+<pre><code class="language-js">const fruits = [
+  { name: &quot;apple&quot;, color: &quot;red&quot; },
+  { name: &quot;banana&quot;, color: &quot;yellow&quot; },
+  { name: &quot;grape&quot;, color: &quot;purple&quot; },
+];
+
+function test() {
+  let isAllRed = true;
+
+  // 条件：所有的水果都必须是红色
+  for (let f of fruits) {
+    if (!isAllRed) break;
+    isAllRed = f.color == &quot;red&quot;;
+  }
+
+  console.log(isAllRed); // false
+}
+</code></pre>
+<p>通过<code>Array.every</code>来缩减代码</p>
+<pre><code class="language-js">const fruits = [
+  { name: &quot;apple&quot;, color: &quot;red&quot; },
+  { name: &quot;banana&quot;, color: &quot;yellow&quot; },
+  { name: &quot;grape&quot;, color: &quot;purple&quot; },
+];
+
+function test() {
+  // 条件：（简短形式）所有的水果都必须是红色
+  const isAllRed = fruits.every((f) =&gt; f.color == &quot;red&quot;);
+
+  console.log(isAllRed); // false
+}
+</code></pre>
+<p>如果我们想要检查是否有至少一个水果是红色的，我们可以使用<code>Array.some</code></p>
+<pre><code class="language-js">const fruits = [
+  { name: &quot;apple&quot;, color: &quot;red&quot; },
+  { name: &quot;banana&quot;, color: &quot;yellow&quot; },
+  { name: &quot;grape&quot;, color: &quot;purple&quot; },
+];
+
+function test() {
+  // 条件：至少一个水果是红色的
+  const isAnyRed = fruits.some((f) =&gt; f.color == &quot;red&quot;);
+
+  console.log(isAnyRed); // true
+}
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/JavaScript%E6%9D%A1%E4%BB%B6%E8%AF%AD%E5%8F%A5%E4%BC%98%E5%8C%96.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

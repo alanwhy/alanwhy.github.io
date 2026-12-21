@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>shell 获取当前目录及子目录的文件名 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具</div><h1>shell 获取当前目录及子目录的文件名</h1><pre><code class="language-shell"># !/bin/bash
+# 获取文件夹下所有文件
+folder=&quot;./&quot;
+
+softfiles=$(find $PWD | xargs ls -ld $folder)
+for sfile in ${softfiles}; do
+    if [[ &quot;$sfile&quot; =~ json$ ]]; then # 此处是获取json后缀的文件
+        echo &quot;${sfile}&quot;
+    fi
+done
+</code></pre>
+<p>使用方式：</p>
+<ol>
+<li>将上述 shell 脚本保存到【aaa.sh】 文件</li>
+<li>将 aaa.sh 文件放到需要执行的文件目录下</li>
+<li>执行 shell 命令 <code>sh aaa.sh</code> 或 <code>sh aaa.sh &gt; name.txt</code></li>
+</ol>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/2022-02-23-shell-%E8%8E%B7%E5%8F%96%E5%BD%93%E5%89%8D%E7%9B%AE%E5%BD%95%E5%8F%8A%E5%AD%90%E7%9B%AE%E5%BD%95%E7%9A%84%E6%96%87%E4%BB%B6%E5%90%8D.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

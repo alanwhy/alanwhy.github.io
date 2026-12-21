@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>20200812 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Git</div><h1>20200812</h1><h4>设置全局基础配置</h4>
+<pre><code class="language-shell">git config --global user.name &quot;xxx&quot; // 请换成你自己的名字
+git config --global user.email &quot;xxx@xx.com&quot; // 请换成你自己的邮箱
+git config --global push.default simple // 要求 Git 版本 1.9.5 以上
+git config --global core.autocrlf false // 让Git不要管Windows/Unix换行符转换的事
+git config --global core.ignorecase false // windows设置大小写敏感
+</code></pre>
+<h4>指令将远程分支上的最新的修改下载下来</h4>
+<pre><code class="language-shell">git fetch
+git fetch origin master
+</code></pre>
+<h4>git pull</h4>
+<pre><code class="language-shell">git pull =&gt;git fetch 和 git merge
+</code></pre>
+<h4>将远程分支代码同步到本地</h4>
+<pre><code class="language-shell">git fetch origin dev（dev为远程仓库的分支名）
+# 在本地创建分支dev并切换到该分支
+git checkout -b dev(本地分支名称) origin/dev(远程分支名称)
+# 把某个分支上的内容都拉取到本地
+git pull origin dev(远程分支名称)
+</code></pre>
+<h4>查看分支情况</h4>
+<pre><code class="language-shell">git branch #查看本地所有分支
+git branch -r #查看远程所有分支
+git branch -a #查看本地及远程的所有分支
+</code></pre>
+<h4>切换分支</h4>
+<pre><code class="language-shell"># 切换到master分支
+git checkout master
+</code></pre>
+<h2>20200907</h2>
+<h4>将某个远程主机的更新，全部取回本地</h4>
+<pre><code class="language-shell">git fetch
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/git/git%E5%B8%B8%E7%94%A8%E5%91%BD%E4%BB%A4-1.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

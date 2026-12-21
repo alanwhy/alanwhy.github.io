@@ -1,0 +1,93 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>一、需求分析 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>一、需求分析</h1><p>通过点击一组图片中的某一张图片，显示出当前的图片在对话框中，并可以通过走马灯的方式左右切换出其他图片，图片大小和对话框大小为自适应 #二、实现步骤</p>
+<h3>1、布局代码</h3>
+<pre><code class="language-html">&lt;!--图片略缩图展示--&gt;
+&lt;span class=&quot;tab-pic&quot; v-if=&quot;isTabContentShow&quot; v-for=&quot;data of tabledata&quot;&gt;
+  &lt;img
+    :src=&quot;item.dcid&quot;
+    v-if=&quot;item.format.toUpperCase() == 'JPEG' || item.format.toUpperCase() == 'PNG' || item.format.toUpperCase() == 'JPG'&quot;
+    @click=&quot;ShowBigPic($event, items.aList, index)&quot;
+    :title=&quot;items.startDate + '年 ' + data.name&quot;
+    v-for=&quot;(item, index) of items.aList&quot;
+    :key=&quot;item.dcid&quot;
+  /&gt;
+  &lt;div v-else class=&quot;data-null&quot;&gt;
+    &lt;img src=&quot;static/img/null.png&quot; style=&quot;cursor:default&quot; /&gt;
+    &lt;div class=&quot;data-null-info&quot;&gt;暂无图片&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/span&gt;
+&lt;!-- 图片弹窗 --&gt;
+&lt;el-dialog
+  :title=&quot;imgtitle&quot;
+  :visible.sync=&quot;dialogVisible&quot;
+  :before-close=&quot;closeBigPic&quot;
+  top=&quot;1vh&quot;
+  :width=&quot;this.dialogwidth&quot;
+&gt;
+  &lt;div class=&quot;dialog-img&quot;&gt;
+    &lt;el-carousel
+      indicator-position=&quot;none&quot;
+      :autoplay=&quot;false&quot;
+      :initial-index=&quot;this.carouselArrIndex&quot;
+      :height=&quot;this.dialogheight&quot;
+      arrow=&quot;always&quot;
+      v-if=&quot;isCarouselShow&quot;
+      @change=&quot;changeCarousel&quot;
+    &gt;
+      &lt;el-carousel-item v-for=&quot;carousel of carouselArr&quot; :key=&quot;carousel.dcid&quot;&gt;
+        &lt;img ref=&quot;carouselIMG&quot; :src=&quot;carousel.dcid&quot; /&gt;
+      &lt;/el-carousel-item&gt;
+    &lt;/el-carousel&gt;
+  &lt;/div&gt;
+&lt;/el-dialog&gt;
+</code></pre>
+<h3>2、逻辑代码</h3>
+<h4>2.1、data 中的设置</h4>
+<pre><code class="language-js">  data() {
+    return {
+      imgsrc: '',
+      imgtitle: '',
+      carouselArr: [],
+      carouselArrIndex: 0,
+      radio: '1',
+      activeName: '0',
+      dialogheight: &quot;500px&quot;,
+      dialogwidth: &quot;50%&quot;,
+      ......
+  },
+</code></pre>
+<h4>2.2、方法代码</h4>
+<pre><code class="language-js">  methods: {
+    ......
+    ShowBigPic(e, data, index) {
+      let title = e.target.title
+      this.imgtitle = title
+      this.carouselArr = data
+      this.carouselArrIndex = index
+      this.dialogheight = e.target.naturalHeight.toString() + &quot;px&quot;
+      this.dialogwidth = e.target.naturalWidth.toString() + &quot;px&quot;
+      this.changeIsCarouselShow(true)
+      this.changeDialogVisible(true)
+    },
+    changeCarousel(e) {
+      this.dialogheight = this.$refs.carouselIMG[e].naturalHeight + &quot;px&quot;
+      this.dialogwidth = this.$refs.carouselIMG[e].naturalWidth + &quot;px&quot;
+    }
+  },
+</code></pre>
+<h3>3、样式表</h3>
+<p>自己搞定(╯•̀ὤ•́)╯ #三、效果展示
+<img src="https://upload-images.jianshu.io/upload_images/12877063-55a3d2075881cc32.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="图片展示.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-c72869ddc7672765.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="图片弹出展示01.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-e84249672cacef28.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="图片弹出展示02.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h2>四、自卖自夸</h2>
+<ul>
+<li>UI 设计很舒适，符合大众审美</li>
+<li>图片展示方式很 nice</li>
+<li>走马灯与对话框完美自适应</li>
+<li>可用性很强啊！</li>
+</ul>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/element-ui%E5%AF%B9%E8%AF%9D%E6%A1%86%E4%B8%8E%E8%B5%B0%E9%A9%AC%E7%81%AF%E4%B8%80%E8%B5%B7%E7%94%A8.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

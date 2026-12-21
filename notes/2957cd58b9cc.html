@@ -1,0 +1,75 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>js数组reduce高级应用 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>js数组reduce高级应用</h1><h4>计算数组中每个元素出现的次数</h4>
+<pre><code class="language-js">let names = [&quot;Alice&quot;, &quot;Bob&quot;, &quot;Tiff&quot;, &quot;Bruce&quot;, &quot;Alice&quot;];
+
+let nameNum = names.reduce((pre, cur) =&gt; {
+  if (cur in pre) {
+    pre[cur]++;
+  } else {
+    pre[cur] = 1;
+  }
+  return pre;
+}, {});
+console.log(nameNum); //{Alice: 2, Bob: 1, Tiff: 1, Bruce: 1}
+</code></pre>
+<h4>数组去重</h4>
+<pre><code class="language-js">let arr = [1, 2, 3, 4, 4, 1];
+let newArr = arr.reduce((pre, cur) =&gt; {
+  if (!pre.includes(cur)) {
+    return pre.concat(cur);
+  } else {
+    return pre;
+  }
+}, []);
+console.log(newArr); // [1, 2, 3, 4]
+</code></pre>
+<h4>将二维数组转化为一维</h4>
+<pre><code class="language-js">let arr = [
+  [0, 1],
+  [2, 3],
+  [4, 5],
+];
+let newArr = arr.reduce((pre, cur) =&gt; {
+  return pre.concat(cur);
+}, []);
+console.log(newArr); // [0, 1, 2, 3, 4, 5]
+</code></pre>
+<h4>将多维数组转化为一维</h4>
+<pre><code class="language-js">let arr = [
+  [0, 1],
+  [2, 3],
+  [4, [5, 6, 7]],
+];
+const newArr = function (arr) {
+  return arr.reduce((pre, cur) =&gt; pre.concat(Array.isArray(cur) ? newArr(cur) : cur), []);
+};
+console.log(newArr(arr)); //[0, 1, 2, 3, 4, 5, 6, 7]
+</code></pre>
+<h4>对象里的属性求和</h4>
+<pre><code class="language-js">var result = [
+  {
+    subject: &quot;math&quot;,
+    score: 10,
+  },
+  {
+    subject: &quot;chinese&quot;,
+    score: 20,
+  },
+  {
+    subject: &quot;english&quot;,
+    score: 30,
+  },
+];
+
+var sum = result.reduce(function (prev, cur) {
+  return cur.score + prev;
+}, 0);
+console.log(sum); //60
+</code></pre>
+<blockquote>
+<p>原文链接： <a href="https://www.jianshu.com/p/e375ba1cfc47">JS 数组 reduce()方法详解及高级技巧</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/js%E6%95%B0%E7%BB%84reduce%E9%AB%98%E7%BA%A7%E5%BA%94%E7%94%A8.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JavaScript算法 取出两个数组不同的元素或者相同的元素 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>JavaScript算法 取出两个数组不同的元素或者相同的元素</h1><h4>取出相同的元素</h4>
+<pre><code class="language-js">getArrEqual(arr1, arr2) {
+    let newArr = [];
+    for (let i = 0; i &lt; arr2.length; i++) {
+        for (let j = 0; j &lt; arr1.length; j++) {
+            if(arr1[j] === arr2[i]){
+                newArr.push(arr1[j]);
+            }
+        }
+    }
+    return newArr;
+},
+</code></pre>
+<h4>取出不同的元素</h4>
+<pre><code class="language-js">getArrDifference(arr1, arr2) {
+    return arr1.concat(arr2).filter(function(v, i, arr) {
+        return arr.indexOf(v) === arr.lastIndexOf(v);
+    });
+}
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/JavaScript%E7%AE%97%E6%B3%95-%E5%8F%96%E5%87%BA%E4%B8%A4%E4%B8%AA%E6%95%B0%E7%BB%84%E4%B8%8D%E5%90%8C%E7%9A%84%E5%85%83%E7%B4%A0%E6%88%96%E8%80%85%E7%9B%B8%E5%90%8C%E7%9A%84%E5%85%83%E7%B4%A0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

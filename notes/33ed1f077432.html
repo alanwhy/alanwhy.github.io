@@ -1,0 +1,47 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>git commit 规范参考 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Git</div><h1>git commit 规范参考</h1><h4>Angular 团队的 commit 规范</h4>
+<p>它的 message 格式如下:</p>
+<pre><code class="language-shell">&lt;type&gt;(&lt;scope&gt;): &lt;subject&gt;
+// 空一行
+&lt;body&gt;
+// 空一行
+&lt;footer&gt;
+</code></pre>
+<p>分别对应 Commit message 的三个部分：Header，Body 和 Footer。</p>
+<h5>Header</h5>
+<p>Header 部分只有一行，包括三个字段：type（必需）、scope（可选）和 subject（必需）。</p>
+<ul>
+<li>type: 用于说明 commit 的类型。一般有以下几种:</li>
+</ul>
+<blockquote>
+<ul>
+<li><code>feat</code>: 新增 feature</li>
+<li><code>fix</code>: 修复 bug</li>
+<li><code>docs</code>: 仅仅修改了文档，如 readme.md</li>
+<li><code>style</code>: 仅仅是对格式进行修改，如逗号、缩进、空格等。不改变代码逻辑。</li>
+<li><code>refactor</code>: 代码重构，没有新增功能或修复 bug</li>
+<li><code>perf</code>: 优化相关，如提升性能、用户体验等。</li>
+<li><code>test</code>: 测试用例，包括单元测试、集成测试。</li>
+<li><code>chore</code>: 改变构建流程、或者增加依赖库、工具等。</li>
+<li><code>revert</code>: 版本回滚</li>
+<li><code>scope</code>: 用于说明 commit 影响的范围，比如: views, component, utils, test...</li>
+<li><code>subject</code>: commit 目的的简短描述</li>
+</ul>
+</blockquote>
+<h5>Body</h5>
+<p>对本次 commit 修改内容的具体描述, 可以分为多行。如下所示:</p>
+<pre><code class="language-shell"># body: 72-character wrapped. This should answer:
+# * Why was this change necessary?
+# * How does it address the problem?
+# * Are there any side effects?
+# initial commit
+</code></pre>
+<h5>Footer</h5>
+<p>一些备注, 通常是 BREAKING CHANGE(当前代码与上一个版本不兼容) 或修复的 bug(关闭 Issue) 的链接。</p>
+<blockquote>
+<p>原文链接：# <a href="https://segmentfault.com/a/1190000021634111">你可能已经忽略的 git commit 规范</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/git/git-commit-%E8%A7%84%E8%8C%83%E5%8F%82%E8%80%83.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q95 模拟实现一个深拷贝 并考虑对象相互引用以及 Symbol 拷贝的情况 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q95 模拟实现一个深拷贝 并考虑对象相互引用以及 Symbol 拷贝的情况</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/148">模拟实现一个深拷贝，并考虑对象相互引用以及 Symbol 拷贝的情况</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<p>主要问题是</p>
+<ol>
+<li><code>symbol</code> 作为 key，不会被遍历到，所以 stringify 和 parse 是不行的</li>
+<li>有环引用，stringify 和 parse 也会报错</li>
+</ol>
+<p>我们另外用 <code>getOwnPropertySymbols</code> 可以获取 symbol key 可以解决问题 1，用集合记忆曾经遍历过的对象可以解决问题 2。当然，还有很多数据类型要独立去拷贝。比如拷贝一个 <code>RegExp</code>，lodash 是最全的数据类型拷贝了，有空可以研究一下</p>
+<pre><code class="language-js">function deepCopy(target, cache = new Set()) {
+  if (typeof target !== &quot;object&quot; || cache.has(target)) {
+    return target;
+  }
+  if (Array.isArray(target)) {
+    target.map((t) =&gt; {
+      cache.add(t);
+      return t;
+    });
+  } else {
+    return [
+      ...Object.keys(target),
+      ...Object.getOwnPropertySymbols(target),
+    ].reduce(
+      (res, key) =&gt; {
+        cache.add(target[key]);
+        res[key] = deepCopy(target[key], cache);
+        return res;
+      },
+      target.constructor !== Object
+        ? Object.create(target.constructor.prototype)
+        : {}
+    );
+  }
+}
+</code></pre>
+<p>另外，如果不考虑用 symbol 做 key，还有两种黑科技深拷贝，可以解决环引用的问题，比 stringify 和 parse 优雅强一些</p>
+<pre><code class="language-js">function deepCopyByHistory(target) {
+  const prev = history.state;
+  history.replaceState(target, document.title);
+  const res = history.state;
+  history.replaceState(prev, document.title);
+  return res;
+}
+
+async function deepCopyByMessageChannel(target) {
+  return new Promise((resolve) =&gt; {
+    const channel = new MessageChannel();
+    channel.port2.onmessage = (ev) =&gt; resolve(ev.data);
+    channel.port1.postMessage(target);
+  }).then((data) =&gt; data);
+}
+</code></pre>
+<p>无论哪种方法，它们都有一个共性：<strong>失去了继承关系</strong>，所以剩下的需要我们手动补上去了，故有 <code>Object.create(target.constructor.prototype)</code>的操作</p>
+<h6>方法二</h6>
+<pre><code class="language-js">const symbolName = Symbol();
+const obj = {
+  objNumber: new Number(1),
+  number: 1,
+  objString: new String(&quot;ss&quot;),
+  string: &quot;stirng&quot;,
+  objRegexp: new RegExp(&quot;\\w&quot;),
+  regexp: /w+/g,
+  date: new Date(),
+  function: function () {},
+  array: [{ a: 1 }, 2],
+  [symbolName]: 111,
+};
+obj.d = obj;
+
+const isObject = (obj) =&gt;
+  obj !== null &amp;&amp; (typeof obj === &quot;object&quot; || typeof obj === &quot;function&quot;);
+const isFunction = (obj) =&gt; typeof obj === &quot;function&quot;;
+function deepClone(obj, hash = new WeakMap()) {
+  if (hash.get(obj)) {
+    // 环处理
+    return hash.get(obj);
+  }
+  if (!isObject(obj)) {
+    return obj;
+  }
+
+  if (isFunction(obj)) {
+    // function返回原引用
+    return obj;
+  }
+
+  let cloneObj;
+
+  const Constructor = obj.constructor;
+
+  switch (Constructor) {
+    case Boolean:
+    case Date:
+      return new Date(+obj);
+    case Number:
+    case String:
+    case RegExp:
+      return new Constructor(obj);
+    default:
+      cloneObj = new Constructor();
+      hash.set(obj, cloneObj);
+  }
+
+  [
+    ...Object.getOwnPropertyNames(obj),
+    ...Object.getOwnPropertySymbols(obj),
+  ].forEach((k) =&gt; {
+    cloneObj[k] = deepClone(obj[k], hash);
+  });
+  return cloneObj;
+}
+
+const o = deepClone(obj);
+console.log(o.objNumber === obj.objNumber);
+console.log(o.number === obj.number);
+console.log(o.objString === obj.objString);
+console.log(o.string === obj.string);
+console.log(o.objRegexp === obj.objRegexp);
+console.log(o.regexp === obj.regexp);
+console.log(o.date === obj.date);
+console.log(o.function === obj.function);
+console.log(o.array[0] === obj.array[0]);
+console.log(o[symbolName] === obj[symbolName]);
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q95-%E6%A8%A1%E6%8B%9F%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E6%B7%B1%E6%8B%B7%E8%B4%9D-%E5%B9%B6%E8%80%83%E8%99%91%E5%AF%B9%E8%B1%A1%E7%9B%B8%E4%BA%92%E5%BC%95%E7%94%A8%E4%BB%A5%E5%8F%8A-Symbol-%E6%8B%B7%E8%B4%9D%E7%9A%84%E6%83%85%E5%86%B5.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

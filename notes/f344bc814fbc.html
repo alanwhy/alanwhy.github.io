@@ -1,0 +1,31 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>将字符串转化为驼峰命名 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 面试之编程题</div><h1>将字符串转化为驼峰命名</h1><p>css 中经常有类似 background-image 这种通过 - 连接的字符，通过 javascript 设置样式的时候需要将这种样式转换成 backgroundImage 驼峰格式，请完成此转换功能</p>
+<ol>
+<li>以 - 为分隔符，将第二个起的非空单词首字母转为大写</li>
+<li>-webkit-border-image 转换后的结果为 webkitBorderImage</li>
+</ol>
+<pre><code class="language-js">function cssStyle2DomStyle(sName) {
+  var arr = sName.split(&quot;&quot;);
+  //判断第一个是不是 '-'，是的话就删除
+  if (arr.indexOf(&quot;-&quot;) == 0) arr.splice(0, 1);
+  //处理剩余的'-'
+  for (var i = 0; i &lt; arr.length; i++) {
+    if (arr[i] == &quot;-&quot;) {
+      arr.splice(i, 1);
+      arr[i] = arr[i].toUpperCase();
+    }
+  }
+  return arr.join(&quot;&quot;);
+}
+</code></pre>
+<pre><code class="language-js">return sName.replace(/\-[a-z]/g, function (a, b) {
+  return b == 0 ? a.replace(&quot;-&quot;, &quot;&quot;) : a.replace(&quot;-&quot;, &quot;&quot;).toUpperCase();
+});
+</code></pre>
+<blockquote>
+<p>原题：<a href="https://www.nowcoder.com/practice/2ded24e34ec34325a62d42d0c8479bae?tpId=2&amp;tqId=10861&amp;rp=1&amp;ru=%2Factivity%2Foj&amp;qru=%2Fta%2Ffront-end%2Fquestion-ranking&amp;tab=answerKey">戳我</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E9%9D%A2%E8%AF%95%E4%B9%8B%E7%BC%96%E7%A8%8B%E9%A2%98/2021-03-07-%E5%B0%86%E5%AD%97%E7%AC%A6%E4%B8%B2%E8%BD%AC%E5%8C%96%E4%B8%BA%E9%A9%BC%E5%B3%B0%E5%91%BD%E5%90%8D.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

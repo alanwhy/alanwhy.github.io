@@ -1,0 +1,163 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端开发 热更新原理 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>前端开发 热更新原理</h1><h4>提出问题</h4>
+<ul>
+<li>文件内容变更了，浏览器是怎么知道的呢？</li>
+<li>css 文件内容变更了，没有刷新页面 怎么加载最新的内容呢？ ###结论
+websocket
+浏览器和服务器先建立好链接，服务器就可以直接通知到客户端了。这个时候无论是 pc 上还是手机上都可以随时根据需要刷新或者加载资源。</li>
+</ul>
+<h4>实现思维</h4>
+<ul>
+<li>
+<p>服务器和浏览器通过 websocket 建立链接。</p>
+</li>
+<li>
+<p>服务器和浏览器规定好消息的规则，是刷新页面还是更新 css。</p>
+<p>1.服务端使用 node 创建一个 websocket 服务。 2.浏览器使用 websocket 创建一个链接和服务器进行链接。 3.双方通过对应的 api 进行数据的操作。</p>
+</li>
+</ul>
+<h4>实现思路</h4>
+<p>浏览器收到命令为：htmlFileChange ，此时浏览器刷新；
+浏览器收到命令为：cssFileChange，此时不刷新页面，自动加载 css 文件；</p>
+<h6>服务端</h6>
+<pre><code class="language-js">//web-socket.js 创建 ws 服务
+var ws = require(&quot;nodejs-websocket&quot;);//需要安装这个包
+
+module.exports = function(){
+    return function () {
+        console.log(&quot;重度前端提醒，开始建立连接...&quot;)
+
+
+
+    var sessions = [];//存放每一个链接对象
+    var server = ws.createServer(function (conn) {
+        sessions.push(conn);//将新的链接对象存放在数组中
+
+        conn.on(&quot;text&quot;, function (str) {
+            console.log(&quot;收到的信息为:&quot; + str)
+            sessions.forEach(item=&gt;{
+                item.sendText(str) //所有客户端都发送消息
+            });
+
+        });
+        conn.on(&quot;close&quot;, function (code, reason) {
+            console.log(&quot;关闭连接&quot;)
+        });
+        conn.on(&quot;error&quot;, function (code, reason) {
+            console.log(&quot;异常关闭&quot;)
+        });
+    }).listen(6152)
+    console.log(&quot;WebSocket建立完毕&quot;)
+}
+</code></pre>
+<pre><code class="language-js">//server.js http 服务代码
+let http = require(&quot;http&quot;);
+let fs = require(&quot;fs&quot;);
+let webSocket = require(&quot;./node/web-socket&quot;);
+
+const BASEROOT = process.cwd(); //获得当前的执行路径
+//读取 index.html内容
+let getPageHtml = function () {
+  let data = fs.readFileSync(BASEROOT + &quot;/html/index.html&quot;);
+  return data.toString();
+};
+//读取 index.css内容
+let getPageCss = function () {
+  let data = fs.readFileSync(BASEROOT + &quot;/html/index.css&quot;);
+  return data.toString();
+};
+
+//node 端 开启 ws 服务
+webSocket()();
+
+http
+  .createServer(function (req, res) {
+    //创建 http 服务
+
+    let body = &quot;&quot;,
+      url = req.url;
+
+    req.on(&quot;data&quot;, function (chunk) {
+      body += chunk;
+    });
+
+    req.on(&quot;end&quot;, function () {
+      //路由简单处理 根据不同路径输出不同内容给浏览器
+      if (url.indexOf(&quot;/index.css&quot;) &gt; -1) {
+        res.write(getPageCss());
+      } else {
+        res.write(getPageHtml());
+      }
+
+      res.end();
+    });
+  })
+  .listen(6151);
+
+console.log(&quot;重度前端提醒...... server start&quot;);
+</code></pre>
+<h6>客户端</h6>
+<pre><code class="language-js">//index.html 布局代码省略
+
+const nick = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;, &quot;d&quot;, &quot;e&quot;, &quot;f&quot;, &quot;g&quot;, &quot;aa&quot;, &quot;cc&quot;];
+let index = 0;
+// Create WebSocket connection.
+const socket = new WebSocket(&quot;ws://10.70.69.191:6152&quot;);
+
+// Connection opened
+socket.addEventListener(&quot;open&quot;, function (event) {
+  socket.send(navigator.userAgent);
+});
+
+// 监听服务器推送的消息
+socket.addEventListener(&quot;message&quot;, function (event) {
+  if (index &gt; nick.length) {
+    index = 0; //只是为了每次输出不同的昵称，没实际意义
+  }
+
+  var ele = document.createElement(&quot;div&quot;);
+  ele.innerHTML = nick[index] + &quot;:&quot; + event.data;
+  if (event.data === &quot;htmlFileChange&quot;) {
+    //html 文件更新了 刷新当前页面
+    location.reload();
+  }
+  if (event.data === &quot;cssFileChange&quot;) {
+    //css 文件更新了 刷新当前页面
+    reloadCss();
+  }
+  document.getElementById(&quot;content&quot;).append(ele);
+  index += 1;
+});
+//重新加载 css
+function reloadCss() {
+  var cssUrl = [],
+    links = document.getElementsByTagName(&quot;link&quot;),
+    len = links.length;
+  for (var i = 0; i &lt; len; i++) {
+    var url = links[i].href;
+    document.getElementsByTagName(&quot;head&quot;)[0].appendChild(getLinkNode(url)); //创建新的 css 标签
+    document.getElementsByTagName(&quot;head&quot;)[0].removeChild(links[i]); //移除原有 css
+  }
+  console.log(document.getElementsByTagName(&quot;head&quot;)[0]);
+
+  function getLinkNode(cssUrl) {
+    var node = document.createElement(&quot;link&quot;);
+    node.href = cssUrl;
+    node.rel = &quot;stylesheet&quot;;
+    return node;
+  }
+}
+
+document.getElementById(&quot;btn1&quot;).onclick = function () {
+  socket.send(document.getElementById(&quot;message&quot;).value);
+  document.getElementById(&quot;message&quot;).value = &quot;&quot;;
+};
+</code></pre>
+<p>代码地址：<a href="https://github.com/bigerfe/hotUpdate-demo">https://github.com/bigerfe/hotUpdate-demo</a></p>
+<blockquote>
+<p>原文链接： <a href="https://segmentfault.com/a/1190000018077961">简单聊聊前端开发中的热更新原理</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/%E5%89%8D%E7%AB%AF%E5%BC%80%E5%8F%91-%E7%83%AD%E6%9B%B4%E6%96%B0%E5%8E%9F%E7%90%86.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

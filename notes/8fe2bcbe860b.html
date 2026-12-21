@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>节流手段rAF requestAnimationFrame · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>节流手段rAF requestAnimationFrame</h1><h4>定义</h4>
+<p>告诉浏览器——你希望执行一个动画，并且要求浏览器在下次重绘之前调用指定的回调函数更新动画。该方法需要传入一个回调函数作为参数，该回调函数会在浏览器下一次重绘之前执行。————《MDN Web Docs》</p>
+<p>就是在用这个可以一直重绘动画，然后让人看起来是个动画，重绘的这个过程是个很频繁的操作，所以如果我们自己写，不加以干涉，在性能和资源上会造成严重的浪费，所以我们可以使用 requestAnimationFrame 来使用我们的动画看起来很流畅，又不会频繁调用</p>
+<p>rAF：也算是一种节流手段，原生 api，旨在使动画在尽量少占用资源的情况下使动画流畅</p>
+<p>lodash 中相对应的*.throttle 和*.debounce 挺好的实现了防抖和节流
+具体的防抖和节流知识点，戳：<a href="https://www.jianshu.com/p/8ed93e9bc00d">js 防抖&amp;节流</a> ###优缺点 ######优点</p>
+<ul>
+<li>目标是 60fps（16 毫秒的一帧），浏览器将决定如何安排渲染的最佳时间。</li>
+<li>相对简单和标准的 API，未来不会改变，减少维护成本。 ######缺点</li>
+<li>rAF 是内部 api，所以我们并不方便修改</li>
+<li>如果浏览器选项卡没有激活，就用不了</li>
+<li>兼容性不好，在 IE9，Opera Mini 和旧 Android 中仍然不支持</li>
+<li>node 中不能使用 ###代码 demo
+实现一个小黑块的移动</li>
+</ul>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;ie=edge&quot; /&gt;
+    &lt;title&gt;rAF使用&lt;/title&gt;
+    &lt;style&gt;
+      #SomeElementYouWantToAnimate {
+        width: 100px;
+        height: 100px;
+        background-color: #000;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;SomeElementYouWantToAnimate&quot;&gt;&lt;/div&gt;
+    &lt;script&gt;
+      var start = null;
+      var element = document.getElementById(&quot;SomeElementYouWantToAnimate&quot;);
+      element.style.position = &quot;absolute&quot;;
+      /**
+       * @method 移动我们的小黑方块
+       */
+      function step(timestamp) {
+        if (!start) start = timestamp;
+        var progress = timestamp - start;
+        element.style.left = Math.min(progress / 10, 200) + &quot;px&quot;;
+        if (progress &lt; 2000) {
+          window.requestAnimationFrame(step);
+        }
+      }
+
+      window.requestAnimationFrame(step);
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<blockquote>
+<p>原文链接：<a href="https://juejin.im/post/5cce5380f265da03826129bf">前端战五渣学 JavaScript——防抖、节流和 rAF</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E8%8A%82%E6%B5%81%E6%89%8B%E6%AE%B5rAF-requestAnimationFrame.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

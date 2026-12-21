@@ -1,0 +1,317 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cesium 与 webpack4.0 初始化开发 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / WebGIS</div><h1>Cesium 与 webpack4.0 初始化开发</h1><h4>需要的支持储备</h4>
+<ul>
+<li>已经安装好 node.js，6 版本及更高，并且是 LTS 版本</li>
+<li>一个支持 webgl 的浏览器</li>
+</ul>
+<h4>创建一个 webpack 项目</h4>
+<p>1、新建项目文件夹 cesium-webpack-demo</p>
+<p>2、在文件夹下打开命令行，输入</p>
+<pre><code class="language-shell">npm init -y
+</code></pre>
+<p><code>-y</code>为默认初始化的配置，可以不加</p>
+<p>3、创建好<code>package.json</code>文件后，新建 src 文件夹，创建模版文件 <code>index.html</code>和 webpack 入口文件 <code>index.js</code></p>
+<p>index.html</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;title&gt;cesium&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;cesiumContainer&quot;&gt;&lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>index.js</p>
+<pre><code class="language-javascript">console.log(&quot;hello world&quot;)
+</code></pre>
+<p>4、安装并配置 webpack</p>
+<pre><code class="language-shell">npm i webpack -D
+</code></pre>
+<p>在项目根目录下创建<code>webpack.config.js</code>的文件，并写入配置</p>
+<pre><code class="language-js">const path = require(&quot;path&quot;);
+const webpack = require(&quot;webpack&quot;);
+
+module.exports = {
+  context: __dirname,
+  entry: {
+    app: &quot;./src/index.js&quot;,
+  },
+  output: {
+    filename: &quot;[name].js&quot;,
+    path: path.resolve(__dirname, &quot;dist&quot;),
+  },
+};
+</code></pre>
+<p>此处配置了 context 环境的基本路径，设置<code>src/index.js</code>作为入口文件，并命名为 app</p>
+<p>5、安装并配置 loader</p>
+<pre><code class="language-shell">npm i style-loader css-loader url-loader -D
+</code></pre>
+<p>修改配置</p>
+<pre><code class="language-js">const path = require(&quot;path&quot;);
+const webpack = require(&quot;webpack&quot;);
+
+module.exports = {
+  context: __dirname,
+  entry: {
+    app: &quot;./src/index.js&quot;,
+  },
+  output: {
+    filename: &quot;[name].js&quot;,
+    path: path.resolve(__dirname, &quot;dist&quot;),
+  },
+  module: {
+    rules: [
+      {
+        test: /\.css$/,
+        use: [&quot;style-loader&quot;, &quot;css-loader&quot;],
+      },
+      {
+        test: /\.(png|gif|jpg|jpeg|svg|xml|json)$/,
+        use: [&quot;url-loader&quot;],
+      },
+    ],
+  },
+};
+</code></pre>
+<p>6、安装并配置 Plugins</p>
+<pre><code class="language-shell">npm i html-webpack-plugin -D
+</code></pre>
+<p>并设置模版</p>
+<pre><code class="language-js">const path = require(&quot;path&quot;);
+const webpack = require(&quot;webpack&quot;);
+const HtmlWebpackPlugin = require(&quot;html-webpack-plugin&quot;);
+
+module.exports = {
+  context: __dirname,
+  entry: {
+    app: &quot;./src/index.js&quot;,
+  },
+  output: {
+    filename: &quot;[name].js&quot;,
+    path: path.resolve(__dirname, &quot;dist&quot;),
+  },
+  module: {
+    rules: [
+      {
+        test: /\.css$/,
+        use: [&quot;style-loader&quot;, &quot;css-loader&quot;],
+      },
+      {
+        test: /\.(png|gif|jpg|jpeg|svg|xml|json)$/,
+        use: [&quot;url-loader&quot;],
+      },
+    ],
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: &quot;src/index.html&quot;,
+    }),
+  ],
+};
+</code></pre>
+<p>7、配置脚本</p>
+<p>在<code>package.json</code>中新增脚本</p>
+<pre><code class="language-json">&quot;scripts&quot;: {
+    &quot;build&quot;: &quot;node_modules/.bin/webpack --config webpack.config.js&quot;
+  },
+</code></pre>
+<blockquote>
+<p>⚠️ 注意：配置了 node_modules 后可以采用项目本身的 webpack 进行打包操作，如果想使用全局的 webpack 进行打包，需要执行命令<code>npm i webpack -g</code>进行全局安装，修改配置为<code>webpack --config webpack.config.js</code></p>
+</blockquote>
+<p>8、打包测试</p>
+<p>输入命令</p>
+<pre><code class="language-shell">npm run build
+</code></pre>
+<p>项目目录下生成新的文件夹 dist，其中包含 index.html 和 app.js 文件，用浏览器打开 index.html，控制台输出 hello world</p>
+<p>9、安装 webpack-dev-server 快速提供开发版本查看</p>
+<pre><code class="language-shell">npm i webpack-dev-server webpack-cli -D
+</code></pre>
+<p>在<code>package.json</code>中新增脚本</p>
+<pre><code class="language-json">&quot;scripts&quot;: {
+    &quot;build&quot;: &quot;node_modules/.bin/webpack --config webpack.config.js&quot;,
+    &quot;start&quot;: &quot;node_modules/.bin/webpack-dev-server --config webpack.config.js --open&quot;
+  },
+</code></pre>
+<p>在<code>webpack.config.js</code>中新增配置</p>
+<pre><code class="language-js">const path = require(&quot;path&quot;);
+const webpack = require(&quot;webpack&quot;);
+const HtmlWebpackPlugin = require(&quot;html-webpack-plugin&quot;);
+
+module.exports = {
+  context: __dirname,
+  entry: {
+    app: &quot;./src/index.js&quot;,
+  },
+  output: {
+    filename: &quot;[name].js&quot;,
+    path: path.resolve(__dirname, &quot;dist&quot;),
+  },
+  module: {
+    rules: [
+      {
+        test: /\.css$/,
+        use: [&quot;style-loader&quot;, &quot;css-loader&quot;],
+      },
+      {
+        test: /\.(png|gif|jpg|jpeg|svg|xml|json)$/,
+        use: [&quot;url-loader&quot;],
+      },
+    ],
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: &quot;src/index.html&quot;,
+    }),
+  ],
+  devServer: {
+    contentBase: path.join(__dirname, &quot;dist&quot;),
+  },
+};
+</code></pre>
+<p>控制台输入</p>
+<pre><code class="language-shell">npm start
+</code></pre>
+<p>浏览器自动打开到<code>http://localhost:8080</code>，可以看到控制台输出 hello world</p>
+<p>10、添加 cesium 到项目中</p>
+<pre><code class="language-shell">npm i cesium -D
+</code></pre>
+<blockquote>
+<p>注意：cesium 是个庞大复杂的库，除了 js 脚本，还包含了大量的 css，image，json 等，与其他 npm 模块不同，cesium 没有入口点，需要自行配置，下面我们进行配置，来解决一些 cesium 的怪癖</p>
+</blockquote>
+<p>在<code>webpack.config.js</code>中新增配置</p>
+<pre><code class="language-js">const path = require(&quot;path&quot;);
+const webpack = require(&quot;webpack&quot;);
+const HtmlWebpackPlugin = require(&quot;html-webpack-plugin&quot;);
+const cesiumSource = &quot;node_modules/cesium/Source&quot;;
+const cesiumWorkers = &quot;../Build/Cesium/Workers&quot;;
+
+module.exports = {
+  context: __dirname,
+  entry: {
+    app: &quot;./src/index.js&quot;,
+  },
+  output: {
+    filename: &quot;[name].js&quot;,
+    path: path.resolve(__dirname, &quot;dist&quot;),
+    // needed to compile mutiline strings in Cesium
+    sourcePrefix: &quot;&quot;,
+  },
+  amd: {
+    // enable webpack-friendly use of require in Cesium
+    toUrlUndefined: true,
+  },
+  node: {
+    // Resolve node module use of fs
+    fs: &quot;empty&quot;,
+  },
+  resolve: {
+    alias: {
+      // Cesium module name
+      cesium: path.resolve(__dirname, cesiumSource),
+    },
+  },
+  module: {
+    rules: [
+      {
+        test: /\.css$/,
+        use: [&quot;style-loader&quot;, &quot;css-loader&quot;],
+      },
+      {
+        test: /\.(png|gif|jpg|jpeg|svg|xml|json)$/,
+        use: [&quot;url-loader&quot;],
+      },
+    ],
+  },
+  plugins: [
+    new HtmlWebpackPlugin({
+      template: &quot;src/index.html&quot;,
+    }),
+  ],
+  devServer: {
+    contentBase: path.join(__dirname, &quot;dist&quot;),
+  },
+};
+</code></pre>
+<p>配置说明</p>
+<ul>
+<li><code>output.sourcePrefix</code>：cesium 有多行字符串实例，需要用空前缀覆盖这个默认值</li>
+<li><code>amd.toUrlUndefined</code>：AMD webpack 用来评估<code>require</code>语法版本不符合标准 toUrl 功能</li>
+<li><code>node.fs</code>：解决<code>fs</code>模块的一些第三方使用情况</li>
+<li><code>resolve</code>：为<code>cesium</code>新增一个别名</li>
+</ul>
+<p>11、拷贝管理 cesium 的静态文件</p>
+<p>引入<code>copy-webpack-plugin</code></p>
+<pre><code class="language-shell">npm i copy-webpack-plugin -D
+</code></pre>
+<p>配置<code>webpack.config.js</code></p>
+<pre><code class="language-js">const CopyWebpackPlugin = require(&quot;copy-webpack-plugin&quot;);
+
+plugins: [
+    new HtmlWebpackPlugin({
+      template: &quot;src/index.html&quot;,
+    }),
+    // copy Cesium Assets,Widgets,and Workers to a static directory
+    new CopyWebpackPlugin([
+      {
+        from: path.join(cesiumSource, cesiumWorkers),
+        to: &quot;Workers&quot;,
+      },
+    ]),
+    new CopyWebpackPlugin([
+      {
+        from: path.join(cesiumSource, &quot;Assets&quot;),
+        to: &quot;Assets&quot;,
+      },
+    ]),
+    new CopyWebpackPlugin([
+      {
+        from: path.join(cesiumSource, &quot;Widgets&quot;),
+        to: &quot;Widgets&quot;,
+      },
+    ]),
+    new webpack.DefinePlugin({
+      // define relative base path in cesium fro loading assets
+      CESIUM_BASE_URL: JSON.stringify(&quot;&quot;),
+    }),
+  ],
+</code></pre>
+<p>12、程序引入 ceisum 的方式</p>
+<p>CommonJS</p>
+<pre><code class="language-js">// 引入整库
+var Cesium = require(&quot;cesium/Cesium&quot;)
+var viewer = new Cesium.Viewer('cesiumContainer')
+
+// 按需引入
+var Color = require(&quot;cesium/Core/Color&quot;)
+var color = Color.fromRandom()
+</code></pre>
+<p>ES6</p>
+<pre><code class="language-javascript">// 引入整库
+import Cesium from &quot;cesium/Cesium&quot;
+var viewer = new Cesium.Viewer(&quot;cesiumContainer&quot;)
+// 按需引入
+import Color from &quot;cesium/Core/Color&quot;
+var color = Color.fromRandom()
+</code></pre>
+<p>需要引入资源文件</p>
+<pre><code class="language-js">require(&quot;cesium/Widgets/widgets.css&quot;)
+</code></pre>
+<p>13、最后最后！修改<code>src/index.js</code></p>
+<pre><code class="language-js">var Cesium = require(&quot;cesium/Cesium&quot;);
+require(&quot;cesium/Widgets/widgets.css&quot;);
+
+var viewer = new Cesium.Viewer(&quot;cesiumContainer&quot;);
+</code></pre>
+<p>输入<code>npm start</code>运行，浏览器查看效果</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-b2050ddcc24ecfad.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<blockquote>
+<p>源码地址：<a href="https://github.com/alanwhy/cesium-webpack-demo">https://github.com/alanwhy/cesium-webpack-demo</a>
+参考链接：<a href="http://cesium.marsgis.cn/go.html?id=12">http://cesium.marsgis.cn/go.html?id=12</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/GIS/Cesium%E4%B8%8Ewebpack4-0%E5%88%9D%E5%A7%8B%E5%8C%96%E5%BC%80%E5%8F%91.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

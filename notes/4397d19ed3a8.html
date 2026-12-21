@@ -1,0 +1,46 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q30 请把俩个数组 A1 A2 B1 B2 C1 C2 D1 D2 和 A B C D 合并为 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q30 请把俩个数组 A1 A2 B1 B2 C1 C2 D1 D2 和 A B C D 合并为</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/34">请把俩个数组 [A1, A2, B1, B2, C1, C2, D1, D2] 和 [A, B, C, D]，合并为 [A1, A2, A, B1, B2, B, C1, C2, C, D1, D2, D]</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h4>正文回答</h4>
+<pre><code class="language-js">const arr1 = [&quot;A1&quot;, &quot;A2&quot;, &quot;B1&quot;, &quot;B2&quot;, &quot;C1&quot;, &quot;C2&quot;, &quot;D1&quot;, &quot;D2&quot;];
+const arr2 = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;];
+const ret = [];
+let tmp = arr2[0];
+let j = 0;
+for (let i = 0; i &lt; arr1.length; i++) {
+  if (tmp === arr1[i].charAt(0)) {
+    ret.push(arr1[i]);
+  } else {
+    ret.push(tmp);
+    ret.push(arr1[i]);
+    tmp = arr2[++j];
+  }
+  if (i === arr1.length - 1) {
+    ret.push(tmp);
+  }
+}
+console.log(ret);
+</code></pre>
+<pre><code class="language-js">let a1 = [&quot;A1&quot;, &quot;A2&quot;, &quot;B1&quot;, &quot;B2&quot;, &quot;C1&quot;, &quot;C2&quot;, &quot;D1&quot;, &quot;D2&quot;];
+let a2 = [&quot;A&quot;, &quot;B&quot;, &quot;C&quot;, &quot;D&quot;].map((item) =&gt; {
+  return item + 3;
+});
+
+let a3 = [...a1, ...a2].sort().map((item) =&gt; {
+  if (item.includes(&quot;3&quot;)) {
+    return item.split(&quot;&quot;)[0];
+  }
+  return item;
+});
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q30-%E8%AF%B7%E6%8A%8A%E4%BF%A9%E4%B8%AA%E6%95%B0%E7%BB%84-A1-A2-B1-B2-C1-C2-D1-D2-%E5%92%8C-A-B-C-D-%E5%90%88%E5%B9%B6%E4%B8%BA.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

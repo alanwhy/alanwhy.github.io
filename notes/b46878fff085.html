@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>遍历dom树 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>遍历dom树</h1><pre><code class="language-js">function traversal(node) {
+  //对node的处理
+  if (node &amp;&amp; node.nodeType === 1) {
+    console.log(node.tagName);
+  }
+  var i = 0,
+    childNodes = node.childNodes,
+    item;
+  for (; i &lt; childNodes.length; i++) {
+    item = childNodes[i];
+    if (item.nodeType === 1) {
+      //递归先序遍历子节点
+      traversal(item);
+    }
+  }
+}
+</code></pre>
+<blockquote>
+<p>原文链接：<a href="https://github.com/airuikun/Weekly-FE-Interview/issues/4">如何遍历一个 dom 树</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E9%81%8D%E5%8E%86dom%E6%A0%91.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

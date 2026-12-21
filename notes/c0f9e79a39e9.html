@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q68 如何解决移动端 Retina 屏 1px 像素问题 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q68 如何解决移动端 Retina 屏 1px 像素问题</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/115">如何解决移动端 Retina 屏 1px 像素问题</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<p>问题是 现在已经没有 1px 的问题了啊。17 以前的 BUG 了吧？</p>
+<p><strong>造成边框变粗的原因</strong></p>
+<p>其实这个原因很简单，因为 css 中的 1px 并不等于移动设备的 1px，这些由于不同的手机有不同的像素密度。在 window 对象中有一个<code>devicePixelRatio</code>属性，他可以反应 css 中的像素与设备的像素比。</p>
+<blockquote>
+<p><code>devicePixelRatio</code>的官方的定义为：设备物理像素和设备独立像素的比例，也就是 <code>devicePixelRatio</code> = 物理像素 / 独立像素。</p>
+</blockquote>
+<p>1、0.5px 边框</p>
+<p>解决方案是通过 JavaScript 检测浏览器能否处理 0.5px 的边框，如果可以，给 html 标签元素添加个 class。</p>
+<pre><code class="language-js">if (window.devicePixelRatio &amp;&amp; devicePixelRatio &gt;= 2) {
+  var testElem = document.createElement(&quot;div&quot;);
+  testElem.style.border = &quot;.5px solid transparent&quot;;
+  document.body.appendChild(testElem);
+  if (testElem.offsetHeight == 1) {
+    document.querySelector(&quot;html&quot;).classList.add(&quot;hairlines&quot;);
+  }
+  document.body.removeChild(testElem);
+}
+// 脚本应该放在内，如果在里面运行，需要包装 $(document).ready(function() {})
+</code></pre>
+<pre><code class="language-css">div {
+  border: 1px solid #bbb;
+}
+.hairlines div {
+  border-width: 0.5px;
+}
+</code></pre>
+<p>2、使用<code>border-image</code>实现</p>
+<pre><code class="language-css">.border-bottom-1px {
+  border-width: 0 0 1px 0;
+  -webkit-border-image: url(linenew.png) 0 0 2 0 stretch;
+  border-image: url(linenew.png) 0 0 2 0 stretch;
+}
+</code></pre>
+<p>3、使用<code>background-image</code>实现</p>
+<pre><code class="language-css">.background-image-1px {
+  background: url(../img/line.png) repeat-x left bottom;
+  -webkit-background-size: 100% 1px;
+  background-size: 100% 1px;
+}
+</code></pre>
+<p>4、多背景渐变实现</p>
+<pre><code class="language-css">.background-gradient-1px {
+  background: linear-gradient(180deg, black, black 50%, transparent 50%) top left /
+      100% 1px no-repeat, linear-gradient(
+        90deg,
+        black,
+        black 50%,
+        transparent 50%
+      ) top right / 1px 100% no-repeat,
+    linear-gradient(0, black, black 50%, transparent 50%) bottom right / 100% 1px
+      no-repeat, linear-gradient(-90deg, black, black 50%, transparent 50%) bottom
+      left / 1px 100% no-repeat;
+}
+/* 或者 */
+.background-gradient-1px {
+  background: -webkit-gradient(
+      linear,
+      left top,
+      left bottom,
+      color-stop(0.5, transparent),
+      color-stop(0.5, #c8c7cc),
+      to(#c8c7cc)
+    ) left bottom repeat-x;
+  background-size: 100% 1px;
+}
+</code></pre>
+<p>5、使用<code>box-shadow</code>模拟边框</p>
+<pre><code class="language-css">.box-shadow-1px {
+  box-shadow: inset 0px -1px 1px -1px #c8c7cc;
+}
+</code></pre>
+<p>6、viewport + rem 实现</p>
+<p>7、伪类 + transform 实现</p>
+<pre><code class="language-css">/* 单条border样式设置 */
+.scale-1px {
+  position: relative;
+  border: none;
+}
+.scale-1px:after {
+  content: &quot;&quot;;
+  position: absolute;
+  bottom: 0;
+  background: #000;
+  width: 100%;
+  height: 1px;
+  -webkit-transform: scaleY(0.5);
+  transform: scaleY(0.5);
+  -webkit-transform-origin: 0 0;
+  transform-origin: 0 0;
+}
+
+/* 四条boder样式设置 */
+.scale-1px {
+  position: relative;
+  margin-bottom: 20px;
+  border: none;
+}
+.scale-1px:after {
+  content: &quot;&quot;;
+  position: absolute;
+  top: 0;
+  left: 0;
+  border: 1px solid #000;
+  -webkit-box-sizing: border-box;
+  box-sizing: border-box;
+  width: 200%;
+  height: 200%;
+  -webkit-transform: scale(0.5);
+  transform: scale(0.5);
+  -webkit-transform-origin: left top;
+  transform-origin: left top;
+}
+</code></pre>
+<pre><code class="language-js">// 判断是否 Retina 屏
+if (window.devicePixelRatio &amp;&amp; devicePixelRatio &gt;= 2) {
+  document.querySelector(&quot;ul&quot;).className = &quot;scale-1px&quot;;
+}
+</code></pre>
+<blockquote>
+<p>参考原文 <a href="https://juejin.cn/post/6844903456717668359">7 种方法解决移动端 Retina 屏幕 1px 边框问题</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q68-%E5%A6%82%E4%BD%95%E8%A7%A3%E5%86%B3%E7%A7%BB%E5%8A%A8%E7%AB%AF-Retina-%E5%B1%8F-1px-%E5%83%8F%E7%B4%A0%E9%97%AE%E9%A2%98.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

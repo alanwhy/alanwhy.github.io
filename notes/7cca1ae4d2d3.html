@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q99 编程算法题 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q99 编程算法题</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/153">编程算法题</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<h6>题目</h6>
+<p>用 JavaScript 写一个函数，输入 int 型，返回整数逆序后的字符串。如：输入整型 1234，返回字符串“4321”。要求必须使用递归函数调用，不能用全局变量，输入函数必须只有一个参数传入，必须返回字符串。</p>
+<h6>回答</h6>
+<pre><code class="language-js">function fun(num) {
+  let num1 = num / 10;
+  let num2 = num % 10;
+  if (num1 &lt; 1) {
+    return num;
+  } else {
+    num1 = Math.floor(num1);
+    return `${num2}${fun(num1)}`;
+  }
+}
+var a = fun(12345);
+console.log(a);
+console.log(typeof a);
+</code></pre>
+<pre><code class="language-js">function test(num) {
+  var str = num + &quot;&quot;;
+  if (str.length &gt; 1) {
+    var newStr = str.substring(str.length - 1);
+    var oldStr = str.substring(0, str.length - 1);
+    return newStr + test(oldStr);
+  } else {
+    return num;
+  }
+}
+
+var s = test(1234);
+
+console.log(s);
+</code></pre>
+<pre><code class="language-js">function numberReverse(num) {
+  const str = num.toString();
+  return str.length === 1
+    ? str
+    : numberReverse(str.substring(1)) + str.substring(0, 1);
+}
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q99-%E7%BC%96%E7%A8%8B%E7%AE%97%E6%B3%95%E9%A2%98.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

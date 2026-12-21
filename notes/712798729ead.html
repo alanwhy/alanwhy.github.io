@@ -1,0 +1,132 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>2019年一些前端的面试题 含答案 2 0 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 面经</div><h1>2019年一些前端的面试题 含答案 2 0</h1><blockquote>
+<p>上一篇链接：<a href="https://www.jianshu.com/p/b034663019a9">2019 年一些前端的面试题（含答案）</a></p>
+</blockquote>
+<h4>7、手写函数防抖和函数节流 ######函数节流</h4>
+<p>函数节流是让这个函数在间隔某一段时间执行一次
+以输入框为例，假设你想查询 xxxx,你想实现当我开始输入多少秒之后，执行查询操作。（并不一定要输入完毕）
+核心是去判断当前时间和开始时间的间隔是否到达了设置的 delay 值，如果达到了，就执行一次回调。没有则不执行。 ######函数防抖
+让这个函数在执行上一次之后过了你规定的时间再执行的一种方法
+核心在于每次都去 clear 一个延时器，然后每次执行函数的时候，都去 clear 以前的延时器。只有当你中断输入的时候，才会去执行相应回调。</p>
+<pre><code class="language-js">function throttle(method, context) {
+  clearTimeout(method.tId);
+  method.tId = setTimeout(function () {
+    method.call(context);
+  }, 1000);
+}
+</code></pre>
+<h6>封装节流和防抖，通过第三参数来切换模式</h6>
+<pre><code class="language-js">const throttle = function (fn, delay, isDebounce) {
+  let timer;
+  let lastCall = 0;
+  return function (...args) {
+    if (isDebounce) {
+      if (timer) clearTimeout(timer);
+      timer = setTimeout(() =&gt; {
+        fn(...args);
+      }, delay);
+    } else {
+      const now = new Date().getTime();
+      if (now - lastCall &lt; delay) return;
+      lastCall = now;
+      fn(...args);
+    }
+  };
+};
+</code></pre>
+<h4>8、浏览器渲染过程</h4>
+<p>一图胜千言
+<img src="https://upload-images.jianshu.io/upload_images/12877063-ae2c0ce00ca42715.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<ul>
+<li>浏览器使用 HTTP 协议或者 HTTPS 协议，向服务端请求页面</li>
+<li>把请求回来的 HTML 代码经过解析，构建成 DOM 树</li>
+<li>计算 DOM 树上的 CSS 属性</li>
+<li>根据 CSS 属性对元素逐个渲染，得到内存中的位图</li>
+<li>中间可能包括对位图进行合成，极大地增加后续绘制的速度</li>
+<li>合成后，在绘制到界面上
+###9、回流重绘是什么？
+HTML 默认是流式布局的，但 CSS 和 JS 会打破这种布局，改变 DOM 的外观样式以及大小和位置。
+######reflow（回流）
+当浏览器发现某个部分发生了变化从而影响了布局，这个时候就需要倒回去重新渲染
+几乎是无法避免的，因为只要用户进行交互操作，就势必会发生页面的一部分的重新渲染，且通常我们也无法预估浏览器到底会 reflow 哪一部分的代码，因为他们会相互影响。</li>
+<li>display:none 是回流</li>
+</ul>
+<p>减少回流的方式</p>
+<ul>
+<li>用 transform 做形变和位移.</li>
+<li>通过绝对位移来脱离当前层叠上下文，形成新的 Render Layer。
+######repaint（重绘）
+当我们改变某个元素的背景色、文字颜色、边框颜色等等不影响它周围或内部布局的属性时，屏幕的一部分要重画，但是元素的几何尺寸和位置没有发生改变。</li>
+<li>visibility: hidden 是重绘
+###10、图片懒加载怎么实现的？
+先将 img 标签中的 src 链接设为同一张图片（空白图片），将其真正的图片地址存储再 img 标签的自定义属性中（比如 data-src）。当 js 监听到该图片元素进入可视窗口时，即将自定义属性中的地址存储到 src 属性中，达到懒加载的效果。</li>
+</ul>
+<pre><code class="language-js">var viewheight = document.documentElement.clientHeight; //可视区域高度
+
+function lazyload() {
+  var eles = document.querySelectorAll(&quot;img[data-original][lazyload]&quot;);
+
+  Array.prototype.forEach.call(eles, function (item, index) {
+    var rect;
+    if (item.dataset.original === &quot;&quot;) return;
+    rect = item.getBoundingClientRect(); //返回元素的大小及其相对于视口的
+
+    if (rect.bottom &gt;= 0 &amp;&amp; rect.top &lt; viewheight) {
+      !(function () {
+        var img = new Image();
+        img.src = item.dataset.url;
+        img.onload = function () {
+          item.src = img.src;
+        };
+        item.removeAttribute(&quot;data-original&quot;);
+        item.removeAttribute(&quot;lazyload&quot;);
+      })();
+    }
+  });
+}
+</code></pre>
+<h4>11、vue-lazyloader 的原理</h4>
+<p>一图胜千言
+<img src="https://upload-images.jianshu.io/upload_images/12877063-fc05da56171b937a.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<ul>
+<li>vue-lazyload 是通过指令的方式实现的，定义的指令是 v-lazy 指令</li>
+<li>指令被 bind 时会创建一个 listener，并将其添加到 listener queue 里面， 并且搜索 target dom 节点，为其注册 dom 事件(如 scroll 事件)</li>
+<li>上面的 dom 事件回调中，会遍历 listener queue 里的 listener，判断此 listener 绑定的 dom 是否处于页面中 perload 的位置，如果处于则加载异步加载当前图片的资源</li>
+<li>同时 listener 会在当前图片加载的过程的 loading，loaded，error 三种状态触发当前 dom 渲染的函数，分别渲染三种状态下 dom 的内容</li>
+</ul>
+<p>原文链接，很详细的源码解析：<a href="https://blog.csdn.net/u010014658/article/details/73477232">Vue-lazyload 原理详解之源码解析</a></p>
+<h4>12、websocket 握手过程</h4>
+<p>webstocket 是 html5 的一种新的协议，是一个持久化的协议，相对于 HTTP 这种非持久的协议来说。它实现了浏览器与服务器的双向通道，使得数据可以快速的双向传播
+通过一次简单的握手，建立了客户端和服务器的联系后，服务器可以主动推送信息给客户端，而不需要客户端的反复请求
+优点</p>
+<ul>
+<li>客户端和服务器端之间数据交流的表头比较小。大概 2 个字节</li>
+<li>服务器和客户端可以主动的发送数据给对方</li>
+<li>不需要有频率的创建 TCP 请求和销毁，节约宽带和服务器的资源</li>
+</ul>
+<pre><code>GET /chat HTTP/1.1
+Host: server.example.com
+Upgrade: websocket
+Connection: Upgrade
+// 一个Base64 encode的值，这个是浏览器随机生成的
+Sec-WebSocket-Key: x3JJHMbDL1EzLkh9GBhXDw==
+// 一个用户定义的字符串，用来区分同URL下，不同的服务所需要的协议
+Sec-WebSocket-Protocol: chat, superchat
+// 告诉服务器所使用的Websocket Draft（协议版本）
+Sec-WebSocket-Version: 13
+Origin: http://example.com
+</code></pre>
+<p>服务器会返回下列东西</p>
+<pre><code>HTTP/1.1 101 Switching Protocols
+Upgrade: websocket
+Connection: Upgrade
+// 经过服务器确认，并且加密过后的 Sec-WebSocket-Key
+Sec-WebSocket-Accept: HSmrc0sMlYUkAGmm5OPpG2HaGWk=
+// 表示最终使用的协议
+Sec-WebSocket-Protocol: chat
+</code></pre>
+<p>表示已经接受到请求， 成功建立 Websocket 啦！</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E9%9D%A2%E7%BB%8F/2019%E5%B9%B4%E4%B8%80%E4%BA%9B%E5%89%8D%E7%AB%AF%E7%9A%84%E9%9D%A2%E8%AF%95%E9%A2%98-%E5%90%AB%E7%AD%94%E6%A1%88-2-0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

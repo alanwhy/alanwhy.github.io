@@ -1,0 +1,189 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>记一次 Three.js 与 @google/model-viewer 的依赖冲突排查与解决 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Three.js</div><h1>记一次 Three.js 与 @google/model-viewer 的依赖冲突排查与解决</h1><blockquote>
+<p><strong>背景</strong>：项目中同时使用了 <code>three</code> 和 <code>@google/model-viewer</code>，上线后发现通过 <code>&lt;model-viewer&gt;</code> 加载的 3D 模型始终无法渲染，排查后发现是两个包内置了不同版本的 Three.js，Vite 的预打包机制导致两份实例并存，渲染管线崩溃。</p>
+</blockquote>
+<hr />
+<h3>一、问题现象</h3>
+<ul>
+<li>使用 <code>&lt;model-viewer&gt;</code> 标签的页面，模型加载后画布一片空白</li>
+<li>控制台无明显报错，或仅有 WebGL 上下文相关的隐性异常</li>
+<li>使用 <code>THREE.WebGLRenderer</code> 直接渲染的组件（<code>PreviewGltf</code>、<code>PreviewObj</code> 等）完全正常</li>
+</ul>
+<hr />
+<h3>二、根本原因分析</h3>
+<h4>2.1 @google/model-viewer 自带 Three.js</h4>
+<p><code>@google/model-viewer</code> v4 将 Three.js r168 <strong>打包（bundle）进了自身的 dist 文件</strong>，不依赖宿主项目提供的 Three.js：</p>
+<pre><code>node_modules/@google/model-viewer/dist/
+├── model-viewer.min.js      # 933KB，内含完整的 Three.js r168
+└── ...
+</code></pre>
+<p>而项目中同时单独安装了 <code>three ^0.183.2</code>（r183）。</p>
+<h4>2.2 Vite 的 optimizeDeps 将两者合并到同一模块图</h4>
+<p><code>vite.config.js</code> 中配置了：</p>
+<pre><code class="language-js">optimizeDeps: {
+  include: ['@google/model-viewer', ...]
+},
+rollupOptions: {
+  manualChunks: {
+    vendor3: ['@google/model-viewer']
+  }
+}
+</code></pre>
+<p>Vite 的 <code>optimizeDeps</code> 预打包机制会将 <code>@google/model-viewer</code> 作为 ES 模块纳入打包流程。此时，Rollup 在解析模块依赖时，会将其内部引用的 Three.js 与项目中独立安装的 <code>three</code> 识别为<strong>同一模块</strong>，导致两份不同版本的 Three.js 实例在运行时互相污染。</p>
+<p>model-viewer 内部用 r168 的 API 初始化渲染器，却拿到了 r183 的类实例，接口不兼容，渲染管线静默失败。</p>
+<h4>2.3 问题关系图</h4>
+<pre><code>项目模块图 (Vite/Rollup)
+│
+├── three@0.183.2  ◄──────────────────┐ 两份 Three.js 实例
+│                                     │ 被合并进同一模块图
+└── @google/model-viewer@4.x          │
+    └── 内置 three@r168  ─────────────┘
+         ↑
+         model-viewer 用这里的 API 初始化，
+         运行时却拿到了上面那份 r183 实例 → 崩溃
+</code></pre>
+<hr />
+<h3>三、解决方案</h3>
+<p><strong>核心思路</strong>：将 <code>@google/model-viewer</code> 完全移出 Vite/Rollup 的模块图，让浏览器通过原生 <code>&lt;script type=&quot;module&quot;&gt;</code> 在独立的模块作用域中加载它，彻底切断两者的模块图联系。</p>
+<h4>3.1 将 model-viewer.min.js 作为静态资源</h4>
+<pre><code class="language-bash">cp node_modules/@google/model-viewer/dist/model-viewer.min.js public/static/model-viewer.min.js
+</code></pre>
+<h4>3.2 在 vite.config.js 中添加内联插件自动化此过程</h4>
+<pre><code class="language-js">import fs from 'fs';
+
+// 在 plugins 数组末尾追加：
+{
+  name: 'vite-plugin-copy-model-viewer',
+  // buildStart：每次构建启动时自动同步最新版本
+  buildStart() {
+    const src = path.resolve('node_modules/@google/model-viewer/dist/model-viewer.min.js');
+    const destDir = path.resolve('public/static');
+    fs.mkdirSync(destDir, { recursive: true });
+    fs.copyFileSync(src, path.join(destDir, 'model-viewer.min.js'));
+  },
+  // order: 'post' 确保在 Rollup 分析入口文件之后才注入 &lt;script&gt; 标签，
+  // 使 Rollup 看不到这个 script，不会将其纳入打包
+  transformIndexHtml: {
+    order: 'post',
+    handler() {
+      const base = mode === 'development' ? '/' : `/${projectName}/`;
+      return [
+        {
+          tag: 'script',
+          attrs: { type: 'module', src: `${base}static/model-viewer.min.js` },
+          injectTo: 'head'
+        }
+      ];
+    }
+  }
+}
+</code></pre>
+<blockquote>
+<p><strong>为什么用 <code>order: 'post'</code> 而不是直接写在 <code>index.html</code> 里？</strong></p>
+<p>若直接在 <code>index.html</code> 写 <code>&lt;script type=&quot;module&quot; src=&quot;...model-viewer.min.js&quot;&gt;</code>，Vite 会把它当成入口文件交给 Rollup 解析，触发 <code>failed to resolve import</code> 错误。<code>order: 'post'</code> 让注入发生在 Rollup 分析完成之后，绕过了这一检测。</p>
+</blockquote>
+<h4>3.3 删除源码中的 import 语句</h4>
+<pre><code class="language-js">// src/views/material/ModelList.js
+- import '@google/model-viewer';
+
+// src/views/material/MaterialMain.js
+- import '@google/model-viewer';
+</code></pre>
+<h4>3.4 从 optimizeDeps 和 manualChunks 中移除</h4>
+<pre><code class="language-js">// vite.config.js
+optimizeDeps: {
+  include: [
+-   '@google/model-viewer',
+    '@turf/turf',
+    ...
+  ]
+},
+manualChunks: {
+  vendor1: ['element-ui'],
+  vendor2: [...],
+- vendor3: ['@google/model-viewer']   // 删除
+}
+</code></pre>
+<hr />
+<h3>四、修改前后对比</h3>
+<table>
+<thead>
+<tr>
+<th></th>
+<th>修改前</th>
+<th>修改后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>加载方式</td>
+<td><code>import '@google/model-viewer'</code>（纳入模块图）</td>
+<td><code>&lt;script type=&quot;module&quot;&gt;</code> 独立作用域</td>
+</tr>
+<tr>
+<td>Three.js 实例</td>
+<td>两份（r168 + r183），互相污染</td>
+<td>完全隔离，各用各的</td>
+</tr>
+<tr>
+<td>构建产物</td>
+<td>model-viewer 被打进业务 chunk</td>
+<td>单独的静态文件 <code>static/model-viewer.min.js</code></td>
+</tr>
+<tr>
+<td>模型渲染</td>
+<td>空白，静默失败</td>
+<td>正常</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h3>五、经验总结：如何在后续开发中预防此类问题</h3>
+<h4>5.1 引入新依赖前做尽职调查</h4>
+<pre><code class="language-bash"># 检查是否有 bundledDependencies（内置了其他库）
+npm info &lt;package-name&gt; bundledDependencies
+
+# 检查是否有重复的底层依赖
+pnpm why three
+find node_modules -name &quot;three&quot; -maxdepth 4 -type d
+</code></pre>
+<h4>5.2 识别&quot;自带运行时&quot;的包</h4>
+<p>满足以下任一条件，优先考虑 <code>&lt;script&gt;</code> 外部加载而非 <code>import</code>：</p>
+<ul>
+<li>dist 目录提供独立的完整包（<code>xxx.min.js</code>，体积 &gt; 500KB）</li>
+<li><code>package.json</code> 中有 <code>bundledDependencies</code> 字段</li>
+<li>典型案例：<code>@google/model-viewer</code>、<code>CesiumJS</code>、<code>ArcGIS JS API</code>、<code>BabylonJS</code></li>
+</ul>
+<h4>5.3 在 CI 中加入重复依赖检测</h4>
+<pre><code class="language-bash"># 检测 three 是否存在多个路径（有输出则告警）
+pnpm why three | grep -c &quot;node_modules&quot;
+</code></pre>
+<h4>5.4 有冲突时的决策树</h4>
+<pre><code>发现底层库版本冲突
+│
+├─ 两个包使用同一主版本？
+│   └─ 是 → 尝试 pnpm.overrides 强制统一版本
+│
+└─ 版本差异较大 / API 不兼容？
+    └─ 是 → 物理隔离：将冲突包改为 &lt;script&gt; 标签加载
+</code></pre>
+<h4>5.5 架构层面：按渲染引擎归属划分组件边界</h4>
+<blockquote>
+<p>一个页面/模块只允许使用一种渲染引擎实例。</p>
+</blockquote>
+<ul>
+<li>Three.js 渲染的组件（<code>PreviewGltf</code>、<code>PreviewObj</code>、<code>PreviewLas</code>）归一类</li>
+<li><code>&lt;model-viewer&gt;</code> 组件通过 Web Component Shadow DOM 天然隔离，归另一类</li>
+<li>两类不在同一组件内混用，冲突即使发生影响范围也可控</li>
+</ul>
+<hr />
+<h3>参考</h3>
+<ul>
+<li><a href="https://modelviewer.dev/">@google/model-viewer 官方文档</a></li>
+<li><a href="https://vite.dev/guide/api-plugin#transformindexhtml">Vite Plugin API — transformIndexHtml</a></li>
+<li><a href="https://pnpm.io/package_json#pnpmoverrides">pnpm overrides</a></li>
+</ul>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/three-model-viewer-conflict.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

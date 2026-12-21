@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手写call函数 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>手写call函数</h1><pre><code class="language-javascript">// 方法1
+Function.prototype.call2 = function (context) {
+  // 因为传进来的context有可能是null
+  var context = context || window;
+  context.fn = this;
+  var args = [];
+  for (var i = 1; i &lt; arguments.length; i++) {
+    // 不这么做的话 字符串的引号会被自动去掉 变成了变量 导致报错
+    args.push(`arguments[${i}]`);
+  }
+  args = args.join(&quot;,&quot;);
+
+  // 相当于执行了context.fn(arguments[1], arguments[2]);
+  var result = eval(`context.fn(${args})`);
+
+  delete context.fn;
+  // 因为有可能this函数会有返回值return
+  return result;
+};
+
+// 方法2
+Function.prototype.call3 = function (context, ...args) {
+  // 因为传进来的 context 有可能是 null
+  context = context || window;
+  // Function.prototype this 为当前运行的函数
+  // 让 fn 的上下文为 context
+  context.fn = this;
+
+  const result = context.fn(...args);
+
+  delete context.fn;
+
+  return result;
+};
+
+function text(a, b, c) {
+  console.log(this, a, b, c);
+  return this;
+}
+text.call3({ test: 22 }, 1, 2, 3);
+
+//方法3
+Function.prototype.call4 = function () {
+  var args = arguments;
+  var context = args[0] || window;
+  context.fn = this;
+  var newArr = [];
+  for (var i = 0; i &lt; args.length; i++) {
+    newArr.push(args[i]);
+  }
+  context.fn(newArr.slice(1).join(&quot;,&quot;));
+  delete context.fn;
+};
+
+var test = function (a, b) {
+  console.log(a, b);
+};
+test.call4({}, 1, 2);
+</code></pre>
+<blockquote>
+<p>原文链接：<a href="https://github.com/airuikun/Weekly-FE-Interview/issues/6">手写代码，简单实现 call</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/%E6%89%8B%E5%86%99call%E5%87%BD%E6%95%B0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

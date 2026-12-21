@@ -1,0 +1,202 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>git-commit 的一些工具库 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Git</div><h1>git-commit 的一些工具库</h1><blockquote>
+<p>建议阅读：<a href="https://www.jianshu.com/p/cac0fe9c34c4">git commit 规范参考</a></p>
+</blockquote>
+<blockquote>
+<p>原文链接： <a href="https://segmentfault.com/a/1190000021634111">你可能已经忽略的 git commit 规范</a></p>
+</blockquote>
+<h4>commitizen</h4>
+<ol>
+<li>首先通过上下键控制指向你想要的 type 类型，分别对应有上面提到的 feat、fix、docs、perf 等:</li>
+</ol>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-bb54886e2b6b6139.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<ol start="2">
+<li>
+<p>然后会让你选择本次提交影响到的文件:
+<img src="https://upload-images.jianshu.io/upload_images/12877063-437a0737281e7ea7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+</li>
+<li>
+<p>后面会让你分别写一个简短的和详细的提交描述:</p>
+</li>
+</ol>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-344b97df205a6df4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<ol start="4">
+<li>最后会让你去判断本次提交是否是 BREAKING CHANGE 或者有关联已开启的 issue:
+<img src="https://upload-images.jianshu.io/upload_images/12877063-9bc06b42cff827a8.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></li>
+</ol>
+<h5>如何安装</h5>
+<pre><code class="language-shell"># 安装commitizen
+$ npm install --save-dev commitizen
+# 接下来安装适配器
+# for npm &gt;= 5.2
+$ npx commitizen init cz-conventional-changelog --save-dev --save-exact
+# for npm &lt; 5.2
+$ ./node_modules/.bin/commitizen init cz-conventional-changelog --save-dev --save-exact
+
+# 也可以用中文版来代替
+$ npx commitizen init cz-conventional-changelog-zh --save-dev --save-exact
+
+// package.json script字段中添加commit命令
+&quot;scripts&quot;: {
+   &quot;commit&quot;: &quot;git-cz&quot;
+}
+// use
+$ npm run commit
+</code></pre>
+<h4>commitlint</h4>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-67a488dacb1754fb.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>对于 Conventional Commits 规范，社区已经整理好了 <code>@commitlint/config-conventional</code> 包，我们只需要安装并启用它就可以了。</p>
+<pre><code class="language-shell">npm install --save-dev @commitlint/cli @commitlint/config-conventional
+</code></pre>
+<p>接着在 package.json 中配置 commitlint 脚本:</p>
+<pre><code class="language-js">&quot;commitlint&quot;: {
+    &quot;extends&quot;: [
+      &quot;@commitlint/config-conventional&quot;
+    ]
+  },
+</code></pre>
+<blockquote>
+<p>当然如果你想单独对 commitlint 进行配置的话，需要建立校验文件 <code>commitlint.config.js</code>，不然会校验失败</p>
+</blockquote>
+<p>为了可以在每次 commit 时执行 commitlint 来 检查我们输入的 message，我们还需要用到一个工具 —— <code>husky</code>。</p>
+<p>husky 是一个增强的 git hook 工具。可以在 git hook 的各个阶段执行我们在 package.json 中配置好的 npm script。</p>
+<pre><code class="language-shell">npm install --save-dev husky
+</code></pre>
+<p>接着在 package.json 中配置 commitmsg 脚本:</p>
+<pre><code class="language-js">&quot;husky&quot;: {
+    &quot;hooks&quot;: {
+      &quot;commit-msg&quot;: &quot;commitlint -E HUSKY_GIT_PARAMS&quot;
+    }
+ },
+</code></pre>
+<h4><a href="https://github.com/carloscuesta/gitmoji/">gitmoji-cli</a></h4>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-fc5db8f4842d91e2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<pre><code class="language-shell"># 安装
+npm i -g gitmoji-cli
+# 使用
+git commit -m ':bug: 问题fix'
+</code></pre>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-ca7112fea660a548.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h5>最后附上一个之前项目针对 git commit 配置的 package.json，作为参考</h5>
+<pre><code class="language-json">{
+  &quot;name&quot;: &quot;ts-axios&quot;,
+  &quot;version&quot;: &quot;0.0.0&quot;,
+  &quot;description&quot;: &quot;&quot;,
+  &quot;keywords&quot;: [],
+  &quot;main&quot;: &quot;dist/ts-axios.umd.js&quot;,
+  &quot;module&quot;: &quot;dist/ts-axios.es5.js&quot;,
+  &quot;typings&quot;: &quot;dist/types/ts-axios.d.ts&quot;,
+  &quot;files&quot;: [&quot;dist&quot;],
+  &quot;author&quot;: &quot;fengshuan &lt;1263215592@qq.com&gt;&quot;,
+  &quot;repository&quot;: {
+    &quot;type&quot;: &quot;git&quot;,
+    &quot;url&quot;: &quot;&quot;
+  },
+  &quot;license&quot;: &quot;MIT&quot;,
+  &quot;engines&quot;: {
+    &quot;node&quot;: &quot;&gt;=6.0.0&quot;
+  },
+  &quot;scripts&quot;: {
+    &quot;dev&quot;: &quot;node examples/server.js&quot;,
+    &quot;lint&quot;: &quot;tslint  --project tsconfig.json -t codeFrame 'src/**/*.ts' 'test/**/*.ts'&quot;,
+    &quot;prebuild&quot;: &quot;rimraf dist&quot;,
+    &quot;build&quot;: &quot;tsc --module commonjs &amp;&amp; rollup -c rollup.config.ts &amp;&amp; typedoc --out docs --target es6 --theme minimal --mode file src&quot;,
+    &quot;start&quot;: &quot;rollup -c rollup.config.ts -w&quot;,
+    &quot;test&quot;: &quot;jest --coverage&quot;,
+    &quot;test:watch&quot;: &quot;jest --coverage --watch&quot;,
+    &quot;test:prod&quot;: &quot;npm run lint &amp;&amp; npm run test -- --no-cache&quot;,
+    &quot;deploy-docs&quot;: &quot;ts-node tools/gh-pages-publish&quot;,
+    &quot;report-coverage&quot;: &quot;cat ./coverage/lcov.info | coveralls&quot;,
+    &quot;commit&quot;: &quot;git-cz&quot;,
+    &quot;semantic-release&quot;: &quot;semantic-release&quot;,
+    &quot;semantic-release-prepare&quot;: &quot;ts-node tools/semantic-release-prepare&quot;,
+    &quot;precommit&quot;: &quot;lint-staged&quot;,
+    &quot;travis-deploy-once&quot;: &quot;travis-deploy-once&quot;
+  },
+  &quot;husky&quot;: {
+    &quot;hooks&quot;: {
+      &quot;commit-msg&quot;: &quot;commitlint -E HUSKY_GIT_PARAMS&quot;
+    }
+  },
+  &quot;lint-staged&quot;: {
+    &quot;{src,test}/**/*.ts&quot;: [&quot;prettier --write&quot;, &quot;git add&quot;]
+  },
+  &quot;config&quot;: {
+    &quot;commitizen&quot;: {
+      &quot;path&quot;: &quot;node_modules/cz-conventional-changelog&quot;
+    }
+  },
+  &quot;jest&quot;: {
+    &quot;transform&quot;: {
+      &quot;.(ts|tsx)&quot;: &quot;ts-jest&quot;
+    },
+    &quot;testEnvironment&quot;: &quot;node&quot;,
+    &quot;testRegex&quot;: &quot;(/__tests__/.*|\\.(test|spec))\\.(ts|tsx|js)$&quot;,
+    &quot;moduleFileExtensions&quot;: [&quot;ts&quot;, &quot;tsx&quot;, &quot;js&quot;],
+    &quot;coveragePathIgnorePatterns&quot;: [&quot;/node_modules/&quot;, &quot;/test/&quot;],
+    &quot;coverageThreshold&quot;: {
+      &quot;global&quot;: {
+        &quot;branches&quot;: 90,
+        &quot;functions&quot;: 95,
+        &quot;lines&quot;: 95,
+        &quot;statements&quot;: 95
+      }
+    },
+    &quot;collectCoverageFrom&quot;: [&quot;src/*.{js,ts}&quot;]
+  },
+  &quot;prettier&quot;: {
+    &quot;semi&quot;: false,
+    &quot;singleQuote&quot;: true
+  },
+  &quot;commitlint&quot;: {
+    &quot;extends&quot;: [&quot;@commitlint/config-conventional&quot;]
+  },
+  &quot;devDependencies&quot;: {
+    &quot;@commitlint/cli&quot;: &quot;^7.1.2&quot;,
+    &quot;@commitlint/config-conventional&quot;: &quot;^7.1.2&quot;,
+    &quot;@types/jest&quot;: &quot;^23.3.2&quot;,
+    &quot;@types/node&quot;: &quot;^10.11.0&quot;,
+    &quot;body-parser&quot;: &quot;^1.19.0&quot;,
+    &quot;colors&quot;: &quot;^1.3.2&quot;,
+    &quot;commitizen&quot;: &quot;^3.0.0&quot;,
+    &quot;coveralls&quot;: &quot;^3.0.2&quot;,
+    &quot;cross-env&quot;: &quot;^5.2.0&quot;,
+    &quot;cz-conventional-changelog&quot;: &quot;^2.1.0&quot;,
+    &quot;express&quot;: &quot;^4.17.1&quot;,
+    &quot;husky&quot;: &quot;^1.0.1&quot;,
+    &quot;jest&quot;: &quot;^23.6.0&quot;,
+    &quot;jest-config&quot;: &quot;^23.6.0&quot;,
+    &quot;lint-staged&quot;: &quot;^8.0.0&quot;,
+    &quot;lodash.camelcase&quot;: &quot;^4.3.0&quot;,
+    &quot;prettier&quot;: &quot;^1.14.3&quot;,
+    &quot;prompt&quot;: &quot;^1.0.0&quot;,
+    &quot;replace-in-file&quot;: &quot;^3.4.2&quot;,
+    &quot;rimraf&quot;: &quot;^2.6.2&quot;,
+    &quot;rollup&quot;: &quot;^0.67.0&quot;,
+    &quot;rollup-plugin-commonjs&quot;: &quot;^9.1.8&quot;,
+    &quot;rollup-plugin-json&quot;: &quot;^3.1.0&quot;,
+    &quot;rollup-plugin-node-resolve&quot;: &quot;^3.4.0&quot;,
+    &quot;rollup-plugin-sourcemaps&quot;: &quot;^0.4.2&quot;,
+    &quot;rollup-plugin-typescript2&quot;: &quot;^0.18.0&quot;,
+    &quot;semantic-release&quot;: &quot;^15.9.16&quot;,
+    &quot;shelljs&quot;: &quot;^0.8.3&quot;,
+    &quot;travis-deploy-once&quot;: &quot;^5.0.9&quot;,
+    &quot;ts-jest&quot;: &quot;^23.10.2&quot;,
+    &quot;ts-loader&quot;: &quot;^6.1.1&quot;,
+    &quot;ts-node&quot;: &quot;^7.0.1&quot;,
+    &quot;tslint&quot;: &quot;^5.11.0&quot;,
+    &quot;tslint-config-prettier&quot;: &quot;^1.15.0&quot;,
+    &quot;tslint-config-standard&quot;: &quot;^8.0.1&quot;,
+    &quot;tslint-loader&quot;: &quot;^3.5.4&quot;,
+    &quot;typedoc&quot;: &quot;^0.12.0&quot;,
+    &quot;typescript&quot;: &quot;^3.0.3&quot;,
+    &quot;webpack&quot;: &quot;^4.40.2&quot;,
+    &quot;webpack-dev-middleware&quot;: &quot;^3.7.1&quot;,
+    &quot;webpack-hot-middleware&quot;: &quot;^2.25.0&quot;
+  }
+}
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/git/git-commit%E7%9A%84%E4%B8%80%E4%BA%9B%E5%B7%A5%E5%85%B7%E5%BA%93.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>npm yarn切换源 加代理 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具</div><h1>npm yarn切换源 加代理</h1><h4>npm 和 yarn 转换淘宝源和官方源</h4>
+<pre><code class="language-tcl">npm config set registry http://registry.npm.taobao.org/
+npm config set registry https://registry.npmjs.org/
+
+yarn config set registry http://registry.npm.taobao.org/
+yarn config set registry https://registry.yarnpkg.com
+</code></pre>
+<h4>npm 设置代理</h4>
+<pre><code class="language-shell">npm config set proxy http://127.0.0.1:8080
+npm config set https-proxy http://127.0.0.1:8080
+</code></pre>
+<h4>npm 删除代理</h4>
+<pre><code class="language-shell">npm config delete proxy
+npm config delete https-proxy
+</code></pre>
+<h4>yarn 设置代理</h4>
+<pre><code class="language-shell">yarn config set proxy http://127.0.0.1:8080
+yarn config set https-proxy http://127.0.0.1:8080
+</code></pre>
+<h4>yarn 删除代理</h4>
+<pre><code class="language-shell">yarn config delete proxy
+yarn config delete https-proxy
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/npm-yarn%E5%88%87%E6%8D%A2%E6%BA%90-%E5%8A%A0%E4%BB%A3%E7%90%86.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

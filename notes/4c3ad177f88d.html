@@ -1,0 +1,154 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>淘宝放大镜代码实现 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>淘宝放大镜代码实现</h1><p>###什么是淘宝放大镜
+如图
+<img src="https://upload-images.jianshu.io/upload_images/12877063-11f7c6af1f537551.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /> ###实现思路</p>
+<ul>
+<li>左边一个小图，右边一个原图，当鼠标在小图上移动的时候，通过更改 left 和 top 的值来实现同步移动（原图的 position 属性设置为 absolute）</li>
+<li>鼠标在小图上移动的时候，通过改变原图的 background-position 的值来同步移动。 ###关键操作
+#####1.获取鼠标在小图上的位置，并且定位好跟随鼠标的方块的位置。
+还需要考虑极端位置/情况
+<img src="https://upload-images.jianshu.io/upload_images/12877063-5a3e7577ab1c6689.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" />
+正确的应该是 当你的方块触碰到边缘的时候，你的方块就不能在移动了，尽管你的鼠标还在往下图中“鼠标的有效活动区域”外移动。
+<img src="https://upload-images.jianshu.io/upload_images/12877063-bb3516b036da3a11.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" />
+#####2.控制大图里的 left - top 或者 background-position ###代码实现
+<blockquote>
+<p>代码在线演示：<a href="https://codepen.io/ouweiya/pen/jdgLJM">https://codepen.io/ouweiya/pen/jdgLJM</a></p>
+</blockquote>
+</li>
+</ul>
+<pre><code class="language-html">// html
+&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot; id=&quot;h&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+    &lt;script src=&quot;file:///D:/SublimeText3/Data/mylive.js&quot;&gt;&lt;/script&gt;
+    &lt;title&gt;&lt;/title&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div class=&quot;a&quot; id=&quot;a&quot;&gt;
+      &lt;img src=&quot;http://www.htdzzk.com.cn/upload_files/tk14691846.jpg&quot; class=&quot;min&quot; id=&quot;min&quot; /&gt;
+      &lt;div class=&quot;a1&quot; id=&quot;a1&quot;&gt;&lt;/div&gt;
+      &lt;h5&gt;节流调得有点慢, 所以卡&lt;/h5&gt;
+    &lt;/div&gt;
+
+    &lt;div class=&quot;b&quot; id=&quot;b&quot;&gt;
+      &lt;img src=&quot;http://www.htdzzk.com.cn/upload_files/tk14691846.jpg&quot; id=&quot;max&quot; /&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<pre><code class="language-css">// CSS
+body {
+  height: 1500px;
+}
+.a {
+  border: 2px solid red;
+  width: 300px;
+  height: 300px;
+  position: relative;
+  float: left;
+  margin-right: 30px;
+}
+.min {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.a1 {
+  width: 100px;
+  height: 100px;
+  background-color: #e4e465;
+  opacity: 0.7;
+  filter: alpha(opacity=70);
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: move;
+}
+.b {
+  width: 450px;
+  height: 450px;
+  border: 2px solid blue;
+  float: left;
+  position: relative;
+  overflow: hidden;
+  display: none;
+}
+.b img {
+  width: 800px;
+  height: 800px;
+  object-fit: cover;
+  position: absolute;
+}
+h5 {
+  margin-top: 30px;
+  float: left;
+  clear: left;
+}
+</code></pre>
+<pre><code class="language-js">// js
+
+var a = document.getElementById(&quot;a&quot;);
+var a1 = document.getElementById(&quot;a1&quot;);
+var b = document.getElementById(&quot;b&quot;);
+var max = document.getElementById(&quot;max&quot;);
+var h = document.getElementById(&quot;h&quot;);
+var min = document.getElementById(&quot;min&quot;);
+
+a.onmouseenter = function (e) {
+  var e = e || window.event;
+  a1.style.display = &quot;block&quot;;
+  b.style.display = &quot;block&quot;;
+  var v = (max.clientWidth - b.clientWidth) / (min.clientWidth - a1.clientWidth);
+
+  var tx = a1.offsetWidth / 2;
+  var ty = a1.offsetHeight / 2;
+
+  var timer = null;
+  document.onmousemove = function (e) {
+    clearTimeout(timer);
+    timer = setTimeout(
+      function (e) {
+        var e = e || window.event;
+        var pagex = e.clientX + h.scrollLeft;
+        var pagey = e.clientY + h.scrollTop;
+        var x = pagex - a.offsetLeft - a.clientLeft - tx;
+        var y = pagey - a.offsetTop - a.clientTop - ty;
+        if (x &lt;= 0) {
+          x = 0;
+        } else if (x &gt;= a.clientWidth - a1.offsetWidth) {
+          x = a.clientWidth - a1.offsetWidth;
+        }
+        if (y &lt;= 0) {
+          y = 0;
+        } else if (y &gt;= a.clientHeight - a1.offsetHeight) {
+          y = a.clientHeight - a1.offsetHeight;
+        }
+
+        a1.style.left = x + &quot;px&quot;;
+        a1.style.top = y + &quot;px&quot;;
+
+        max.style.left = -x * v + &quot;px&quot;;
+        max.style.top = -y * v + &quot;px&quot;;
+        window.getSelection ? window.getSelection().removeAllRanges() : document.selection.empty();
+      },
+      14,
+      e
+    );
+  };
+};
+
+a.onmouseleave = function () {
+  a.onmousemove = null;
+  a1.style.display = &quot;none&quot;;
+  b.style.display = &quot;none&quot;;
+};
+</code></pre>
+<blockquote>
+<p>原文链接：<a href="https://segmentfault.com/a/1190000018260168">淘宝放大镜的两种实现方法 JS</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E6%B7%98%E5%AE%9D%E6%94%BE%E5%A4%A7%E9%95%9C%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

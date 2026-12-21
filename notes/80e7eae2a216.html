@@ -1,0 +1,70 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vue请求跨域问题解决 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>vue请求跨域问题解决</h1><ul>
+<li>production：产品 生产环境</li>
+<li>development：开发 开发环境</li>
+</ul>
+<h4>1、开发环境设置跨域</h4>
+<ul>
+<li>使用工具：vue-cli 自带的配置</li>
+<li>配置目录 /config/index.js
+<img src="https://upload-images.jianshu.io/upload_images/12877063-5bcfcb9508d93488.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></li>
+</ul>
+<pre><code class="language-js">//自行复制黏贴
+proxyTable: {
+  '/apis':{
+    target: 'http://10.1.63.26:19080/',  // 后台api
+    changeOrigin: true,  //是否跨域
+    // secure: true,
+    pathRewrite: {
+      '^/apis': ''   //需要rewrite的,
+    }
+  }
+}
+</code></pre>
+<p>注意：以上配置只有在生产环境下有效，打包后就不起作用了</p>
+<h4>2、生产环境设置跨域</h4>
+<ul>
+<li>使用 axios #####思路
+首先，axios 的默认实例有一个 baseURL 的属性，配置了 baseURL 之后，你访问接口时就会自动带上</li>
+</ul>
+<pre><code class="language-js">//假设你vue-cli起了一个开发环境，地址为http://localhost:8080
+//例1 当不设置baseURL时
+axios.get(&quot;/user&quot;); //访问/user相当于访问 http://localhost:8080/user
+
+//例2
+axios.defaults.baseURL = &quot;/apis&quot;;
+axios.get(&quot;/user&quot;); //访问/user就相当于访问 http://localhost:8080/apis/user
+
+//例3
+axios.defaults.baseURL = &quot;https://sbsb.com&quot;;
+axios.get(&quot;/user&quot;); //访问/user就相当于访问 https://sbsb.com/user
+
+//例4
+axios.defaults.baseURL = &quot;https://sbsb.com/apis&quot;;
+axios.get(&quot;/user&quot;); //访问/user就相当于访问 https://sbsb.com/apis/user
+</code></pre>
+<p>根据现在的环境是开发环境还是生产环境，配置不同的 baseURL</p>
+<pre><code class="language-js">//判断是否是生产环境
+var isPro = process.env.NODE_ENV === &quot;production&quot;; //process.env.NODE_ENV用于区分是生产环境还是开发环境
+//配置不同的baseURL
+module.exports = {
+  baseURL: isPro ? &quot;http://sbsb.com:8888/&quot; : &quot;/apis&quot;,
+};
+</code></pre>
+<p><code>process.env.NODE_ENV</code>用于区分是生产环境还是开发环境，这个值是 webpack 设置的</p>
+<p>然后，在 main.js 中引入 axios 和刚才那个文件</p>
+<pre><code class="language-js">//main.js
+import Vue from &quot;vue&quot;;
+import axios from &quot;axios&quot;;
+import apiConfig from &quot;../config/api.config.js&quot;;
+axios.defaults.baseURL = apiConfig.baseURL;
+//axios的其他配置...
+</code></pre>
+<p>这样配置之后，打包部署到服务器上也不用再手工去除/apis</p>
+<blockquote>
+<p>参考原文： <a href="https://segmentfault.com/a/1190000017905030">vue 开发环境配置跨域，一步到位</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/vue%E8%AF%B7%E6%B1%82%E8%B7%A8%E5%9F%9F%E9%97%AE%E9%A2%98%E8%A7%A3%E5%86%B3.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

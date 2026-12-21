@@ -1,0 +1,78 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>VUE面试题补充 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 面经</div><h1>VUE面试题补充</h1><blockquote>
+<p>上一篇链接：<a href="https://www.jianshu.com/p/6d30aea77cf2">vue 的一些基础知识（涉及面试题）</a>
+###1.解释单向数据流和双向数据绑定
+<strong>单向数据流</strong>： 顾名思义，数据流是单向的。数据流动方向可以跟踪，流动单一，追查问题的时候可以更快捷。缺点就是写起来不太方便。要使 UI 发生变更就必须创建各种 action 来维护对应的 state
+<strong>双向数据绑定</strong>：数据之间是相通的，将数据变更的操作隐藏在框架内部。优点是在表单交互较多的场景下，会简化大量与业务无关的代码。缺点就是无法追踪局部状态的变化，增加了出错时 debug 的难度
+###2.<code>$route</code>和<code>$router</code>的区别
+<code>$router</code> 为 VueRouter 实例，想要导航到不同 URL，则使用 $router.push 方法</p>
+</blockquote>
+<p><code>$route</code> 为当前 router 跳转对象里面可以获取 name 、 path 、 query 、 params 等</p>
+<h4>3.<code>$nextTick</code> 是做什么的</h4>
+<p><code>$nextTick</code> 是在下次 DOM 更新循环结束之后执行延迟回调，在修改数据之后使用 $nextTick，则可以在回调中获取更新后的 DOM</p>
+<h4>4.Vue 组件 data 为什么必须是函数</h4>
+<p>因为 js 本身的特性带来的，如果 data 是一个对象，那么由于对象本身属于引用类型，当我们修改其中的一个属性时，会影响到所有 Vue 实例的数据。
+如果将 data 作为一个函数返回一个对象，那么每一个实例的 data 属性都是独立的，不会相互影响了</p>
+<h4>5.计算属性 computed 和事件 methods 有什么区别</h4>
+<p>我们可以将同一函数定义为一个 method 或者一个计算属性。对于最终的结果，两种方式是相同的
+不同点</p>
+<ul>
+<li>computed： 计算属性是基于它们的依赖进行缓存的,只有在它的相关依赖发生改变时才会重新求值</li>
+<li>method ：只要发生重新渲染，method 调用总会执行该函数
+###6.Vue 中怎么自定义指令</li>
+</ul>
+<pre><code class="language-js">// 注册一个全局自定义指令 `v-focus`
+Vue.directive(&quot;focus&quot;, {
+  // 当被绑定的元素插入到 DOM 中时……
+  inserted: function (el) {
+    // 聚焦元素
+    el.focus();
+  },
+});
+</code></pre>
+<pre><code class="language-js">// 局部注册
+directives: {
+  focus: {
+    // 指令的定义
+    inserted: function (el) {
+      el.focus()
+    }
+  }
+}
+</code></pre>
+<h4>7.对 keep-alive 的了解</h4>
+<p>keep-alive 是 Vue 内置的一个组件，可以使被包含的组件保留状态，或避免重新渲染</p>
+<pre><code class="language-html">&lt;keep-alive&gt;
+  &lt;component&gt;
+    &lt;!-- 该组件将被缓存！ --&gt;
+  &lt;/component&gt;
+&lt;/keep-alive&gt;
+</code></pre>
+<h4>8.Vue 中 key 的作用</h4>
+<p>key 的特殊属性主要用在 Vue 的虚拟 DOM 算法，在新旧 nodes 对比时辨识 VNodes。
+如果不使用 key，Vue 会使用一种最大限度减少动态元素并且尽可能的尝试修复/再利用相同类型元素的算法。
+使用 key，它会基于 key 的变化重新排列元素顺序，并且会移除 key 不存在的元素。
+有相同父元素的子元素必须有独特的 key。重复的 key 会造成渲染错误</p>
+<h4>9.Vue 的核心是什么</h4>
+<p>数据驱动 组件系统</p>
+<h4>10.vue-router 使用 params 与 query 传参有什么区别</h4>
+<pre><code class="language-js">// 传递
+this.$router.push({ path: &quot;./xxx&quot;, params: { xx: xxx } });
+this.$router.push({ path: &quot;./xxx&quot;, query: { xx: xxx } });
+
+// 接收
+this.$route.params;
+this.$route.query;
+</code></pre>
+<ul>
+<li>params 是路由的一部分,必须要有。不设置的时候，刷新页面或者返回参数会丢</li>
+<li>query 是拼接在 url 后面的参数，没有也没关系。不设置的时候，不会有什么影响
+<blockquote>
+<p>原文链接：# <a href="https://segmentfault.com/a/1190000018634744">前端面试题 -- Vue</a></p>
+</blockquote>
+</li>
+</ul>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E9%9D%A2%E7%BB%8F/VUE%E9%9D%A2%E8%AF%95%E9%A2%98%E8%A1%A5%E5%85%85.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

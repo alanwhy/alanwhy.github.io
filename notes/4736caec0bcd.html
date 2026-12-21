@@ -1,0 +1,108 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿里面试 有关symbol的一些知识 2 实例 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>阿里面试 有关symbol的一些知识 2 实例</h1><blockquote>
+<p>相关文章：<a href="https://www.jianshu.com/p/28917f8e1e38">【阿里面试】有关 symbol 的一些知识(1)-基础知识</a>
+<a href="https://www.jianshu.com/p/222eb18862ff">【阿里面试】有关 symbol 的一些知识(2)-实例</a>
+<a href="https://www.jianshu.com/p/e98c9dba7d83">【阿里面试】有关 symbol 的一些知识(3)-内置方法</a></p>
+</blockquote>
+<h4>实例：消除魔术字符串</h4>
+<p>魔术字符串指的是，在代码之中多次出现、与代码形成强耦合的某一个具体的字符串或者数值。风格良好的代码，应该尽量消除魔术字符串，改由含义清晰的变量代替。</p>
+<pre><code class="language-js">function getArea(shape, options) {
+  let area = 0;
+
+  switch (shape) {
+    // 字符串Triangle就是一个魔术字符串。
+    // 它多次出现，与代码形成“强耦合”，不利于将来的修改和维护。
+    case &quot;Triangle&quot;:
+      area = 0.5 * options.width * options.height;
+      break;
+    /* ... more code ... */
+  }
+
+  return area;
+}
+
+getArea(&quot;Triangle&quot;, { width: 100, height: 100 }); // 魔术字符串
+</code></pre>
+<p>常用的消除魔术字符串的方法，就是把它写成一个变量。</p>
+<pre><code class="language-js">// 把Triangle写成shapeType对象的triangle属性，这样就消除了强耦合。
+const shapeType = {
+  triangle: &quot;Triangle&quot;,
+};
+
+function getArea(shape, options) {
+  let area = 0;
+  switch (shape) {
+    case shapeType.triangle:
+      area = 0.5 * options.width * options.height;
+      break;
+  }
+  return area;
+}
+
+getArea(shapeType.triangle, { width: 100, height: 100 });
+</code></pre>
+<p>如果仔细分析，可以发现 <code>shapeType.triangle</code> 等于哪个值并不重要，只要确保不会跟其他 <code>shapeType</code> 属性的值冲突即可。因此，这里就很适合改用 <code>Symbol</code> 值。</p>
+<pre><code class="language-js">const shapeType = {
+  triangle: Symbol(),
+};
+</code></pre>
+<h4>实例：模块的 Singleton 模式</h4>
+<p>Singleton 模式指的是调用一个类，任何时候返回的都是同一个实例。</p>
+<p>对于 Node 来说，模块文件可以看成是一个类。怎么保证每次执行这个模块文件，返回的都是同一个实例呢？</p>
+<p>很容易想到，可以把实例放到顶层对象 <code>global</code>。</p>
+<pre><code class="language-js">// mod.js
+function A() {
+  this.foo = &quot;hello&quot;;
+}
+
+if (!global._foo) {
+  global._foo = new A();
+}
+
+module.exports = global._foo;
+</code></pre>
+<pre><code class="language-js">// 变量a任何时候加载的都是A的同一个实例。
+const a = require(&quot;./mod.js&quot;);
+console.log(a.foo);
+</code></pre>
+<p>但是，这里有一个问题，全局变量 <code>global._foo</code> 是可写的，任何文件都可以修改。</p>
+<pre><code class="language-js">// 会使得加载mod.js的脚本都失真
+global._foo = { foo: &quot;world&quot; };
+
+const a = require(&quot;./mod.js&quot;);
+console.log(a.foo);
+</code></pre>
+<p>为了防止这种情况出现，我们就可以使用 <code>Symbol</code>。</p>
+<pre><code class="language-js">// mod.js
+const FOO_KEY = Symbol.for(&quot;foo&quot;);
+
+function A() {
+  this.foo = &quot;hello&quot;;
+}
+
+if (!global[FOO_KEY]) {
+  global[FOO_KEY] = new A();
+}
+
+module.exports = global[FOO_KEY];
+</code></pre>
+<p>上面代码中，可以保证 <code>global[FOO_KEY]</code> 不会被无意间覆盖，但还是可以被改写。</p>
+<pre><code class="language-js">global[Symbol.for(&quot;foo&quot;)] = { foo: &quot;world&quot; };
+
+const a = require(&quot;./mod.js&quot;);
+</code></pre>
+<p>如果键名使用 <code>Symbol</code> 方法生成，那么外部将无法引用这个值，当然也就无法改写。</p>
+<pre><code class="language-js">// mod.js
+const FOO_KEY = Symbol(&quot;foo&quot;);
+
+// 后面代码相同 ……
+</code></pre>
+<p>上面代码将导致其他脚本都无法引用 <code>FOO_KEY</code>。但这样也有一个问题，就是如果多次执行这个脚本，每次得到的 <code>FOO_KEY</code> 都是不一样的。虽然 Node 会将脚本的执行结果缓存，一般情况下，不会多次执行同一个脚本，但是用户可以手动清除缓存，所以也不是绝对可靠。</p>
+<blockquote>
+<p>原文：[# <a href="https://es6.ruanyifeng.com/">ECMAScript 6 入门</a>
+](<a href="https://es6.ruanyifeng.com/#docs/symbol">https://es6.ruanyifeng.com/#docs/symbol</a>)</p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/%E9%98%BF%E9%87%8C%E9%9D%A2%E8%AF%95-%E6%9C%89%E5%85%B3symbol%E7%9A%84%E4%B8%80%E4%BA%9B%E7%9F%A5%E8%AF%86-2-%E5%AE%9E%E4%BE%8B.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

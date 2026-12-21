@@ -1,0 +1,166 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JS类型判断typeof instanceof constructor Object prototype toString call · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>JS类型判断typeof instanceof constructor Object prototype toString call</h1><h4>一、JavaScript 数据类型</h4>
+<p>JavaScript 数据类型有两种，分别是基本数据类型和引用数据类型。</p>
+<p><strong>基本数据类型</strong></p>
+<ul>
+<li>Number</li>
+<li>String</li>
+<li>Boolean</li>
+<li>Undefined</li>
+<li>Null</li>
+<li>Symbol (ES6 新增，表示独一无二的值)</li>
+</ul>
+<p><strong>引用数据类型</strong></p>
+<ul>
+<li>Object</li>
+<li>Function</li>
+<li>Array</li>
+</ul>
+<h4>二、检验数据类型</h4>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-e2ade0bebcbd8797.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>1.typeof</h6>
+<p>这应该初学者首次接触的类型判断方法了，它返回一个表示数据类型的字符串，返回结果包括：</p>
+<pre><code class="language-js">typeof Symbol();
+// symbol  正确
+typeof &quot;&quot;;
+// string 正确
+typeof 1;
+// number正确
+typeof true;
+//boolean 正确
+typeof undefined;
+//undefined 正确
+typeof new Function();
+// function 正确
+typeof null;
+//object 无效
+typeof [];
+//object 无效
+typeof new Date();
+//object 无效
+typeof new RegExp();
+//object 无效
+</code></pre>
+<p>不能判断 array 和 null</p>
+<p><strong>typeof 缺点</strong>
+可以看到 <code>Date</code> 和 <code>RegExp</code> 对象都只是被是被成了 <code>object</code> 对象，也就是说除 <code>function</code> 以外的对象都会被识别成 <code>object</code> ，这样显然是不合理的，这时就需要 <code>instanceof</code> 来进行判断。</p>
+<h6>2.instanceof</h6>
+<p><code>instanceof</code>运算符用于检测构造函数的 <code>prototype</code> 属性是否出现在某个实例对象的原型链上。简单来说就是 <code>instanceof</code> 是用来判断 A 是否为 B 的实例，表达式为</p>
+<blockquote>
+<p>A (object) instanceof B (constructor)</p>
+</blockquote>
+<p>如果 A 是 B 的实例，则返回 true,否则返回 false。</p>
+<pre><code class="language-javascript">// 定义构造函数
+function C() {}
+function D() {}
+
+var o = new C();
+
+o instanceof C; // true，因为 Object.getPrototypeOf(o) === C.prototype
+
+o instanceof D; // false，因为 D.prototype 不在 o 的原型链上
+
+o instanceof Object; // true，因为 Object.prototype.isPrototypeOf(o) 返回 true
+
+C.prototype instanceof Object; // true，同上
+
+C.prototype = {};
+
+var o2 = new C();
+
+o2 instanceof C; // true
+
+o instanceof C; // false，C.prototype 指向了一个空对象,这个空对象不在 o 的原型链上.
+
+D.prototype = new C(); // 继承
+var o3 = new D();
+o3 instanceof D; // true
+o3 instanceof C; // true 因为 C.prototype 现在在 o3 的原型链上
+</code></pre>
+<p>现在就可以判断不同类别的对象了</p>
+<pre><code class="language-js">[] instanceof Array; //true
+{} instanceof Object;//true
+new Date() instanceof Date;//true
+new RegExp() instanceof RegExp//true
+</code></pre>
+<p><strong>instanceof 的缺点</strong></p>
+<ul>
+<li>是否处于原型链上的判断方法不严谨</li>
+</ul>
+<p>instanceof 方法判断的是是否处于原型链上，而不是是不是处于原型链最后一位，所以会出现下面这种情况：</p>
+<pre><code class="language-javascript">var arr = [1, 2, 3];
+console.log(arr instanceof Array); // true
+console.log(arr instanceof Object); // true
+function fn() {}
+console.log(fn instanceof Function); // true
+console.log(fn instanceof Object); // true
+</code></pre>
+<p>因为所有原型链的尽头都是 object，所以就造成了这种状况。当你自定义了一个类 A，并且继承了一个原生类 B，这个时候检测结果未必准确：</p>
+<pre><code class="language-js">A instanceof A; // true
+A instanceof B; // true
+A instanceof Object; //true
+</code></pre>
+<ul>
+<li>无法判断字面量方式创建的基本数据类型</li>
+</ul>
+<p>对于基本数据类型来说，字面量方式创建出来的结果和实例方式创建的是有一定区别的</p>
+<pre><code class="language-js">console.log(1 instanceof Number); //false
+console.log(new Number(1) instanceof Number); //true
+</code></pre>
+<p>从严格意义上来讲，只有实例创建出来的结果才是标准的对象数据类型值，也是标准的 Number 这个类的一个实例；对于字面量方式创建出来的结果是基本的数据类型值，不是严谨的实例，但是由于 JS 的松散特点，导致了可以使用 Number.prototype 上提供的方法。</p>
+<ul>
+<li>无法检测 null 和 undefined</li>
+</ul>
+<p>对于特殊的数据类型 <code>null</code> 和 <code>undefined</code>，他们的所属类是 <code>Null</code> 和 <code>Undefined</code>，但是浏览器把这两个类保护起来了，不允许我们在外面访问使用。</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-efd5a44cc57e15f1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>3.constructor</h6>
+<p><code>constructor</code> 作用和 <code>instanceof</code> 非常相似。但 <code>constructor</code> 检测 <code>Object</code> 与 <code>instanceof</code> 不一样，还可以处理基本数据类型的检测。</p>
+<pre><code class="language-js">var aa = [1, 2];
+console.log(aa.constructor === Array); //true
+console.log(aa.constructor === RegExp); //false
+console.log((1).constructor === Number); //true
+var reg = /^$/;
+console.log(reg.constructor === RegExp); //true
+console.log(reg.constructor === Object); //false
+</code></pre>
+<p><strong>constructor 的缺点</strong></p>
+<ul>
+<li>无法检测 null 和 undefined</li>
+</ul>
+<p>null 和 undefined 是无效的对象，因此是不会有 constructor 存在的，这两种类型的数据需要通过其他方式来判断。</p>
+<ul>
+<li>不稳定</li>
+</ul>
+<p>函数的 <code>constructor</code> 是不稳定的，这个主要体现在把类的原型进行重写，在重写的过程中很有可能出现把之前的 <code>constructor</code> 给覆盖了，这样检测出来的结果就是不准确的，由此可知 <code>instanceof</code> 同样也存在这个问题。</p>
+<pre><code class="language-js">function Fn() {}
+Fn.prototype = new Array();
+var f = new Fn();
+console.log(f.constructor); //Array
+</code></pre>
+<h6>4.Object.prototype.toString.call()</h6>
+<p>这就是大名鼎鼎的全能方法，最准确最常用，据 MDN 描述</p>
+<blockquote>
+<p>每个对象都有一个 toString() 方法，当该对象被表示为一个文本值时，或者一个对象以预期的字符串方式引用时自动调用。默认情况下，toString() 方法被每个 Object 对象继承。如果此方法在自定义对象中未被覆盖，toString() 返回 &quot;[object type]&quot;，其中 type 是对象的类型。</p>
+</blockquote>
+<p>在 <code>Number</code>、<code>String</code>，<code>Boolean</code>，<code>Array</code>，<code>RegExp</code>、<code>Date</code>、<code>Function</code> 等对象上 <code>toString()</code> 方法都是被重写过了的，会按照一定的规则返回字符串。但是在 <code>object</code> 对象上，这个方式是返回当前方法执行的主体（方法中的<code>this</code>）所属类的详细信息即<code>[object Object]</code>,其中第一个 object 代表当前实例是对象数据类型的(这个是固定的 <code>object</code>)，第二个 <code>Object</code> 代表的是 <code>this</code> 所属的类型。</p>
+<p>为了每个对象都能通过 <code>Object.prototype.toString()</code> 来检测，需要以 <code>Function.prototype.call()</code> 或者 <code>Function.prototype.apply()</code> 的形式来调用，传递要检查的对象作为第一个参数，称为 <code>thisArg</code>。</p>
+<pre><code class="language-javascript">Object.prototype.toString.call(&quot;&quot;); // [object String]
+Object.prototype.toString.call(1); // [object Number]
+Object.prototype.toString.call(true); // [object Boolean]
+Object.prototype.toString.call(undefined); // [object Undefined]
+Object.prototype.toString.call(null); // [object Null]
+Object.prototype.toString.call(new Function()); // [object Function]
+Object.prototype.toString.call(new Date()); // [object Date]
+Object.prototype.toString.call([]); // [object Array]
+Object.prototype.toString.call(new RegExp()); // [object RegExp]
+Object.prototype.toString.call(new Error()); // [object Error]
+Object.prototype.toString.call(document); // [object HTMLDocument]
+Object.prototype.toString.call(window); //[object global] window是全局对象global的引用
+</code></pre>
+<blockquote>
+<p>原文链接：<a href="https://mp.weixin.qq.com/s/4BwD64yx2bMng5nd9aDafw">JavaScript 数据类型与类型判断详解</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/JS%E7%B1%BB%E5%9E%8B%E5%88%A4%E6%96%ADtypeof-instanceof-constructor-Object-prototype-toString-call.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

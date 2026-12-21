@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q1 写 React Vue 项目时为什么要在列表组件中写 key 其作用是什么 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q1 写 React Vue 项目时为什么要在列表组件中写 key 其作用是什么</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/1">问题原文链接</a></p>
+</blockquote>
+<h4>正文回答</h4>
+<h5>基于没有 key 的情况 diff 速度会更快</h5>
+<p>没有绑定 key 的情况下，并且在遍历模板简单的情况下，会导致虚拟新旧节点对比更快，节点也会复用。
+而这种复用是<code>就地复用</code>，一种<code>鸭子辩型</code>的复用。</p>
+<pre><code class="language-js">vm.dataList = [4, 1, 3, 5, 2][ // 数据位置替换
+  // 没有key的情况， 节点位置不变，但是节点innerText内容更新了
+  (&quot;&lt;div&gt;4&lt;/div&gt;&quot;, // id： A
+  &quot;&lt;div&gt;1&lt;/div&gt;&quot;, // id:  B
+  &quot;&lt;div&gt;3&lt;/div&gt;&quot;, // id:  C
+  &quot;&lt;div&gt;5&lt;/div&gt;&quot;, // id:  D
+  &quot;&lt;div&gt;2&lt;/div&gt;&quot;) // id:  E
+][
+  // 有key的情况，dom节点位置进行了交换，但是内容没有更新
+  // &lt;div v-for=&quot;i in dataList&quot; :key='i'&gt;{{ i }}&lt;/div&gt;
+  (&quot;&lt;div&gt;4&lt;/div&gt;&quot;, // id： D
+  &quot;&lt;div&gt;1&lt;/div&gt;&quot;, // id:  A
+  &quot;&lt;div&gt;3&lt;/div&gt;&quot;, // id:  C
+  &quot;&lt;div&gt;5&lt;/div&gt;&quot;, // id:  E
+  &quot;&lt;div&gt;2&lt;/div&gt;&quot;) // id:  B
+];
+</code></pre>
+<pre><code class="language-js">vm.dataList = [3, 4, 5, 6, 7][ // 数据进行增删
+  // 1. 没有key的情况， 节点位置不变，内容也更新了
+  (&quot;&lt;div&gt;3&lt;/div&gt;&quot;, // id： A
+  &quot;&lt;div&gt;4&lt;/div&gt;&quot;, // id:  B
+  &quot;&lt;div&gt;5&lt;/div&gt;&quot;, // id:  C
+  &quot;&lt;div&gt;6&lt;/div&gt;&quot;, // id:  D
+  &quot;&lt;div&gt;7&lt;/div&gt;&quot;) // id:  E
+][
+  // 2. 有key的情况， 节点删除了 A, B 节点，新增了 F, G 节点
+  // &lt;div v-for=&quot;i in dataList&quot; :key='i'&gt;{{ i }}&lt;/div&gt;
+  (&quot;&lt;div&gt;3&lt;/div&gt;&quot;, // id： C
+  &quot;&lt;div&gt;4&lt;/div&gt;&quot;, // id:  D
+  &quot;&lt;div&gt;5&lt;/div&gt;&quot;, // id:  E
+  &quot;&lt;div&gt;6&lt;/div&gt;&quot;, // id:  F
+  &quot;&lt;div&gt;7&lt;/div&gt;&quot;) // id:  G
+];
+</code></pre>
+<p>从以上来看，不带有 key，并且使用简单的模板，基于这个前提下，可以更有效的复用节点，diff 速度来看也是不带 key 更加快速的，因为带 key 在增删节点上有耗时。
+这就是 vue 文档所说的<code>默认模式</code>。但是这个并不是 key 作用，而是没有 key 的情况下可以对节点就地复用，提高性能。
+这种模式会带来一些隐藏的副作用，比如可能不会产生过渡效果，或者在某些节点有绑定数据（表单）状态，会出现状态错位。
+VUE 文档也说明了  <a href="https://cn.vuejs.org/v2/guide/list.html#key"><strong>这个默认的模式是高效的，但是只适用于不依赖子组件状态或临时 DOM 状态 (例如：表单输入值) 的列表渲染输出</strong></a></p>
+<h5>key 的作用</h5>
+<blockquote>
+<p>key 是给每一个<code>vnode</code>的唯一 id,可以依靠<code>key</code>,<strong>更准确</strong>, <strong>更快</strong>的拿到<code>oldVnode</code>中对应的<code>vnode</code>节点。</p>
+</blockquote>
+<ol>
+<li>更准确：因为带 key 就不是<code>就地复用</code>了，在<code>sameNode</code>函数 <code>a.key === b.key</code>对比中可以避免就地复用的情况。所以会更加准确。</li>
+<li>更快：利用 key 的唯一性生成 map 对象来获取对应节点，比遍历方式更快。</li>
+</ol>
+<h5>diff 算法的一些说明</h5>
+<p>在交叉对比中，当新节点跟旧节点头尾交叉对比没有结果时，会根据新节点的 key 去对比旧节点数组中的 key，从而找到相应旧节点（这里对应的是一个 key =&gt; index 的 map 映射）。如果没找到就认为是一个新增节点。而如果没有 key，那么就会采用遍历查找的方式去找到对应的旧节点。一种一个 map 映射，另一种是遍历查找。相比而言。map 映射的速度更快。</p>
+<pre><code class="language-js">// vue项目  src/core/vdom/patch.js  -488行
+// 以下是为了阅读性进行格式化后的代码
+
+// oldCh 是一个旧虚拟节点数组
+if (isUndef(oldKeyToIdx)) {
+  oldKeyToIdx = createKeyToOldIdx(oldCh, oldStartIdx, oldEndIdx);
+}
+
+if (isDef(newStartVnode.key)) {
+  // map 方式获取
+  idxInOld = oldKeyToIdx[newStartVnode.key];
+} else {
+  // 遍历方式获取
+  idxInOld = findIdxInOld(newStartVnode, oldCh, oldStartIdx, oldEndIdx);
+}
+
+// 创建map函数
+function createKeyToOldIdx(children, beginIdx, endIdx) {
+  let i, key;
+  const map = {};
+  for (i = beginIdx; i &lt;= endIdx; ++i) {
+    key = children[i].key;
+    if (isDef(key)) map[key] = i;
+  }
+  return map;
+}
+
+// 遍历寻找
+// sameVnode 是对比新旧节点是否相同的函数
+function findIdxInOld(node, oldCh, start, end) {
+  for (let i = start; i &lt; end; i++) {
+    const c = oldCh[i];
+
+    if (isDef(c) &amp;&amp; sameVnode(node, c)) return i;
+  }
+}
+</code></pre>
+<h5>简单的说法</h5>
+<ul>
+<li>key 的作用是为了在数据变化时强制更新组件，以避免“原地复用”带来的副作用。另外，某些情况下不带 key 可能性能更好</li>
+<li>主要是为了提升 diff【同级比较】的效率。自己想一下自己要实现前后列表的 diff，如果对列表的每一项增加一个 key，即唯一索引，那就可以很清楚的知道两个列表谁少了谁没变。而如果不加 key 的话，就只能一个个对比了。</li>
+<li>官网推荐的使用 key，应该理解为“使用唯一 id 作为 key”。<strong>因为 index 作为 key，和不带 key 的效果是一样的</strong>。index 作为 key 时，每个列表项的 index 在变更前后也是一样的，都是直接判断为 sameVnode 然后复用。</li>
+</ul>
+<h5>举一些实际应用</h5>
+<p>一个新闻列表，可点击列表项来将其标记为&quot;已访问&quot;，可通过 tab 切换“娱乐新闻”或是“社会新闻”。</p>
+<p>不带 key 属性的情况下，在“娱乐新闻”下选中第二项然后切换到“社会新闻”，&quot;社会新闻&quot;里的第二项也会是被选中的状态，因为这里复用了组件，保留了之前的状态。</p>
+<p>要解决这个问题，可以为列表项带上新闻 id 作为唯一 key，那么每次渲染列表时都会完全替换所有组件，使其拥有正确状态。</p>
+<p>带上唯一 key 虽然会增加开销，但是对于用户来说基本感受不到差距，而且能保证组件状态正确，这应该就是为什么推荐使用唯一 id 作为 key 的原因。</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q1-%E5%86%99-React-Vue-%E9%A1%B9%E7%9B%AE%E6%97%B6%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E5%9C%A8%E5%88%97%E8%A1%A8%E7%BB%84%E4%BB%B6%E4%B8%AD%E5%86%99-key-%E5%85%B6%E4%BD%9C%E7%94%A8%E6%98%AF%E4%BB%80%E4%B9%88.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

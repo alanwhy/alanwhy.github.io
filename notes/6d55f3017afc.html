@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>parcel 添加打包后 banner · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 工程化</div><h1>parcel 添加打包后 banner</h1><h3>环境说明</h3>
+<p>版本：parcel 2.X （我的版本：2.6.2）</p>
+<h3>如何添加</h3>
+<ol>
+<li>安装插件</li>
+</ol>
+<pre><code class="language-shell">npm install -D @parcel/optimizer-terser
+</code></pre>
+<ol start="2">
+<li>在项目根目录下新增文件 <code>.terserrc.js</code></li>
+</ol>
+<p>文件内容：</p>
+<pre><code class="language-js">module.exports = {
+  output: {
+    preamble: &quot;&lt;your banner&gt;&quot;,
+  },
+};
+</code></pre>
+<ol start="3">
+<li>一些我的操作</li>
+</ol>
+<p>安装 <code>dayjs</code> 依赖，创建目录及文件 <code>build/banner.js</code></p>
+<pre><code class="language-shell">npm install -D dayjs
+</code></pre>
+<pre><code class="language-js">// build/banner.js
+const { name, version } = require(&quot;../package.json&quot;);
+
+const dayjs = require(&quot;dayjs&quot;);
+const utc = require(&quot;dayjs/plugin/utc&quot;);
+dayjs.extend(utc);
+// 考虑部分 linux 服务器是 utc 时间，需要转换到北京时间
+// 所以利用 dayjs 获取时间直接取 utc，按照时区，增加8小时
+const buildTime = dayjs.utc().add(8, &quot;hour&quot;).format(&quot;YYYY-MM-DD HH:mm:ss&quot;);
+
+module.exports = `/**
+ * ${name}
+ * build time: ${buildTime}
+ * version: ${version}
+ */`;
+</code></pre>
+<pre><code class="language-js">// .terserrc.js
+const banner = require(&quot;./build/banner.js&quot;);
+
+module.exports = {
+  output: {
+    preamble: banner,
+  },
+};
+</code></pre>
+<h3>效果如图</h3>
+<p><img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/iShot_2022-09-01_16.59.40.png" alt="效果如图" loading="lazy" referrerpolicy="no-referrer" /></p>
+<blockquote>
+<p>参考链接：<a href="https://github.com/parcel-bundler/parcel/pull/2666">https://github.com/parcel-bundler/parcel/pull/2666</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%B7%A5%E7%A8%8B%E5%8C%96/parcel%E6%B7%BB%E5%8A%A0%E6%89%93%E5%8C%85%E5%90%8Ebanner.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

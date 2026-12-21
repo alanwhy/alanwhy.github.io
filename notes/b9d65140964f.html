@@ -1,0 +1,139 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>js常用工具代码 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>js常用工具代码</h1><h4>判断类型</h4>
+<pre><code class="language-javascript">/**
+ * 判断传入参数是什么类型
+ * @param {*} o 传入参数
+ * @return 传入参数的类型
+ */
+const TypeJudge = (o) =&gt; {
+  const types = [
+    &quot;String&quot;,
+    &quot;Number&quot;,
+    &quot;Boolean&quot;,
+    &quot;Function&quot;,
+    &quot;Null&quot;,
+    &quot;Undefined&quot;,
+    &quot;Object&quot;,
+    &quot;Array&quot;,
+    &quot;Date&quot;,
+    &quot;RegExp&quot;,
+    &quot;Error&quot;,
+    &quot;Symbol&quot;,
+    &quot;Promise&quot;,
+    &quot;Set&quot;,
+  ];
+  const curType = Object.prototype.toString.call(o).slice(8, -1);
+  if (types.indexOf(curType) &gt; -1) {
+    return curType;
+  }
+};
+</code></pre>
+<h4>将阿拉伯数字翻译成中文的大写数字</h4>
+<pre><code class="language-js">const numberToChinese = (num) =&gt; {
+  var AA = new Array(&quot;零&quot;, &quot;一&quot;, &quot;二&quot;, &quot;三&quot;, &quot;四&quot;, &quot;五&quot;, &quot;六&quot;, &quot;七&quot;, &quot;八&quot;, &quot;九&quot;, &quot;十&quot;);
+  var BB = new Array(&quot;&quot;, &quot;十&quot;, &quot;百&quot;, &quot;仟&quot;, &quot;萬&quot;, &quot;億&quot;, &quot;点&quot;, &quot;&quot;);
+  var a = (&quot;&quot; + num).replace(/(^0*)/g, &quot;&quot;).split(&quot;.&quot;),
+    k = 0,
+    re = &quot;&quot;;
+  for (var i = a[0].length - 1; i &gt;= 0; i--) {
+    switch (k) {
+      case 0:
+        re = BB[7] + re;
+        break;
+      case 4:
+        if (!new RegExp(&quot;0{4}//d{&quot; + (a[0].length - i - 1) + &quot;}$&quot;).test(a[0])) re = BB[4] + re;
+        break;
+      case 8:
+        re = BB[5] + re;
+        BB[7] = BB[5];
+        k = 0;
+        break;
+    }
+    if (k % 4 == 2 &amp;&amp; a[0].charAt(i + 2) != 0 &amp;&amp; a[0].charAt(i + 1) == 0) re = AA[0] + re;
+    if (a[0].charAt(i) != 0) re = AA[a[0].charAt(i)] + BB[k % 4] + re;
+    k++;
+  }
+
+  if (a.length &gt; 1) {
+    // 加上小数部分(如果有小数部分)
+    re += BB[6];
+    for (var i = 0; i &lt; a[1].length; i++) re += AA[a[1].charAt(i)];
+  }
+  if (re == &quot;一十&quot;) re = &quot;十&quot;;
+  if (re.match(/^一/) &amp;&amp; re.length == 3) re = re.replace(&quot;一&quot;, &quot;&quot;);
+  return re;
+};
+</code></pre>
+<h4>数组去重</h4>
+<pre><code class="language-js">const unique = (arr) =&gt; {
+  if (Array.hasOwnProperty(&quot;from&quot;)) {
+    return Array.from(new Set(arr));
+  } else {
+    var n = {},
+      r = [];
+    for (var i = 0; i &lt; arr.length; i++) {
+      if (!n[arr[i]]) {
+        n[arr[i]] = true;
+        r.push(arr[i]);
+      }
+    }
+    return r;
+  }
+};
+</code></pre>
+<h4>将类数组转换为数组</h4>
+<pre><code class="language-js">const formArray = (ary) =&gt; {
+  var arr = [];
+  if (Array.isArray(ary)) {
+    arr = ary;
+  } else {
+    arr = Array.prototype.slice.call(ary);
+  }
+  return arr;
+};
+</code></pre>
+<h4>字符转换</h4>
+<pre><code class="language-js">/**
+ * 字符转换
+ * @param {*} str 需要转换的字符
+ * @param {*} type 如何转换？ 1:首字母大写 2：首字母小写 3：大小写转换 4：全部大写 5：全部小写
+ * @return 转换后的字符
+ */
+const changeCase = (str, type) =&gt; {
+  type = type || 4;
+  switch (type) {
+    case 1:
+      return str.replace(/\b\w+\b/g, function (word) {
+        return word.substring(0, 1).toUpperCase() + word.substring(1).toLowerCase();
+      });
+    case 2:
+      return str.replace(/\b\w+\b/g, function (word) {
+        return word.substring(0, 1).toLowerCase() + word.substring(1).toUpperCase();
+      });
+    case 3:
+      return str
+        .split(&quot;&quot;)
+        .map(function (word) {
+          if (/[a-z]/.test(word)) {
+            return word.toUpperCase();
+          } else {
+            return word.toLowerCase();
+          }
+        })
+        .join(&quot;&quot;);
+    case 4:
+      return str.toUpperCase();
+    case 5:
+      return str.toLowerCase();
+    default:
+      return str;
+  }
+};
+</code></pre>
+<blockquote>
+<p>参考原文：# <a href="https://segmentfault.com/a/1190000022736837">前端常用 60 余种工具方法</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/js%E5%B8%B8%E7%94%A8%E5%B7%A5%E5%85%B7%E4%BB%A3%E7%A0%81.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

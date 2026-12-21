@@ -1,0 +1,180 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vue cli3 0 Cesium快速构建Demo · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / WebGIS</div><h1>Vue cli3 0 Cesium快速构建Demo</h1><p>说在前面：本文章包含 nodejs，vuejs，vue-cli3，Cesium 等环境
+安装 node、vue 和 vue-cli3.0 具体参考
+<a href="https://www.cnblogs.com/wisewrong/p/6255817.html">Vue 爬坑之路（一）—— 使用 vue-cli 搭建项目</a>
+<a href="https://www.cnblogs.com/wisewrong/p/9740173.html">Vue 爬坑之路（十二）—— vue-cli 3.x 搭建项目</a></p>
+<h4>一、环境说明</h4>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-5fd44139d568f2f5.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h4>二、初始化 vue 项目</h4>
+<h6>1.在想要创建项目的目录下打开 cmd，执行</h6>
+<pre><code class="language-shell">// cesium-demo为项目名
+vue create cesium-demo
+</code></pre>
+<h6>2.设置所需要的 vue 选项，下图为参考</h6>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-7bbe198c6b2ec9bc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>3.选择配置项（空格选择），下图为我常用的</h6>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-bdbe32c50b7d8d85.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>4.选择路由方式，y 为 history，n 为 hash</h6>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-6472a210371e0ed2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>5.CSS 预编译工具</h6>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-35993deacbd42a09.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>6.eslint 检查标准选择</h6>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-3f7f6f57c608def2.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>7.什么时候检查？</h6>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-68308222a88e9768.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>8.配置的文件都放哪里？</h6>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-394b3b1fb98eac19.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>9.是否保存配置以便下次使用？</h6>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-dadf71b35bc77c68.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h6>10.等待初始化成功 ###三、引入 Cesium 库</h6>
+<h6>1.进入到项目的文件夹，在此处打开 cmd，输入</h6>
+<pre><code class="language-shell">npm install cesium -s
+</code></pre>
+<h6>2.引入完成后，在项目文件夹下新建文件：<code>vue.config.js</code>，文件内容为</h6>
+<pre><code class="language-js">const CopyWebpackPlugin = require(&quot;copy-webpack-plugin&quot;);
+const webpack = require(&quot;webpack&quot;);
+const path = require(&quot;path&quot;);
+
+let cesiumSource = &quot;./node_modules/cesium/Source&quot;;
+let cesiumWorkers = &quot;../Build/Cesium/Workers&quot;;
+
+module.exports = {
+  // 基本路径
+  publicPath: &quot;./&quot;,
+  // 输出文件目录
+  outputDir: &quot;dist&quot;,
+  // eslint-loader 是否在保存的时候检查
+  lintOnSave: false,
+  // webpack-dev-server 相关配置
+  devServer: {
+    open: process.platform === &quot;darwin&quot;,
+    host: &quot;0.0.0.0&quot;,
+    port: 5000,
+    https: false,
+    hotOnly: false,
+  },
+  configureWebpack: {
+    output: {
+      sourcePrefix: &quot; &quot;,
+    },
+    amd: {
+      toUrlUndefined: true,
+    },
+    resolve: {
+      alias: {
+        vue$: &quot;vue/dist/vue.esm.js&quot;,
+        &quot;@&quot;: path.resolve(&quot;src&quot;),
+        cesium: path.resolve(__dirname, cesiumSource),
+      },
+    },
+    plugins: [
+      new CopyWebpackPlugin([{ from: path.join(cesiumSource, cesiumWorkers), to: &quot;Workers&quot; }]),
+      new CopyWebpackPlugin([{ from: path.join(cesiumSource, &quot;Assets&quot;), to: &quot;Assets&quot; }]),
+      new CopyWebpackPlugin([{ from: path.join(cesiumSource, &quot;Widgets&quot;), to: &quot;Widgets&quot; }]),
+      new CopyWebpackPlugin([{ from: path.join(cesiumSource, &quot;ThirdParty/Workers&quot;), to: &quot;ThirdParty/Workers&quot; }]),
+      new webpack.DefinePlugin({
+        CESIUM_BASE_URL: JSON.stringify(&quot;./&quot;),
+      }),
+    ],
+    module: {
+      unknownContextCritical: /^.\/.*$/,
+      unknownContextCritical: false,
+    },
+  },
+};
+</code></pre>
+<h6>3.在 views 文件夹下新建组件<code>CesiumScene.vue</code>，文件内容</h6>
+<pre><code class="language-vue">&lt;template&gt;
+  &lt;div id=&quot;cesiumContainer&quot;&gt;&lt;/div&gt;
+&lt;/template&gt;
+
+&lt;script&gt;
+import Cesium from &quot;cesium/Cesium&quot;;
+import widget from &quot;cesium/Widgets/widgets.css&quot;;
+export default {
+  name: &quot;CesiumScene&quot;,
+  data() {
+    return {};
+  },
+  mounted() {
+    this.init();
+  },
+  beforeDestroy() {},
+  methods: {
+    init() {
+      let viewerOption = {
+        geocoder: false, // 地理位置查询定位控件
+        homeButton: false, // 默认相机位置控件
+        timeline: false, // 时间滚动条控件
+        navigationHelpButton: false, // 默认的相机控制提示控件
+        fullscreenButton: false, // 全屏控件
+        scene3DOnly: true, // 每个几何实例仅以3D渲染以节省GPU内存
+        baseLayerPicker: false, // 底图切换控件
+        animation: false, // 控制场景动画的播放速度控件
+      };
+      let viewer = new Cesium.Viewer(this.$el, viewerOption);
+      viewer._cesiumWidget._creditContainer.style.display = &quot;none&quot;; // 隐藏版权
+    },
+  },
+};
+&lt;/script&gt;
+
+&lt;style lang=&quot;scss&quot; scoped&gt;
+# cesiumContainer {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+}
+&lt;/style&gt;
+</code></pre>
+<h6>4.修改 App.vue 文件内容如下</h6>
+<pre><code class="language-vue">&lt;template&gt;
+  &lt;div id=&quot;app&quot;&gt;
+    &lt;router-view /&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+
+&lt;style lang=&quot;scss&quot;&gt;
+html,
+body,
+# app {
+  height: 100%;
+  width: 100%;
+  padding: 0;
+  margin: 0;
+  color: #000;
+  overflow: hidden;
+}
+&lt;/style&gt;
+</code></pre>
+<h6>5.修改路由如下</h6>
+<pre><code class="language-js">import Vue from &quot;vue&quot;;
+import Router from &quot;vue-router&quot;;
+import CesiumScene from &quot;./views/CesiumScene.vue&quot;;
+
+Vue.use(Router);
+
+export default new Router({
+  mode: &quot;history&quot;,
+  base: process.env.BASE_URL,
+  routes: [
+    {
+      path: &quot;/&quot;,
+      name: &quot;scene&quot;,
+      component: CesiumScene,
+    },
+  ],
+});
+</code></pre>
+<h4>四、启动项目</h4>
+<h6>1.在项目文件夹下打开 cmd，输入</h6>
+<pre><code class="language-shell">npm run serve
+</code></pre>
+<h6>2.打开浏览器，输入 IP 或 localhost+端口号，即 localhost:5000，查看结果</h6>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-4d322745cf01bf8d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/GIS/Vue-cli3-0-Cesium%E5%BF%AB%E9%80%9F%E6%9E%84%E5%BB%BADemo.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,69 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q2 1 2 3 map parseInt 输出什么 为什么 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q2 1 2 3 map parseInt 输出什么 为什么</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/4">['1', '2', '3'].map(parseInt) what &amp; why ?</a></p>
+</blockquote>
+<h4>正文回答</h4>
+<h5>回顾一下，map 函数的第一个参数 callback</h5>
+<pre><code class="language-js">var new_array = arr.map(function callback(currentValue[, index[, array]]) {
+ // Return element for new_array
+}[, thisArg])
+</code></pre>
+<p>这个 callback 一共可以接收三个参数</p>
+<p>第一个参数 <code>currentValue</code> 代表【当前被处理的元素】</p>
+<p>第二个参数 <code>index</code> 代表【该元素的索引】</p>
+<p>第三个参数 <code>array</code>【调用的数组】</p>
+<pre><code class="language-js">const arr = [1, 2, 3];
+arr.map((num) =&gt; num + 1); // [2, 3, 4]
+</code></pre>
+<h5><code>parseInt</code> 则是用来解析字符串的，使字符串成为指定基数的整数</h5>
+<p><code>parseInt(string, radix)</code> 接收两个参数</p>
+<p>第一个表示【被处理的值（字符串）】</p>
+<p>第二个表示为【解析时的基数】</p>
+<pre><code class="language-js">parseInt(100); // 100
+parseInt(100, 10); // 100
+parseInt(100, 2); // 4 -&gt; 将以2为基数的100转换为以10为基数的值
+</code></pre>
+<p>在 <code>radix</code> 为 <code>undefined</code>，或者 <code>radix</code> 为 <code>0</code> 或者没有指定的情况下，JavaScript 作如下处理：</p>
+<ul>
+<li>如果字符串 <code>string</code> 以&quot;0x&quot;或者&quot;0X&quot;开头, 则基数是 16 (16 进制).</li>
+<li>如果字符串 <code>string</code> 以&quot;0&quot;开头, 基数是 8（八进制）或者 10（十进制），那么具体是哪个基数由实现环境决定。ECMAScript 5 规定使用 10，但是并不是所有的浏览器都遵循这个规定。因此，永远都要明确给出 <code>radix</code> 参数的值。</li>
+<li>如果字符串 <code>string</code> 以其它任何值开头，则基数是 10 (十进制)。</li>
+<li>该值介于 2 ~ 36 之间</li>
+</ul>
+<h5>解析题目</h5>
+<p>实际执行的代码：</p>
+<pre><code class="language-js">[&quot;1&quot;, &quot;2&quot;, &quot;3&quot;].map((item, index) =&gt; {
+  return parseInt(item, index);
+});
+</code></pre>
+<pre><code class="language-js">parseInt(&quot;1&quot;, 0); // 1
+parseInt(&quot;2&quot;, 1); // NaN
+parseInt(&quot;3&quot;, 2); // NaN, 3 不是二进制
+</code></pre>
+<h5>对函数解析的 MSN 的说明链接</h5>
+<p>详见<a href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/Array/map">Array.prototype.map()</a></p>
+<p>详见<a href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Global_Objects/parseInt">parseInt</a></p>
+<h5>题目变形</h5>
+<pre><code class="language-js">let unary = (fn) =&gt; (val) =&gt; fn(val);
+let parse = unary(parseInt);
+console.log([&quot;1.1&quot;, &quot;2&quot;, &quot;0.3&quot;].map(parse));
+//[1, 2, 0]
+</code></pre>
+<pre><code class="language-js">[&quot;10&quot;, &quot;10&quot;, &quot;10&quot;, &quot;10&quot;, &quot;10&quot;].map(parseInt);
+// [10, NaN, 2, 3, 4]
+</code></pre>
+<pre><code class="language-js">[&quot;10&quot;, &quot;10&quot;, &quot;10&quot;, &quot;10&quot;, &quot;10&quot;].map(Number);
+// [10, 10, 10, 10, 10]
+</code></pre>
+<pre><code class="language-js">[&quot;1&quot;, &quot;2&quot;, &quot;3&quot;].map((n) =&gt; parseInt(n, 10));
+// [1, 2, 3]
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q2-1-2-3-map-parseInt-%E8%BE%93%E5%87%BA%E4%BB%80%E4%B9%88-%E4%B8%BA%E4%BB%80%E4%B9%88.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

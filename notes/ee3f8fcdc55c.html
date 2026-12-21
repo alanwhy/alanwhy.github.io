@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q47 双向绑定和 vuex 是否冲突 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q47 双向绑定和 vuex 是否冲突</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/81">双向绑定和 vuex 是否冲突</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<p><a href="https://vuex.vuejs.org/zh/guide/forms.html">vuex 原文解释</a></p>
+<p>当在严格模式中使用 Vuex 时，在属于 Vuex 的 <code>state</code> 上使用 <code>v-model</code> 会比较棘手：</p>
+<pre><code class="language-js">&lt;input v-model=&quot;obj.message&quot;&gt;
+</code></pre>
+<p>假设这里的 obj 是在计算属性中返回的一个属于 Vuex store 的对象，在用户输入时，<code>v-model</code> 会试图直接修改 <code>obj.message</code>。在严格模式中，由于这个修改不是在 <code>mutation</code> 函数中执行的, 这里会抛出一个错误。</p>
+<p>用“Vuex 的思维”去解决这个问题的方法是：给 <code>&lt;input&gt;</code> 中绑定 value，然后侦听 input 或者 change 事件，在事件回调中调用一个方法:</p>
+<pre><code class="language-html">&lt;input :value=&quot;message&quot; @input=&quot;updateMessage&quot; /&gt;
+</code></pre>
+<pre><code class="language-js">// ...
+computed: {
+  ...mapState({
+    message: state =&gt; state.obj.message
+  })
+},
+methods: {
+  updateMessage (e) {
+    this.$store.commit('updateMessage', e.target.value)
+  }
+}
+</code></pre>
+<pre><code class="language-js">// ...
+mutations: {
+  updateMessage (state, message) {
+    state.obj.message = message
+  }
+}
+</code></pre>
+<p>必须承认，这样做比简单地使用“v-model + 局部状态”要啰嗦得多，并且也损失了一些 <code>v-model</code> 中很有用的特性。另一个方法是使用带有 <code>setter</code> 的双向绑定计算属性：</p>
+<pre><code class="language-html">&lt;input v-model=&quot;message&quot; /&gt;
+</code></pre>
+<pre><code class="language-js">// ...
+computed: {
+  message: {
+    get () {
+      return this.$store.state.obj.message
+    },
+    set (value) {
+      this.$store.commit('updateMessage', value)
+    }
+  }
+}
+</code></pre>
+<h5>vuex 严格模式</h5>
+<p><a href="https://vuex.vuejs.org/zh/guide/strict.html">严格模式</a></p>
+<p>开启严格模式，仅需在创建 store 的时候传入 <code>strict: true</code>：</p>
+<pre><code class="language-js">const store = new Vuex.Store({
+  // ...
+  strict: true,
+  // strict: process.env.NODE_ENV !== 'production' // 不要在发布环境下启用严格模式！
+});
+</code></pre>
+<p>在严格模式下，无论何时发生了状态变更且不是由 <code>mutation</code> 函数引起的，将会抛出错误。这能保证所有的状态变更都能被调试工具跟踪到。</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q47-%E5%8F%8C%E5%90%91%E7%BB%91%E5%AE%9A%E5%92%8C-vuex-%E6%98%AF%E5%90%A6%E5%86%B2%E7%AA%81.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

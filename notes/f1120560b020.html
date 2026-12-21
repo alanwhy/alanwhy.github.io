@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>快速区分slice substring substr · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web基础知识</div><h1>快速区分slice substring substr</h1><p><code>slice()</code>, <code>substring()</code>, <code>substr()</code>;这三个方法都是返回被操作字符串的一个子字符串，就是返回一个新的字符串。</p>
+<ol>
+<li>都是接受一个参数或者两个参数</li>
+<li>第一个参数是指定字符串的开始位置</li>
+<li>第二次参数（在指定的情况下）表示字符串到哪里结束</li>
+<li>如果没有第二个参数，则将字符串结束的未位作为结束位置</li>
+</ol>
+<p>存异：</p>
+<ul>
+<li><code>slice()</code>和<code>substring()</code>第二次参数指定的是字符串最后一个字符后面的位置；</li>
+<li><code>substr()</code>第二个参数指定返回的字符串个数；</li>
+</ul>
+<pre><code class="language-js">var string = &quot;hello world&quot;;
+console.log(string.slice(3)); //lo world
+console.log(string.substring(3)); //lo world
+console.log(string.substr(3)); //lo world
+console.log(string.slice(3, 7)); //lo w
+console.log(string.substring(3, 7)); //lo w
+console.log(string.substr(3, 7)); //lo worl
+</code></pre>
+<pre><code class="language-js">var string = &quot;hello world&quot;; // length = 11
+console.log(string.slice(-3)); // rld    slice(8)
+console.log(string.substring(-3)); //hello world  substring(0)
+console.log(string.substr(-3)); // rld  substr(8)
+console.log(string.slice(3, -4)); //lo w slice(3, 7)
+console.log(string.substring(3, -4)); //hel   substring(3, 0)
+console.log(string.substr(3, -4)); //  ''   substring(3, 0)
+</code></pre>
+<blockquote>
+<p>原文链接：<a href="https://blog.csdn.net/qq_38209578/article/details/86086550">快速区分 slice()、substring()、substr()</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E5%BF%AB%E9%80%9F%E5%8C%BA%E5%88%86slice-substring-substr.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

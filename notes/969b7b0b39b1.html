@@ -1,0 +1,111 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q6 请分别用深度优先思想和广度优先思想实现一个拷贝函数 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q6 请分别用深度优先思想和广度优先思想实现一个拷贝函数</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/10">请分别用深度优先思想和广度优先思想实现一个拷贝函数？</a></p>
+</blockquote>
+<h4>正文回答</h4>
+<p>只深拷贝了 Object, Array，其他的非基本类型都是浅拷贝（如果处理 Set 什么的就太复杂了，题目用意应该是考察遍历树和重复引用吧）</p>
+<p>DFS 用常规的递归问题不大，需要注意下重复引用的问题，不用递归的话就用栈</p>
+<p>BFS 就用队列，整体代码倒是差不多</p>
+<pre><code class="language-js">// 如果是对象/数组，返回一个空的对象/数组，
+// 都不是的话直接返回原对象
+// 判断返回的对象和原有对象是否相同就可以知道是否需要继续深拷贝
+// 处理其他的数据类型的话就在这里加判断
+function getEmpty(o) {
+  if (Object.prototype.toString.call(o) === &quot;[object Object]&quot;) {
+    return {};
+  }
+  if (Object.prototype.toString.call(o) === &quot;[object Array]&quot;) {
+    return [];
+  }
+  return o;
+}
+
+function deepCopyBFS(origin) {
+  let queue = [];
+  let map = new Map(); // 记录出现过的对象，用于处理环
+
+  let target = getEmpty(origin);
+  if (target !== origin) {
+    queue.push([origin, target]);
+    map.set(origin, target);
+  }
+
+  while (queue.length) {
+    let [ori, tar] = queue.shift();
+    for (let key in ori) {
+      // 处理环状
+      if (map.get(ori[key])) {
+        tar[key] = map.get(ori[key]);
+        continue;
+      }
+
+
+```inform7
+  tar[key] = getEmpty(ori[key]);
+  if (tar[key] !== ori[key]) {
+    queue.push([ori[key], tar[key]]);
+    map.set(ori[key], tar[key]);
+  }
+}
+</code></pre>
+<p>}</p>
+<p>return target;
+}</p>
+<p>function deepCopyDFS(origin) {
+let stack = [];
+let map = new Map(); // 记录出现过的对象，用于处理环</p>
+<p>let target = getEmpty(origin);
+if (target !== origin) {
+stack.push([origin, target]);
+map.set(origin, target);
+}</p>
+<p>while (stack.length) {
+let [ori, tar] = stack.pop();
+for (let key in ori) {
+// 处理环状
+if (map.get(ori[key])) {
+tar[key] = map.get(ori[key]);
+continue;
+}</p>
+<pre><code class="language-inform7">  tar[key] = getEmpty(ori[key]);
+  if (tar[key] !== ori[key]) {
+    stack.push([ori[key], tar[key]]);
+    map.set(ori[key], tar[key]);
+  }
+}
+</code></pre>
+<p>}</p>
+<p>return target;
+}</p>
+<p>// test
+[deepCopyBFS, deepCopyDFS].forEach((deepCopy) =&gt; {
+console.log(deepCopy({ a: 1 }));
+console.log(deepCopy([1, 2, { a: [3, 4] }]));
+console.log(
+deepCopy(function () {
+return 1;
+})
+);
+console.log(
+deepCopy({
+x: function () {
+return &quot;x&quot;;
+},
+val: 3,
+arr: [1, { test: 1 }],
+})
+);</p>
+<p>let circle = {};
+circle.child = circle;
+console.log(deepCopy(circle));
+});</p>
+<pre><code></code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q6-%E8%AF%B7%E5%88%86%E5%88%AB%E7%94%A8%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E6%80%9D%E6%83%B3%E5%92%8C%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E6%80%9D%E6%83%B3%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E6%8B%B7%E8%B4%9D%E5%87%BD%E6%95%B0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

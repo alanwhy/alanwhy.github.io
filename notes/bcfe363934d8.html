@@ -1,0 +1,150 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Yeoman 与 generator generator 构建脚手架 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具</div><h1>Yeoman 与 generator generator 构建脚手架</h1><h3>起步</h3>
+<p>全局安装命令</p>
+<pre><code class="language-shell">npm install -g yo generator-generator
+</code></pre>
+<p>安装完成后执行</p>
+<pre><code class="language-shell">yo generator
+</code></pre>
+<p>会让输入 <code>name</code>、<code>description</code> 等相关信息</p>
+<p>需要注意 <code>name</code> 会直接定义脚手架的命令方式，例如：<code>generator-mm-cli</code></p>
+<h3>配置</h3>
+<p>复制所有项目文件到目录 <code>generator-mm-cli/generators/app/templates</code> 下，删除目录下的 <code>dummyfile.txt</code></p>
+<p>打开外层的 <code>index.js</code> 文件，进行配置的修改，下面给一个我的例子</p>
+<pre><code class="language-js">&quot;use strict&quot;;
+const Generator = require(&quot;yeoman-generator&quot;);
+const chalk = require(&quot;chalk&quot;);
+const yosay = require(&quot;yosay&quot;);
+
+module.exports = class extends Generator {
+  prompting() {
+    // Have Yeoman greet the user.
+    this.log(yosay(`Welcome to the perfect ${chalk.red(&quot;generator-mm-cli&quot;)} generator!`));
+
+    // 一些初始化项目的配置
+    const prompts = [
+      {
+        type: &quot;input&quot;,
+        name: &quot;projectName&quot;,
+        message: &quot;请输入项目名字&quot;,
+        default: &quot;minemap-project&quot;,
+      },
+      {
+        type: &quot;input&quot;,
+        name: &quot;version&quot;,
+        message: &quot;请输入项目版本号&quot;,
+        default: &quot;0.0.1&quot;,
+      },
+      {
+        type: &quot;input&quot;,
+        name: &quot;name&quot;,
+        message: &quot;请输入你的名字&quot;,
+        default: &quot;&quot;,
+      },
+    ];
+
+    return this.prompt(prompts).then((props) =&gt; {
+      // To access props later use this.props.someAnswer;
+      this.props = props;
+    });
+  }
+
+  configuring() {
+    // 用于生成配置的 package.json
+    const { projectName, version, name } = this.props;
+    let packageSettings = {
+      name: projectName,
+      version: version,
+      description: &quot;&quot;,
+      scripts: {
+        watch: &quot;rollup -w -c build/rollup.config.dev.js&quot;,
+        dev: &quot;rollup -c build/rollup.config.dev.js&quot;,
+        build: &quot;rollup -c build/rollup.config.prod.js&quot;,
+      },
+      keywords: [&quot;minemap&quot;, &quot;yeoman-generator&quot;],
+      author: name,
+      dependencies: {},
+      devDependencies: {
+        &quot;@babel/core&quot;: &quot;^7.17.5&quot;,
+        &quot;@babel/preset-env&quot;: &quot;^7.16.11&quot;,
+        &quot;@rollup/plugin-babel&quot;: &quot;^5.3.1&quot;,
+        &quot;@rollup/plugin-commonjs&quot;: &quot;^21.0.2&quot;,
+        &quot;@rollup/plugin-json&quot;: &quot;^4.1.0&quot;,
+        &quot;@rollup/plugin-replace&quot;: &quot;^4.0.0&quot;,
+        rollup: &quot;^2.68.0&quot;,
+        &quot;rollup-plugin-terser&quot;: &quot;^7.0.2&quot;,
+      },
+    };
+
+    this.fs.writeJSON(this.destinationPath(&quot;package.json&quot;), packageSettings);
+  }
+
+  writing() {
+    // 写入文件
+    const templates = [
+      &quot;.babelrc&quot;,
+      &quot;.gitignore&quot;,
+      &quot;.nvmrc&quot;,
+      &quot;.prettierrc&quot;,
+      &quot;README.md&quot;,
+      &quot;src/main.js&quot;,
+      &quot;build/rollup.config.dev.js&quot;,
+      &quot;build/rollup.config.prod.js&quot;,
+    ];
+    templates.forEach((item) =&gt; {
+      this.fs.copyTpl(this.templatePath(item), this.destinationPath(item), this.props);
+    });
+  }
+
+  install() {
+    // 安装依赖
+    this.installDependencies({
+      bower: false,
+    });
+  }
+};
+</code></pre>
+<h3>测试一下</h3>
+<pre><code class="language-shell"># 进入脚手架项目根目录
+$ cd generator-mm-cli
+
+# 本地绑定一下命令行
+$ npm link
+
+# 切换上层目录
+$ cd ..
+
+# 新建一个文件夹
+$ mkdir demo-dest
+
+$ cd demo-dest
+
+# 利用脚手架构建项目
+$ yo mm-cli
+</code></pre>
+<p>顺着将信息输入完成，就可以看到项目被初始化好了</p>
+<h3>发布 npm</h3>
+<pre><code class="language-shell"># 修改镜像源
+$ npm config set registry https://registry.npmjs.org
+
+# 登录
+$ npm login
+
+# 发布
+$ npm publish
+
+# 撤销发布
+$ npm unpublish &lt;your package name&gt;@&lt;package version&gt; --force
+</code></pre>
+<h3>如何使用</h3>
+<pre><code class="language-shell"># 安装依赖
+$ npm install -g yo
+$ npm install -g generator-mm-cli
+
+# 初始化项目
+$ yo mm-cli
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/2022-02-28-Yeoman-%E4%B8%8E-generator-generator-%E6%9E%84%E5%BB%BA%E8%84%9A%E6%89%8B%E6%9E%B6.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

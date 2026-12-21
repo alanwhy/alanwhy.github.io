@@ -1,0 +1,737 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OGC服务总结 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / WebGIS</div><h1>OGC服务总结</h1><blockquote>
+<p>参考文档：<a href="http://tdt.fuzhou.gov.cn/help">天地图福州</a>、<a href="https://www.jianshu.com/p/43ec1e9830f3">GeoServer 中 WMS、WFS 的请求规范</a>、<a href="https://wenku.baidu.com/view/3c8b364dfe4733687e21aa92?pn=51">OGC WMTS 1.0 规范的英汉对照翻译稿</a>
+自己遇到的一些问题总结：<a href="https://www.jianshu.com/p/be916f677d06">有关 ogc 服务遇到的一些调用问题</a> ##一、什么是 OGC？
+<a href="http://www.opengeospatial.org/">OGC</a>，全称是开放<strong>地理空间信息联盟</strong>(Open Geospatial Consortium)，是一个非盈利的国际标准组织，它制定了数据和服务的一系列标准，GIS 厂商按照这个标准进行开发可保证<strong>空间数据</strong>的互操作。（来源<a href="https://baike.baidu.com/item/OGC/6466060">百度百科</a>） ##二、OGC 定义了些什么东西？
+OGC 基于 http 或者说是 web 的空间数据操作技术，主要涉及 Web Service 的相关技术。与 ISO/TC211 一同推出</p>
+</blockquote>
+<ul>
+<li>基于 Web 服务（XML）的空间数据互操作实现规范（<strong>本文主要阐述</strong>）</li>
+<li>用于空间数据传输与转换的地理信息标记语言 GML</li>
+<li>提出了一个能无缝集成各种在线空间处理和位置服务的框架即 OWS (OGC Web Service)</li>
+</ul>
+<blockquote>
+<p><strong>意义</strong>：使得分布式空间处理系统能够通过 XML 和 HTTP 技术进行交互，并为各种在线空间数据资源、来自传感器的信息、空间处理服务和位置服务，基于 Web 的发现、访问、集成、分析、利用和可视化提供互操作框架。 ##三、基于 Web 服务（XML）的空间数据互操作实现规范
+<img src="https://upload-images.jianshu.io/upload_images/12877063-cbf985a622c6b63d.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="OGC.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+</blockquote>
+<h4>3.1 WMS</h4>
+<h5>3.1.1 定义</h5>
+<ul>
+<li>Web 地图服务（WMS）利用具有地理空间位置信息的数据制作地图</li>
+<li>一个 WMS 可以动态地生成具有地理参考数据的地图</li>
+<li>这些地图通常用 GIF、JPEG 或 PNG 等图像格式，或者 SVG、KML、VML 和 WebCGM 等矢量图形格式来表现。</li>
+<li>使用者通过指定的参数获取相应的地图图片。
+####3.1.2 接口
+<table>
+<thead>
+<tr>
+<th>接口名称</th>
+<th>接口说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetCapabilities</td>
+<td>返回服务级元数据，它是对服务信息内容和要求参数的一种描述</td>
+</tr>
+<tr>
+<td>GetMap</td>
+<td>获取地图图片。该操作根据客户端发出的请求参数在服务端进行检索，服务器端返回一个地图图像，其地理空间参数和大小参数是已经明确定义的，返回的地图图像可以是 GIF、JPEG、PNG 或 SVG 格式。</td>
+</tr>
+<tr>
+<td>GetFeatureinfo</td>
+<td>返回显示在地图上的某些特殊要素的信息。该操作根据用户所请求的 X、Y 坐标或感兴趣的图层，返回地图上某些特殊要素的信息，信息以 HTML，GML 或 ASCII 的格式表示。</td>
+</tr>
+<tr>
+<td>#####3.1.2.1 GetCapabilities 操作请求方法实现参数</td>
+<td></td>
+</tr>
+<tr>
+<td>参数名称</td>
+<td>参数个数</td>
+</tr>
+<tr>
+<td>--------------</td>
+<td>------------</td>
+</tr>
+<tr>
+<td>service</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>request</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>version</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>format</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>updateSequence</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>示例：<a href="http://127.0.0.1:8090/iserver/services/maps/wms130/World?request=getcapabilities&amp;service=wms">http://127.0.0.1:8090/iserver/services/maps/wms130/World?request=getcapabilities&amp;service=wms</a></td>
+<td></td>
+</tr>
+<tr>
+<td>示例 2：<a href="http://tdt.fuzhou.gov.cn/serviceaccess/WMS/DMDZ?version=1.1.1&amp;request=GetCapabilities&amp;service=WMS">http://tdt.fuzhou.gov.cn/serviceaccess/WMS/DMDZ?version=1.1.1&amp;request=GetCapabilities&amp;service=WMS</a></td>
+<td></td>
+</tr>
+<tr>
+<td>#####3.1.2.2 GetMap 操作请求方法实现参数</td>
+<td></td>
+</tr>
+<tr>
+<td>参数名称</td>
+<td>参数个数</td>
+</tr>
+<tr>
+<td>-----------</td>
+<td>------------</td>
+</tr>
+<tr>
+<td>service</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>request</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>version</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>layers</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>styles</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>CRS</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>BBOX</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>width</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>height</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>format</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>transparent</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>bgcolor</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>exceptions</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>time</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>elevation</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>示例：<a href="http://127.0.0.1:8090/iserver/services/maps/wms130/World?LAYERS=0&amp;STYLES=&amp;FORMAT=image%2Fpng&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;SRS=EPSG%3A3857&amp;BBOX=10008053.503544,5274522.8578226,10039584.01305,5292493.614536&amp;WIDTH=579&amp;HEIGHT=330">http://127.0.0.1:8090/iserver/services/maps/wms130/World?LAYERS=0&amp;STYLES=&amp;FORMAT=image%2Fpng&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;SRS=EPSG%3A3857&amp;BBOX=10008053.503544,5274522.8578226,10039584.01305,5292493.614536&amp;WIDTH=579&amp;HEIGHT=330</a></td>
+<td></td>
+</tr>
+<tr>
+<td>示例 2：<a href="http://tdt.fuzhou.gov.cn/serviceaccess/WMS/DMDZ?version=1.1.1&amp;request=GetMap&amp;service=WMS&amp;mapservice=DMDZ&amp;layers=1&amp;styles=default&amp;width=1164&amp;height=371&amp;format=png&amp;transparent=true&amp;srs=EPSG%3A4490&amp;bbox=119.28758165903027,26.090243729688037,119.28914270467693,26.0907412794603">http://tdt.fuzhou.gov.cn/serviceaccess/WMS/DMDZ?version=1.1.1&amp;request=GetMap&amp;service=WMS&amp;mapservice=DMDZ&amp;layers=1&amp;styles=default&amp;width=1164&amp;height=371&amp;format=png&amp;transparent=true&amp;srs=EPSG%3A4490&amp;bbox=119.28758165903027,26.090243729688037,119.28914270467693,26.0907412794603</a></td>
+<td></td>
+</tr>
+<tr>
+<td>#####3.1.2.3 GetFeatureInfo 操作请求方法实现参数</td>
+<td></td>
+</tr>
+<tr>
+<td>参数名称</td>
+<td>参数个数</td>
+</tr>
+<tr>
+<td>----------------</td>
+<td>------------</td>
+</tr>
+<tr>
+<td>service</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>request</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>version</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>map request part</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>query_layers</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>info_format</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>I</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>J</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>feature_count</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>exceptions</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>示例：<a href="http://127.0.0.1:8090/iserver/services/maps/wms130/World?REQUEST=GetFeatureInfo&amp;EXCEPTIONS=application%2Fvnd.ogc.se_xml&amp;BBOX=10008053.503544%2C5274522.857823%2C10039584.01305%2C5292493.614536&amp;SERVICE=WMS&amp;INFO_FORMAT=text/plain&amp;QUERY_LAYERS=urbanlayer%3ADIJI&amp;FEATURE_COUNT=50&amp;Layers=urbanlayer%3ADIJI&amp;WIDTH=579&amp;HEIGHT=330&amp;format=image%2Fpng&amp;styles=&amp;srs=EPSG%3A3857&amp;version=1.3.0&amp;x=315&amp;y=147">http://127.0.0.1:8090/iserver/services/maps/wms130/World?REQUEST=GetFeatureInfo&amp;EXCEPTIONS=application%2Fvnd.ogc.se_xml&amp;BBOX=10008053.503544%2C5274522.857823%2C10039584.01305%2C5292493.614536&amp;SERVICE=WMS&amp;INFO_FORMAT=text/plain&amp;QUERY_LAYERS=urbanlayer%3ADIJI&amp;FEATURE_COUNT=50&amp;Layers=urbanlayer%3ADIJI&amp;WIDTH=579&amp;HEIGHT=330&amp;format=image%2Fpng&amp;styles=&amp;srs=EPSG%3A3857&amp;version=1.3.0&amp;x=315&amp;y=147</a></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<h4>3.2WFS</h4>
+<h5>3.2.1 定义</h5>
+<ul>
+<li>Web 要素服务（WFS）返回的是要素级的 GML 编码，并提供对要素的增加、修改、删除等事务操作，是对 Web 地图服务的进一步深入</li>
+<li>回结果的是 XML 格式的 WFS 服务元数据文档</li>
+</ul>
+<h5>3.2.2 接口</h5>
+<table>
+<thead>
+<tr>
+<th>接口名称</th>
+<th>接口说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetCapabilities</td>
+<td>GetCapabilities 请求用于查询 WFS 服务的能力信息，包括支持的操作、支持的格式、空间坐标、包含的资源等。它主要的目的是使客户端在使用 GetFeature 请求前可以对 WFS 服务有一个基本的了解，从而可以设置正确的参数。</td>
+</tr>
+<tr>
+<td>DescribeFeatureType</td>
+<td>返回描述可以提供服务的任何要素结构的 XML 文档，即图层描述信息</td>
+</tr>
+<tr>
+<td>GetFeature</td>
+<td>为一个获取要素实例的请求提供服务，通过 GetFeature 操作可以由指定的属性条件、空间条件或者两者叠加的条件进行空间查询。</td>
+</tr>
+<tr>
+<td>Transaction</td>
+<td>为事务请求提供服务，使客户端可对服务器端所提供的地图要素类执插入，更新，删除等命令</td>
+</tr>
+<tr>
+<td>GetGmlObject</td>
+<td>通过 XLink 获取 GML 对象</td>
+</tr>
+<tr>
+<td>LockFeature</td>
+<td>处理在一个事务期间对一个或多个要素类型实例上锁的请求</td>
+</tr>
+</tbody>
+</table>
+<h6>3.2.2.1 GetCapabilities 操作请求方法实现参数</h6>
+<table>
+<thead>
+<tr>
+<th>参数名称</th>
+<th>参数个数</th>
+<th>参数类型和值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>service</td>
+<td>1 个(必选)</td>
+<td>字符类型，服务类型值为“WFS”</td>
+</tr>
+<tr>
+<td>request</td>
+<td>1 个(必选)</td>
+<td>字符类型，请求的操作名称，值为“GetCapabilities”</td>
+</tr>
+<tr>
+<td>versions</td>
+<td>0 或 1 个(可选)</td>
+<td>字符类型，值为请求的 WFS 的版本号</td>
+</tr>
+</tbody>
+</table>
+<p>示例：<a href="http://127.0.0.1:8090/iserver/services/data-world/wfs100/utf-8?service=wfs&amp;version=1.1.0&amp;request=GetCapabilities">http://127.0.0.1:8090/iserver/services/data-world/wfs100/utf-8?service=wfs&amp;version=1.1.0&amp;request=GetCapabilities</a>
+示例 2：<a href="http://tdt.fuzhou.gov.cn/serviceaccess/WFS/DMDZ_WFS-G?service=WFS&amp;request=GetCapabilities&amp;version=1.0.0">http://tdt.fuzhou.gov.cn/serviceaccess/WFS/DMDZ_WFS-G?service=WFS&amp;request=GetCapabilities&amp;version=1.0.0</a></p>
+<h6>3.2.2.2 DescribeFeatureType 操作请求方法实现参数</h6>
+<table>
+<thead>
+<tr>
+<th>参数名称</th>
+<th>参数个数</th>
+<th>参数类型和值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>service</td>
+<td>1 个(必选)</td>
+<td>字符类型，服务类型值为“WFS”</td>
+</tr>
+<tr>
+<td>request</td>
+<td>1 个(必选)</td>
+<td>字符类型，请求的操作名称，值为“DescribeFeatureType”</td>
+</tr>
+<tr>
+<td>typeName</td>
+<td>0 或 1 个(可选)</td>
+<td>字符类型，值为要素类型的列表，多个值之间用“，”隔开，默认解析包括的全部要素类型</td>
+</tr>
+<tr>
+<td>outputFormat</td>
+<td>0 或 1 个(可选)</td>
+<td>MIME 类型，值为输出格式</td>
+</tr>
+</tbody>
+</table>
+<p>示例：<a href="http://tdt.fuzhou.gov.cn/serviceaccess/WFS/DMDZ_WFS-G?service=WFS&amp;request=DescribeFeatureType&amp;typename=DMDZ:%E5%9C%B0%E5%90%8D&amp;version=1.0.0">http://tdt.fuzhou.gov.cn/serviceaccess/WFS/DMDZ_WFS-G?service=WFS&amp;request=DescribeFeatureType&amp;typename=DMDZ:地名&amp;version=1.0.0</a></p>
+<h6>3.2.2.3 GetFeature 操作请求方法实现参数</h6>
+<table>
+<thead>
+<tr>
+<th>参数名称</th>
+<th>参数个数</th>
+<th>参数类型和值</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>service</td>
+<td>1 个(必选)</td>
+<td>字符类型，服务类型标识值为“WFS”</td>
+</tr>
+<tr>
+<td>request</td>
+<td>1 个(必选)</td>
+<td>字符类型，请求的操作值为“GetFeature”</td>
+</tr>
+<tr>
+<td>typeName</td>
+<td>1 个(必选)</td>
+<td>字符类型，值为请求的要素类型的名称，多个名称之间用“，”隔开</td>
+</tr>
+<tr>
+<td>version</td>
+<td>0 或 1 个(可选)</td>
+<td>字符类型，值为请求的 WFS 的版本号</td>
+</tr>
+<tr>
+<td>outputFormat</td>
+<td>0 或 1 个(可选)</td>
+<td>MIME 类型，值为输出格式</td>
+</tr>
+<tr>
+<td>resultType</td>
+<td>0 或 1 个(可选)</td>
+<td>字符类型，值为请求的结果类型</td>
+</tr>
+<tr>
+<td>propertyName</td>
+<td>0 或 1 个(可选)</td>
+<td>字符类型，值为请求要素的属性名，多个值之间用“，”隔开</td>
+</tr>
+<tr>
+<td>featureVersion</td>
+<td>0 或 1 个(可选)</td>
+<td>字符类型，值为要素的版本，值为 ALL 返回请求的要素的所有版本，没有值默认为返回请求要素的最新版本</td>
+</tr>
+<tr>
+<td>maxFeature</td>
+<td>0 或 1 个(可选)</td>
+<td>整型类型，值为请求要素的最大数，默认值为满足查询的所有结果集</td>
+</tr>
+<tr>
+<td>expiry</td>
+<td>0 或 1 个(可选)</td>
+<td>数字类型，要素被锁定的时间</td>
+</tr>
+<tr>
+<td>SRSName</td>
+<td>0 或 1 个(可选)</td>
+<td>字符类型，值为坐标系统名</td>
+</tr>
+<tr>
+<td>featureID</td>
+<td>0 或 1 个(可选)</td>
+<td>字符类型，值为要素的 ID，多个 ID 之间用“，”隔开</td>
+</tr>
+<tr>
+<td>filter</td>
+<td>0 或 1 个(可选)</td>
+<td>请求要素的过滤条件</td>
+</tr>
+<tr>
+<td>bBox</td>
+<td>0 或 1 个(可选)</td>
+<td>Wkt 格式，请求指定要素查询范围，可以替代 featureId 和 filter 参数</td>
+</tr>
+<tr>
+<td>sortby</td>
+<td>0 或 1 个(可选)</td>
+<td>字符类型，查询结果属性值的排序依据</td>
+</tr>
+</tbody>
+</table>
+<p>示例：<a href="http://tdt.fuzhou.gov.cn/serviceaccess/WFS/DMDZ_WFS-G?service=WFS&amp;request=GetFeature&amp;typename=DMDZ:%E5%9C%B0%E5%90%8D&amp;version=1.0.0&amp;maxFeature=20">http://tdt.fuzhou.gov.cn/serviceaccess/WFS/DMDZ_WFS-G?service=WFS&amp;request=GetFeature&amp;typename=DMDZ:地名&amp;version=1.0.0&amp;maxFeature=20</a></p>
+<h4>3.3WCS</h4>
+<h5>3.3.1 定义</h5>
+<ul>
+<li>Web 栅格服务面向空间影像数据</li>
+<li>将包含地理位置值的地理空间数据作为“栅格（Coverage）”在网上相互交换</li>
+<li>允许用户访问“Coverage”数据，如卫星影像、数字高程数据等，也就是栅格数据
+####3.3.2 接口
+<table>
+<thead>
+<tr>
+<th>接口名称</th>
+<th>接口说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetCapabilities</td>
+<td>返回描述服务和数据集的 XML 文档</td>
+</tr>
+<tr>
+<td>DescribeCoverage</td>
+<td>在 GetCapabilities 确定什么样的查询可以执行、什么样的数据能够获取之后执行的，它使用通用的栅格格式返回地理位置的值或属性</td>
+</tr>
+<tr>
+<td>GetCoverage</td>
+<td>允许客户端请求由具体的 WCS 服务器提供的任一覆盖层的完全描述</td>
+</tr>
+<tr>
+<td>#####3.3.2.1 GetCapabilities 操作请求方法实现参数</td>
+<td></td>
+</tr>
+<tr>
+<td>参数名称</td>
+<td>参数个数</td>
+</tr>
+<tr>
+<td>--------------</td>
+<td>--------------</td>
+</tr>
+<tr>
+<td>SERVICE</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>REQUEST</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>ACCEPTVERSIONS</td>
+<td>0 或 1 个（可选）</td>
+</tr>
+<tr>
+<td>SECTIONS</td>
+<td>0 或 1 个（可选）</td>
+</tr>
+<tr>
+<td>UPDATESEQUENCE</td>
+<td>0 或 1 个（可选）</td>
+</tr>
+<tr>
+<td>ACCEPTFORMATS</td>
+<td>0 或 1 个（可选）</td>
+</tr>
+<tr>
+<td>示例：<a href="http://hostname:port/path?service=WCS&amp;request=GetCapabilities">http://hostname:port/path?service=WCS&amp;request=GetCapabilities</a></td>
+<td></td>
+</tr>
+<tr>
+<td>#####3.3.2.2 DescribeCoverage 操作请求方法实现参数</td>
+<td></td>
+</tr>
+<tr>
+<td>参数名称</td>
+<td>参数个数</td>
+</tr>
+<tr>
+<td>-----------</td>
+<td>-----------</td>
+</tr>
+<tr>
+<td>VERSION</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>SERVICE</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>REQUEST</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>IDENTIFIERS</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>示例：http://server_address/path/script?service=WCS &amp;request=DescribeCoverage&amp;version=1.1.2 &amp;identifiers=Cov1,Cov2,Cov3</td>
+<td></td>
+</tr>
+<tr>
+<td>#####3.3.2.3 GetCoverage 操作请求方法实现参数</td>
+<td></td>
+</tr>
+<tr>
+<td>参数名称</td>
+<td>参数个数</td>
+</tr>
+<tr>
+<td>--------</td>
+<td>-----------</td>
+</tr>
+<tr>
+<td>VERSION</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>SERVICE</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>REQUEST</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>coverage</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>BBOX</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>CRS</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>FORMAT</td>
+<td>1 个（必选）</td>
+</tr>
+<tr>
+<td>示例：http://server_address/path/script?service=WCS &amp;request=GetCoverage&amp;version=1.1.2&amp;coverage=wcs_layer&amp;BBOX=4785268.8040398322045803,12847916.7660075146704912,5021045.0965897748246789,13079930.6709103845059872&amp;CRS=EPSG:3857&amp;FORMAT=image/png</td>
+<td></td>
+</tr>
+<tr>
+<td>###3.4WMTS</td>
+<td></td>
+</tr>
+<tr>
+<td>####3.4.1 定义</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+</li>
+<li>和 WMS 并列的重要 OGC 规范之一</li>
+<li>采用缓存技术能够缓解 WebGIS 服务器端数据处理的压力，提高交互响应速度</li>
+<li>目前各种缓存技术相互兼容的一种方法
+####3.4.2 接口
+<table>
+<thead>
+<tr>
+<th>接口名称</th>
+<th>接口描述</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GetCapabilities</td>
+<td>获取 WMTS 的能力文档（即元数据文档），里面包含服务的所有信息</td>
+</tr>
+<tr>
+<td>GetTile</td>
+<td>获取地图瓦片。该操作根据客户端发出的请求参数在服务端进行检索，服务器端返回地图瓦片图像。</td>
+</tr>
+<tr>
+<td>GetFeatureInfo</td>
+<td>通过在 WMTS 图层上指定一定的条件，返回指定的地图瓦片内容对应的要素信息</td>
+</tr>
+<tr>
+<td>#####3.4.2.1 GetCapabilities 操作请求方法实现参数</td>
+<td></td>
+</tr>
+<tr>
+<td>参数名称</td>
+<td>参数个数</td>
+</tr>
+<tr>
+<td>--------------</td>
+<td>------------</td>
+</tr>
+<tr>
+<td>service</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>request</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>acceptVersions</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>sections</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>updateSequence</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>acceptFormat</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>示例：<a href="http://tdt.fuzhou.gov.cn/serviceaccess/wmts/Vector2012CGCS2000?service=WMTS&amp;request=GetCapabilities">http://tdt.fuzhou.gov.cn/serviceaccess/wmts/Vector2012CGCS2000?service=WMTS&amp;request=GetCapabilities</a></td>
+<td></td>
+</tr>
+<tr>
+<td>#####3.4.2.2 GetTile 操作请求方法实现参数</td>
+<td></td>
+</tr>
+<tr>
+<td>参数名称</td>
+<td>参数个数</td>
+</tr>
+<tr>
+<td>-----------------------</td>
+<td>------------</td>
+</tr>
+<tr>
+<td>service</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>request</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>version</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>layer</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>style</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>format</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>tileMatrixSet</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>tileMatrix</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>tileRow</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>tileCol</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>Other sample dimensions</td>
+<td>0 或 1 个(可选)</td>
+</tr>
+<tr>
+<td>示例：<a href="http://tdt.fuzhou.gov.cn/serviceaccess/wmts/Vector2012CGCS2000?service=WMTS&amp;request=GetTile&amp;layer=0&amp;style=default&amp;tileMatrixSet=sss&amp;tileMatrix=10&amp;tileRow=93074&amp;tileCol=435872&amp;format=image/png">http://tdt.fuzhou.gov.cn/serviceaccess/wmts/Vector2012CGCS2000?service=WMTS&amp;request=GetTile&amp;layer=0&amp;style=default&amp;tileMatrixSet=sss&amp;tileMatrix=10&amp;tileRow=93074&amp;tileCol=435872&amp;format=image/png</a></td>
+<td></td>
+</tr>
+<tr>
+<td>#####3.4.2.3 GetFeatureInfo 操作请求方法实现参数</td>
+<td></td>
+</tr>
+<tr>
+<td>service</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>-----------------------------------------------------------------------------------</td>
+<td>---------</td>
+</tr>
+<tr>
+<td>request</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>version</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>J</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>I</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>info_format</td>
+<td>1 个(必选)</td>
+</tr>
+<tr>
+<td>layer, style, format, Sample dimension, tileMatrixSet, tileMatrix, tileRow, tileCol</td>
+<td>1 个(必选)</td>
+</tr>
+</tbody>
+</table>
+</li>
+</ul>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/GIS/OGC%E6%9C%8D%E5%8A%A1%E6%80%BB%E7%BB%93.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

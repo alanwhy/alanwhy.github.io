@@ -1,0 +1,50 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q26 介绍模块化发展历程 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q26 介绍模块化发展历程</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/28">介绍模块化发展历程</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h4>正文回答</h4>
+<p>模块化主要是用来抽离公共代码，隔离作用域，避免变量冲突等。</p>
+<h5>IIFE</h5>
+<p>使用自执行函数来编写模块化</p>
+<p>特点：在一个单独的函数作用域中执行代码，避免变量冲突。</p>
+<pre><code class="language-js">(function () {
+  return {
+    data: [],
+  };
+})();
+</code></pre>
+<h5>AMD</h5>
+<p>使用 requireJS 来编写模块化</p>
+<p>特点：依赖必须提前声明好。</p>
+<pre><code class="language-js">define(&quot;./index.js&quot;, function (code) {
+  // code 就是index.js 返回的内容
+});
+</code></pre>
+<h5>CMD</h5>
+<p>使用 seaJS 来编写模块化</p>
+<p>特点：支持动态引入依赖文件。</p>
+<pre><code class="language-js">define(function (require, exports, module) {
+  var indexCode = require(&quot;./index.js&quot;);
+});
+</code></pre>
+<h5>CommonJS</h5>
+<p>nodejs 中自带的模块化。</p>
+<pre><code class="language-js">var fs = require(&quot;fs&quot;);
+</code></pre>
+<h5>UMD</h5>
+<p>兼容 AMD，CommonJS 模块化语法。</p>
+<p>webpack(require.ensure)：webpack 2.x 版本中的代码分割。</p>
+<h5>ES Modules</h5>
+<p>ES6 引入的模块化，支持 import 来引入另一个 js 。</p>
+<pre><code class="language-js">import a from &quot;a&quot;;
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q26-%E4%BB%8B%E7%BB%8D%E6%A8%A1%E5%9D%97%E5%8C%96%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

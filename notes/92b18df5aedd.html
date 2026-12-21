@@ -1,0 +1,28 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Prettier VScode 配置说明 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具</div><h1>Prettier VScode 配置说明</h1><h4>Prettier 是什么</h4>
+<p>Prettier is an opinionated code formatter. It enforces a consistent style by parsing your code and re-printing it with its own rules that take the maximum line length into account, wrapping code when necessary.</p>
+<p>以上是 github 上的官方解释，其实就是简单的代码格式工具，和 esLint 不同在于，ESLint 只是一个代码质量工具(确保没有未使用的变量、没有全局变量，等等)。而 Prettier 只关心格式化文件(最大长度、混合标签和空格、引用样式等)。可见，代码格式统一的问题，交给 Prettirer 再合适不过了。和 Eslint 配合使用，风味更佳。</p>
+<h4>这里介绍 VSCode 中如何配置 Prettier #####安装 Prettier 插件  <a href="https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode">Prettier - Code formatter</a> #####添加自定义配置文件.prettierrc</h4>
+<pre><code class="language-json">{
+  &quot;singleQuote&quot;: true,
+  &quot;trailingComma&quot;: &quot;es5&quot;,
+  &quot;printWidth&quot;: 140,
+  &quot;overrides&quot;: [
+    {
+      &quot;files&quot;: &quot;.prettierrc&quot;,
+      &quot;options&quot;: { &quot;parser&quot;: &quot;json&quot; }
+    }
+  ]
+}
+</code></pre>
+<p>系统设置中增加<code>&quot;editor.formatOnSave&quot;: true</code>即可自动保存，还要注意的一点是，如果同时设置了<code>&quot;files.autoSave&quot;: &quot;autoSaveDelay&quot;</code>,保存及格式化会失效。<code>files.autoSave</code>配置成别的选项即可。</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-cc2546c7f84cf259.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="配置.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h4>结语</h4>
+<p>prettier 只关心代码格式，显然是不够的。项目中还是要引入 ESlint。两者配合才能使项目代码优雅健壮</p>
+<blockquote>
+<p>原文链接：# <a href="https://segmentfault.com/a/1190000016579279">Prettier+VScode 治好你的代码洁癖</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/Prettier-VScode-%E9%85%8D%E7%BD%AE%E8%AF%B4%E6%98%8E.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

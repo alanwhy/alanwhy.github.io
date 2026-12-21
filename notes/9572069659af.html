@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>纯CSS实现顶部滚动条效果 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>纯CSS实现顶部滚动条效果</h1><p>效果如图
+<img src="https://upload-images.jianshu.io/upload_images/12877063-fe285ba80f89ffe7.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h4>分析需求</h4>
+<p>看到这个效果，感觉这个跟随滚动动画，仅靠 CSS 是不可能完成的，因为这里涉及了页面滚动距离的计算
+分析一下难点：</p>
+<ul>
+<li>如何得知用户当前滚动页面的距离并且通知顶部进度条？</li>
+</ul>
+<p>正常分析应该是这样的，但是这就陷入了传统的思维。进度条就只是进度条，接收页面滚动距离，改变宽度。如果页面滚动和进度条是一个整体呢？</p>
+<h4>实现</h4>
+<p>我们运用<strong>线性渐变</strong>来实现这个功能
+假设我们的页面被包裹在 <code>&lt;body&gt;</code>中，可以滚动的是整个 body，给它添加这样一个从左下到到右上角的线性渐变</p>
+<pre><code class="language-css">body {
+  background-image: linear-gradient(to right top, #ffcc00 50%, #eee 50%);
+  background-repeat: no-repeat;
+}
+</code></pre>
+<p>运用一个伪元素，把多出来的部分遮住：</p>
+<pre><code class="language-css">body::after {
+  content: &quot;&quot;;
+  position: fixed;
+  top: 5px;
+  left: 0;
+  bottom: 0;
+  right: 0;
+  background: #fff;
+  z-index: -1;
+}
+</code></pre>
+<p>这样之后，滑到底的时候，进度条并没有到底：
+<img src="https://upload-images.jianshu.io/upload_images/12877063-ea50e544f997c1a0.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>是因为 body 的线性渐变高度设置了整个 body 的大小，我们调整一下渐变的高度</p>
+<pre><code class="language-css">body {
+  background-image: linear-gradient(to right top, #ffcc00 50%, #eee 50%);
+  background-size: 100% calc(100% - 100vh + 5px);
+  background-repeat: no-repeat;
+}
+</code></pre>
+<p>这里使用了 <code>calc</code> 进行了运算，减去了 <code>100vh</code>，也就是减去一个屏幕的高度，这样渐变刚好在滑动到底部的时候与右上角贴合。</p>
+<p>而 <code>+ 5px</code> 则是滚动进度条的高度，预留出 <code>5px</code> 的高度。</p>
+<p>最后给个原作者的效果网页：<a href="https://codepen.io/Chokcoco/pen/KbBXQM?editors=1100">CodePen Demo -- 使用线性渐变实现滚动进度条</a></p>
+<blockquote>
+<p>参考原文： <a href="https://segmentfault.com/a/1190000017830427">不可思议的纯 CSS 滚动进度条效果</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E7%BA%AFCSS%E5%AE%9E%E7%8E%B0%E9%A1%B6%E9%83%A8%E6%BB%9A%E5%8A%A8%E6%9D%A1%E6%95%88%E6%9E%9C.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

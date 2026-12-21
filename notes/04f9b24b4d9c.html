@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>js算法 快速排序 Quicksort · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 算法必修</div><h1>js算法 快速排序 Quicksort</h1><h4>快速排序的 3 个基本步骤</h4>
+<p>1.从数组中选择一个元素作为基准点 2.排序数组，所有比基准值小的元素摆放在左边，而大于基准值的摆放在右边。每次分割结束以后基准值会插入到中间去。 3.最后利用递归，将摆放在左边的数组和右边的数组在进行一次上述的 1 和 2 操作。</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-f81761a4262a1dd4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="3个基本步骤.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>图片描述：</p>
+<ul>
+<li>选择左右边的元素为基准数，7</li>
+<li>将小于 7 的放在左边，大于 7 的放在右边，然后将基准数放到中间</li>
+<li>然后再重复操作从左边的数组选择一个基准点 2</li>
+<li>3 比 2 大则放到基准树的右边</li>
+<li>右边的数组也是一样选择 12 作为基准数，15 比 12 大所以放到了 12 的右边</li>
+<li>最后出来的结果就是从左到右 2 ，3，7，12，15 了</li>
+</ul>
+<h4>1、代码实现 1.0</h4>
+<pre><code class="language-js">var quickSort = function (arr) {
+  if (arr.length &lt;= 1) {
+    return arr;
+  }
+  var pivotIndex = Math.floor(arr.length / 2);
+  var pivot = arr.splice(pivotIndex, 1)[0];
+  var left = [];
+  var right = [];
+
+  for (var i = 0; i &lt; arr.length; i++) {
+    if (arr[i] &lt; pivot) {
+      left.push(arr[i]);
+    } else {
+      right.push(arr[i]);
+    }
+  }
+  return quickSort(left).concat([pivot], quickSort(right));
+};
+</code></pre>
+<p>这段代码</p>
+<p>优点：</p>
+<ul>
+<li>代码简单明了，可读性强，易于理解</li>
+<li>非常适合用于面试笔试题</li>
+</ul>
+<p>缺点：</p>
+<ul>
+<li>获取基准点使用了一个 splice 操作，在 js 中 splice 会对数组进行一次拷贝的操作，而它最坏的情况下复杂度为 O(n)，而 O(n)代表着针对数组规模的大小进行了一次循环操作。</li>
+<li>首先我们每次执行都会使用到两个数组空间，产生空间复杂度。</li>
+<li>concat 操作会对数组进行一次拷贝，而它的复杂度也会是 O(n)</li>
+<li>对大量数据的排序来说相对会比较慢</li>
+</ul>
+<h4>2、代码实现 2.0</h4>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-1f09ae94e3f57e85.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="代码实现2.0.png" loading="lazy" referrerpolicy="no-referrer" />
+从上面这张图，我们用一个指针 i 去做了一个分割</p>
+<ul>
+<li>初始化 i = -1</li>
+<li>循环数组，找到比支点小的数就将 i 向右移动一个位置，同时与下标 i 交换位置</li>
+<li>循环结束后，最后将支点与 i+1 位置的元素进行交换位置</li>
+<li>最后我们会得到一个由 i 指针作为分界点，分割成从下标 0-i，和 i+1 到最后一个元素。</li>
+</ul>
+<p>整个代码分成三部分，数组交换，拆分（就是对指针进行移动，找到最后指针所指向的位置），qsort（主函数：通过递归去重复的调用进行拆分，一直拆分到只有一个数字）三个部分</p>
+<pre><code class="language-js">function swap(A, i, j) {
+  const t = A[i];
+  A[i] = A[j];
+  A[j] = t;
+}
+
+/**
+ *
+ * @param {*} A  数组
+ * @param {*} p  起始下标
+ * @param {*} r  结束下标 + 1
+ */
+function divide(A, p, r) {
+  const x = A[r - 1];
+  let i = p - 1;
+
+  for (let j = p; j &lt; r - 1; j++) {
+    if (A[j] &lt;= x) {
+      i++;
+      swap(A, i, j);
+    }
+  }
+
+  swap(A, i + 1, r - 1);
+
+  return i + 1;
+}
+
+/**
+ *
+ * @param {*} A  数组
+ * @param {*} p  起始下标
+ * @param {*} r  结束下标 + 1
+ */
+function qsort(A, p = 0, r) {
+  r = r || A.length;
+
+  if (p &lt; r - 1) {
+    const q = divide(A, p, r);
+    qsort(A, p, q);
+    qsort(A, q + 1, r);
+  }
+
+  return A;
+}
+</code></pre>
+<p>优点：</p>
+<ul>
+<li>减少了两个 O(n)的操作，得到了一定的性能上的提升</li>
+</ul>
+<blockquote>
+<p>参考原文：<a href="https://segmentfault.com/a/1190000017814119">js 算法-快速排序(Quicksort)</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E7%AE%97%E6%B3%95%E5%BF%85%E4%BF%AE/js%E7%AE%97%E6%B3%95-%E5%BF%AB%E9%80%9F%E6%8E%92%E5%BA%8F-Quicksort.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

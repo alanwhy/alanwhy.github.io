@@ -1,0 +1,57 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>npm 包发布详细教程 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具</div><h1>npm 包发布详细教程</h1><h3>项目配置</h3>
+<h5>初始化</h5>
+<pre><code class="language-bash"># 初始化git
+git init .
+
+# 编写package.json
+npm init --yes
+</code></pre>
+<ul>
+<li><code>name</code> 即 npm 项目包名，发布到 npm 时就是取的这个 name 名，你自己取个语义化的名字，和已有的 npm 库不能重复；</li>
+<li><code>version</code> 版本号，更新 npm 包时必须修改一个更高的版本号后才能成功发布到 npm，版本号最好遵循 npm 版本管理规范；</li>
+<li><code>description</code> 包的描述，发布到 npm 后你搜索该 npm 包时，在搜索联想列表里会显示在包名的下方，作为描述说明；</li>
+<li><code>main</code> 入口文件路径，在你通过 import 或 require 引用该 npm 包时就是引入的该路径的文件；</li>
+</ul>
+<h5>添加 LICENSE</h5>
+<h5>配置 npm 上传白名单</h5>
+<pre><code class="language-json">{
+  &quot;main&quot;: &quot;dist/index.min.js&quot;,
+  &quot;files&quot;: [&quot;dist&quot;],
+  &quot;repository&quot;: {
+    &quot;type&quot;: &quot;git&quot;,
+    &quot;url&quot;: &quot;&lt;your git repository&gt;&quot;
+  }
+}
+</code></pre>
+<h3>发布 npm</h3>
+<h5>npm 注册登录</h5>
+<p>先去 npm 官网注册账号：<a href="https://www.npmjs.com/%EF%BC%8C%E6%88%96%E8%80%85%E9%80%9A%E8%BF%87%E7%BB%88%E7%AB%AF%E5%91%BD%E4%BB%A4%E6%B3%A8%E5%86%8C%EF%BC%9A">https://www.npmjs.com/，或者通过终端命令注册：</a></p>
+<pre><code class="language-bash">npm adduser
+</code></pre>
+<p>终端命令，登录 npm 账号：</p>
+<pre><code class="language-bash">npm login
+</code></pre>
+<p>依次输入用户名和密码登录即可，登录成功后下次就不用再登录了。</p>
+<h5>发布</h5>
+<pre><code class="language-bash">npm publish
+</code></pre>
+<h5>注意</h5>
+<p>因为很多人把 npm 源都切到了淘宝源，毕竟速度快，但是发布 npm 前需要先恢复到 npm 官方源上，否则发布失败，切换命令：</p>
+<pre><code class="language-bash">// 配置npm全局使用淘宝镜像源
+npm config set registry https://registry.npm.taobao.org
+// 配置npm全局恢复官方镜像源
+npm config set registry https://registry.npmjs.org
+</code></pre>
+<p>也可以用 <a href="https://www.npmjs.com/package/nrm">nrm</a> 来实现常用镜像源的切换</p>
+<h5>如果要发布一个 beta 包，运行命令</h5>
+<pre><code class="language-bash">npm publish --tag beta
+</code></pre>
+<p>其实就是发布了一个标签，标签名可以自定义，例如 alpha next。</p>
+<blockquote>
+<p>原文链接 🔗：<a href="https://blog.csdn.net/u010059669/article/details/109715342">npm 包发布详细教程</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/npm%E5%8C%85%E5%8F%91%E5%B8%83%E8%AF%A6%E7%BB%86%E6%95%99%E7%A8%8B.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

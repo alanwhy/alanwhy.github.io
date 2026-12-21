@@ -1,0 +1,223 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>异步解决方案 Promise与Await · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>异步解决方案 Promise与Await</h1><p>异步编程模式在前端开发过程中，显得越来越重要。从最开始的<code>XHR</code>到封装后的<code>Ajax</code>都在试图解决异步编程过程中的问题。随着 ES6 新标准的到来，处理异步数据流又有了新的方案。我们都知道，在传统的<code>ajax</code>请求中，当异步请求之间的数据存在依赖关系的时候，就可能产生很难看的多层回调，俗称'回调地狱'（callback hell），这却让人望而生畏，<code>Promise</code>的出现让我们告别回调函数，写出更优雅的异步代码。在实践过程中，却发现<code>Promise</code>并不完美，<code>Async</code>/<code>Await</code>是近年来 JavaScript 添加的最革命性的的特性之一，<code>Async</code>/<code>Await</code>提供了一种使得异步代码看起来像同步代码的替代方法。接下来我们介绍这两种处理异步编程的方案。 ###一、Promise 的原理与基本语法</p>
+<h5>1.Promise 的原理</h5>
+<p>Promise 是一种对异步操作的封装，可以通过独立的接口添加在异步操作执行成功、失败时执行的方法。主流的规范是 Promises/A+。</p>
+<p>Promise 中有几个状态：</p>
+<ul>
+<li>pending: 初始状态, 非 fulfilled 或 rejected；</li>
+<li>fulfilled: 成功的操作，为表述方便，fulfilled 使用 resolved 代替；</li>
+<li>rejected: 失败的操作。</li>
+</ul>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-60443217542c5536.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="Promise.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<blockquote>
+<p>pending 可以转化为 fulfilled 或 rejected 并且只能转化一次，也就是说如果 pending 转化到 fulfilled 状态，那么就不能再转化到 rejected。并且 fulfilled 和 rejected 状态只能由 pending 转化而来，两者之间不能互相转换。</p>
+</blockquote>
+<h5>2.Promise 的基本语法</h5>
+<ul>
+<li><code>Promise</code>实例必须实现 then 这个方法</li>
+<li><code>then()</code>必须可以接收两个函数作为参数</li>
+<li><code>then()</code>返回的必须是一个 Promise 实例</li>
+</ul>
+<pre><code class="language-html">&lt;script src=&quot;https://cdn.bootcss.com/bluebird/3.5.1/bluebird.min.js&quot;&gt;&lt;/script&gt;
+//如果低版本浏览器不支持Promise，通过cdn这种方式
+&lt;script type=&quot;text/javascript&quot;&gt;
+  function loadImg(src) {
+    var promise = new Promise(function (resolve, reject) {
+      var img = document.createElement(&quot;img&quot;);
+      img.onload = function () {
+        resolve(img);
+      };
+      img.onerror = function () {
+        reject(&quot;图片加载失败&quot;);
+      };
+      img.src = src;
+    });
+    return promise;
+  }
+  var src = &quot;https://www.imooc.com/static/img/index/logo_new.png&quot;;
+  var result = loadImg(src);
+  result
+    .then(
+      function (img) {
+        console.log(1, img.width);
+        return img;
+      },
+      function () {
+        console.log(&quot;error 1&quot;);
+      }
+    )
+    .then(function (img) {
+      console.log(2, img.height);
+    });
+&lt;/script&gt;
+</code></pre>
+<h4>二、Promise 多个串联操作</h4>
+<p>Promise 还可以做更多的事情，比如，有若干个异步任务，需要先做任务 1，如果成功后再做任务 2，任何任务失败则不再继续并执行错误处理函数。要串行执行这样的异步任务，不用 Promise 需要写一层一层的嵌套代码。</p>
+<p>有了 Promise，我们只需要简单地写</p>
+<pre><code class="language-js">job1.then(job2).then(job3).catch(handleError);
+</code></pre>
+<p>其中 job1、job2 和 job3 都是 Promise 对象。</p>
+<p>比如我们想实现第一个图片加载完成后，再加载第二个图片，如果其中有一个执行失败，就执行错误函数：</p>
+<pre><code class="language-js">var src1 = &quot;https://www.imooc.com/static/img/index/logo_new.png&quot;;
+var result1 = loadImg(src1); //result1是Promise对象
+var src2 = &quot;https://img1.mukewang.com/545862fe00017c2602200220-100-100.jpg&quot;;
+var result2 = loadImg(src2); //result2是Promise对象
+result1
+  .then(function (img1) {
+    console.log(&quot;第一个图片加载完成&quot;, img1.width);
+    return result2; // 链式操作
+  })
+  .then(function (img2) {
+    console.log(&quot;第二个图片加载完成&quot;, img2.width);
+  })
+  .catch(function (ex) {
+    console.log(ex);
+  });
+</code></pre>
+<p>这里需注意的是：**<code>then</code>方法可以被同一个 <code>promise</code> 调用多次，<code>then</code>方法必须返回一个 <code>promise</code>对象。**上例中<code>result1.then</code>如果没有明文返回<code>Promise</code>实例，就默认为本身<code>Promise</code>实例即<code>result1</code>，<code>result1.then</code>返回了<code>result2</code>实例，后面再执行.then 实际上执行的是<code>result2.then</code></p>
+<h4>三、Promise 常用方法</h4>
+<p>除了串行执行若干异步任务外，Promise 还可以并行执行异步任务。</p>
+<p>试想一个页面聊天系统，我们需要从两个不同的 URL 分别获得用户的个人信息和好友列表，这两个任务是可以并行执行的，用<code>Promise.all()</code>实现如下：</p>
+<pre><code class="language-javascript">var p1 = new Promise(function (resolve, reject) {
+  setTimeout(resolve, 500, &quot;P1&quot;);
+});
+var p2 = new Promise(function (resolve, reject) {
+  setTimeout(resolve, 600, &quot;P2&quot;);
+});
+// 同时执行p1和p2，并在它们都完成后执行then:
+Promise.all([p1, p2]).then(function (results) {
+  console.log(results); // 获得一个Array: ['P1', 'P2']
+});
+</code></pre>
+<p>有些时候，多个异步任务是为了容错。比如，同时向两个 URL 读取用户的个人信息，只需要获得先返回的结果即可。这种情况下，用 Promise.race()实现：</p>
+<pre><code class="language-javascript">var p1 = new Promise(function (resolve, reject) {
+  setTimeout(resolve, 500, &quot;P1&quot;);
+});
+var p2 = new Promise(function (resolve, reject) {
+  setTimeout(resolve, 600, &quot;P2&quot;);
+});
+Promise.race([p1, p2]).then(function (result) {
+  console.log(result); // 'P1'
+});
+</code></pre>
+<p>由于 p1 执行较快，Promise 的 then()将获得结果'P1'。p2 仍在继续执行，但执行结果将被丢弃。</p>
+<blockquote>
+<p>总结：</p>
+<ul>
+<li>Promise.all 接受一个 promise 对象的数组，待全部完成之后，统一执行 success;</li>
+<li>Promise.race 接受一个包含多个 promise 对象的数组，只要有一个完成，就执行 success</li>
+</ul>
+</blockquote>
+<p>接下来我们对上面的例子做下修改，加深对这两者的理解：</p>
+<pre><code class="language-js">var src1 = &quot;https://www.imooc.com/static/img/index/logo_new.png&quot;;
+var result1 = loadImg(src1);
+var src2 = &quot;https://img1.mukewang.com/545862fe00017c2602200220-100-100.jpg&quot;;
+var result2 = loadImg(src2);
+Promise.all([result1, result2]).then(function (datas) {
+  console.log(&quot;all&quot;, datas[0]); //&lt;img src=&quot;https://www.imooc.com/static/img/index/logo_new.png&quot;&gt;
+  console.log(&quot;all&quot;, datas[1]); //&lt;img src=&quot;https://img1.mukewang.com/545862fe00017c2602200220-100-100.jpg&quot;&gt;
+});
+Promise.race([result1, result2]).then(function (data) {
+  console.log(&quot;race&quot;, data); //&lt;img src=&quot;https://img1.mukewang.com/545862fe00017c2602200220-100-100.jpg&quot;&gt;
+});
+</code></pre>
+<p>如果我们组合使用 Promise，就可以把很多异步任务以并行和串行的方式组合起来执行 ###四、Async/Await 简介与用法
+异步操作是 JavaScript 编程的麻烦事，很多人认为 async 函数是异步操作的终极解决方案。</p>
+<h5>1、Async/Await 简介</h5>
+<ul>
+<li><code>async</code>/<code>await</code>是写异步代码的新方式，优于回调函数和<code>Promise</code>。</li>
+<li><code>async</code>/<code>await</code>是基于<code>Promise</code>实现的，它不能用于普通的回调函数。</li>
+<li><code>async</code>/<code>await</code>与<code>Promise</code>一样，是非阻塞的。</li>
+<li><code>async</code>/<code>await</code>使得异步代码看起来像同步代码，再也没有回调函数。但是改变不了 JS 单线程、异步的本质。
+####2、Async/Await 的用法</li>
+<li>使用<code>await</code>，函数必须用<code>async</code>标识</li>
+<li><code>await</code>后面跟的是一个<code>Promise</code>实例</li>
+<li>需要安装<code>babel-polyfill</code>，安装后记得引入 //npm i --save-dev babel-polyfill</li>
+</ul>
+<pre><code class="language-javascript">function loadImg(src) {
+  const promise = new Promise(function (resolve, reject) {
+    const img = document.createElement(&quot;img&quot;);
+    img.onload = function () {
+      resolve(img);
+    };
+    img.onerror = function () {
+      reject(&quot;图片加载失败&quot;);
+    };
+    img.src = src;
+  });
+  return promise;
+}
+const src1 = &quot;https://www.imooc.com/static/img/index/logo_new.png&quot;;
+const src2 = &quot;https://img1.mukewang.com/545862fe00017c2602200220-100-100.jpg&quot;;
+const load = async function () {
+  const result1 = await loadImg(src1);
+  console.log(result1);
+  const result2 = await loadImg(src2);
+  console.log(result2);
+};
+load();
+</code></pre>
+<p>当函数执行的时候，一旦遇到 await 就会先返回，等到触发的异步操作完成，再接着执行函数体内后面的语句。 ###五、Async/Await 错误处理
+<code>await</code> 命令后面的 <code>Promise</code> 对象，运行结果可能是 <code>rejected</code>，所以最好把 <code>await</code>命令放在<code>try...catch</code> 代码块中。<code>try..catch</code>错误处理也比较符合我们平常编写同步代码时候处理的逻辑。</p>
+<pre><code class="language-javascript">async function myFunction() {
+  try {
+    await somethingThatReturnsAPromise();
+  } catch (err) {
+    console.log(err);
+  }
+}
+</code></pre>
+<h4>六、为什么 Async/Await 更好？</h4>
+<h5>1. 简洁</h5>
+<p>使用<code>Async</code>/<code>Await</code>明显节约了不少代码。我们不需要写.then，不需要写匿名函数处理<code>Promise</code>的<code>resolve</code>值，也不需要定义多余的 data 变量，还避免了嵌套代码。</p>
+<h5>2. 中间值</h5>
+<p>你很可能遇到过这样的场景，调用 promise1，使用 promise1 返回的结果去调用 promise2，然后使用两者的结果去调用 promise3。你的代码很可能是这样的:</p>
+<pre><code class="language-js">const makeRequest = () =&gt; {
+  return promise1().then((value1) =&gt; {
+    return promise2(value1).then((value2) =&gt; {
+      return promise3(value1, value2);
+    });
+  });
+};
+</code></pre>
+<p>使用 async/await 的话，代码会变得异常简单和直观</p>
+<pre><code class="language-js">const makeRequest = async () =&gt; {
+  const value1 = await promise1();
+  const value2 = await promise2(value1);
+  return promise3(value1, value2);
+};
+</code></pre>
+<h5>3.条件语句</h5>
+<p>下面示例中，需要获取数据，然后根据返回数据决定是直接返回，还是继续获取更多的数据。</p>
+<pre><code class="language-js">const makeRequest = () =&gt; {
+  return getJSON().then((data) =&gt; {
+    if (data.needsAnotherRequest) {
+      return makeAnotherRequest(data).then((moreData) =&gt; {
+        console.log(moreData);
+        return moreData;
+      });
+    } else {
+      console.log(data);
+      return data;
+    }
+  });
+};
+</code></pre>
+<p>代码嵌套（6 层）可读性较差，它们传达的意思只是需要将最终结果传递到最外层的<code>Promise</code>。使用<code>async</code>/<code>await</code>编写可以大大地提高可读性:</p>
+<pre><code class="language-js">const makeRequest = async () =&gt; {
+  const data = await getJSON();
+  if (data.needsAnotherRequest) {
+    const moreData = await makeAnotherRequest(data);
+    console.log(moreData);
+    return moreData;
+  } else {
+    console.log(data);
+    return data;
+  }
+};
+</code></pre>
+<p>原文链接：<a href="https://segmentfault.com/a/1190000016675466">异步解决方案----Promise 与 Await</a></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/%E5%BC%82%E6%AD%A5%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88-Promise%E4%B8%8EAwait.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ubuntu 设置1920 1080 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Linux</div><h1>Ubuntu 设置1920 1080</h1><p>添加 <code>/etc/X11/xorg.conf</code> 文件，将此模式保存为默认分辨率。</p>
+<p>1、<code>sudo vim /etc/X11/xorg.conf</code></p>
+<p>（如果没有安装 vim，可以使用<code>sudo gedit /etc/X11/xorg.conf</code>）</p>
+<p>粘贴以下内容：</p>
+<pre><code class="language-apache">Section &quot;Monitor&quot;
+
+Identifier &quot;Configured Monitor&quot;
+
+Modeline &quot;1920x1080_60.00&quot;  173.00  1920 2048 2248 2576  1080 1083 1088 1120 -hsync +vsync
+
+Option &quot;PreferredMode&quot; &quot;1920x1080_60.00&quot;
+
+EndSection
+
+Section &quot;Screen&quot;
+
+Identifier &quot;Default Screen&quot;
+
+Monitor &quot;Configured Monitor&quot;
+
+Device &quot;Configured Video Device&quot;
+
+EndSection
+
+Section &quot;Device&quot;
+
+Identifier &quot;Configured Video Device&quot;
+
+EndSection
+</code></pre>
+<p>2、保存。重启后就变成 1920x1080 了。</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/linux/2022-03-17-Ubuntu-%E8%AE%BE%E7%BD%AE1920-1080.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

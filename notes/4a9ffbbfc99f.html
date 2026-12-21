@@ -1,0 +1,120 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q12 JS 异步解决方案的发展历程以及优缺点 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q12 JS 异步解决方案的发展历程以及优缺点</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/11">JS 异步解决方案的发展历程以及优缺点</a></p>
+</blockquote>
+<h4>正文回答</h4>
+<ol>
+<li>回调函数（callback）</li>
+</ol>
+<pre><code class="language-js">setTimeout(() =&gt; {
+  // callback 函数体
+}, 1000);
+</code></pre>
+<p>缺点：回调地狱，不能用 try catch 捕获错误，不能 return</p>
+<p>回调地狱的根本问题在于：</p>
+<ul>
+<li>缺乏顺序性： 回调地狱导致的调试困难，和大脑的思维方式不符</li>
+<li>嵌套函数存在耦合性，一旦有所改动，就会牵一发而动全身，即（控制反转）</li>
+<li>嵌套函数过多的多话，很难处理错误</li>
+</ul>
+<pre><code class="language-js">ajax(&quot;XXX1&quot;, () =&gt; {
+  // callback 函数体
+  ajax(&quot;XXX2&quot;, () =&gt; {
+    // callback 函数体
+    ajax(&quot;XXX3&quot;, () =&gt; {
+      // callback 函数体
+    });
+  });
+});
+</code></pre>
+<p>优点：解决了同步的问题（只要有一个任务耗时很长，后面的任务都必须排队等着，会拖延整个程序的执行。）</p>
+<ol start="2">
+<li>Promise</li>
+</ol>
+<p>Promise 就是为了解决 callback 的问题而产生的。</p>
+<p>Promise 实现了链式调用，也就是说每次 then 后返回的都是一个全新 Promise，如果我们在 then 中 return ，return 的结果会被 Promise.resolve() 包装</p>
+<p>优点：解决了回调地狱的问题</p>
+<pre><code class="language-js">ajax(&quot;XXX1&quot;)
+  .then((res) =&gt; {
+    // 操作逻辑
+    return ajax(&quot;XXX2&quot;);
+  })
+  .then((res) =&gt; {
+    // 操作逻辑
+    return ajax(&quot;XXX3&quot;);
+  })
+  .then((res) =&gt; {
+    // 操作逻辑
+  });
+</code></pre>
+<p>缺点：无法取消 Promise ，错误需要通过回调函数来捕获</p>
+<ol start="3">
+<li>Generator</li>
+</ol>
+<p>特点：可以控制函数的执行，可以配合 co 函数库使用</p>
+<pre><code class="language-js">function* fetch() {
+  yield ajax(&quot;XXX1&quot;, () =&gt; {});
+  yield ajax(&quot;XXX2&quot;, () =&gt; {});
+  yield ajax(&quot;XXX3&quot;, () =&gt; {});
+}
+let it = fetch();
+let result1 = it.next();
+let result2 = it.next();
+let result3 = it.next();
+</code></pre>
+<ol start="4">
+<li>Async/await</li>
+</ol>
+<p>async、await 是异步的终极解决方案</p>
+<p>优点是：代码清晰，不用像 Promise 写一大堆 then 链，处理了回调地狱的问题</p>
+<p>缺点：await 将异步代码改造成同步代码，如果多个异步操作没有依赖性而使用 await 会导致性能上的降低。</p>
+<pre><code class="language-js">async function test() {
+  // 以下代码没有依赖性的话，完全可以使用 Promise.all 的方式
+  // 如果有依赖性的话，其实就是解决回调地狱的例子了
+  await fetch(&quot;XXX1&quot;);
+  await fetch(&quot;XXX2&quot;);
+  await fetch(&quot;XXX3&quot;);
+}
+</code></pre>
+<p>下面来看一个使用 await 的例子：</p>
+<pre><code class="language-js">let a = 0;
+let b = async () =&gt; {
+  a = a + (await 10);
+  console.log(&quot;2&quot;, a); // -&gt; '2' 10
+};
+b();
+a++;
+console.log(&quot;1&quot;, a); // -&gt; '1' 1
+</code></pre>
+<p>对于以上代码你可能会有疑惑，让我来解释下原因</p>
+<ul>
+<li>首先函数 b 先执行，在执行到 await 10 之前变量 a 还是 0，因为 await 内部实现了 generator ，generator 会保留堆栈中东西，所以这时候 a = 0 被保存了下来</li>
+<li>因为 await 是异步操作，后来的表达式不返回 Promise 的话，就会包装成 Promise.reslove(返回值)，然后会去执行函数外的同步代码</li>
+<li>同步代码执行完毕后开始执行异步代码，将保存下来的值拿出来使用，这时候 a = 0 + 10</li>
+</ul>
+<p>上述解释中提到了 await 内部实现了 generator，其实 await 就是 generator 加上 Promise 的语法糖，且内部实现了自动执行 generator。如果你熟悉 co 的话，其实自己就可以实现这样的语法糖。</p>
+<p>另外 await 的例子其实可以转换为</p>
+<pre><code class="language-js">var a = 0;
+var b = () =&gt; {
+  var temp = a;
+  Promise.resolve(10)
+    .then((r) =&gt; {
+      a = temp + r;
+    })
+    .then(() =&gt; {
+      console.log(&quot;2&quot;, a);
+    });
+};
+b();
+a++;
+console.log(&quot;1&quot;, a);
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q12-JS-%E5%BC%82%E6%AD%A5%E8%A7%A3%E5%86%B3%E6%96%B9%E6%A1%88%E7%9A%84%E5%8F%91%E5%B1%95%E5%8E%86%E7%A8%8B%E4%BB%A5%E5%8F%8A%E4%BC%98%E7%BC%BA%E7%82%B9.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

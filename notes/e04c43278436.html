@@ -1,0 +1,91 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q36 使用迭代的方式实现 flatten 函数 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q36 使用迭代的方式实现 flatten 函数</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/54">使用迭代的方式实现 flatten 函数</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<pre><code class="language-js">let arr = [1, 2, [3, 4, 5, [6, 7], 8], 9, 10, [11, [12, 13]]];
+
+// some() 方法用于检测数组中的元素是否满足指定条件（函数提供）
+// some() 不会对空数组进行检测。
+// some() 不会改变原始数组。
+// array.some(function(currentValue,index,arr),thisValue)
+const flatten = function (arr) {
+  while (arr.some((item) =&gt; Array.isArray(item))) {
+    arr = [].concat(...arr);
+  }
+  return arr;
+};
+
+console.log(flatten(arr));
+
+// 递归的实现(ES6简写)
+// reduce() 方法接收一个函数作为累加器，数组中的每个值（从左到右）开始缩减，最终计算为一个值。
+const flatten = (array) =&gt;
+  array.reduce(
+    (acc, cur) =&gt;
+      Array.isArray(cur) ? [...acc, ...flatten(cur)] : [...acc, cur],
+    []
+  );
+</code></pre>
+<p>关于 reduce 的使用</p>
+<pre><code class="language-js">var aa = [1, 2, 3, 4, 5];
+
+/**
+ * @parmas total 必需。初始值, 或者计算结束后的返回值。
+ * @parmas currentValue 必需。当前元素
+ * @parmas currentIndex 可选。当前元素的索引
+ * @parmas arr 可选。当前元素的索引
+ * @parmas initialValue 可选。传递给函数的初始值
+ */
+array.reduce(function(total, currentValue, currentIndex, arr), initialValue)
+
+// first method
+
+aa.reduce((total, currentValue, currentIndex, arr) =&gt; {
+  console.log(total, currentValue, currentIndex, arr);
+});
+
+// 1 2 1 (5) [1, 2, 3, 4, 5]
+// undefined 3 2 (5) [1, 2, 3, 4, 5]
+// undefined 4 3 (5) [1, 2, 3, 4, 5]
+// undefined 5 4 (5) [1, 2, 3, 4, 5]
+// undefined
+
+// second method
+aa.reduce((total, currentValue, currentIndex, arr) =&gt; {
+  console.log(total, currentValue, currentIndex, arr);
+  return total + currentValue;
+});
+
+// 1 2 1 (5) [1, 2, 3, 4, 5]
+// 1 3 3 2 (5) [1, 2, 3, 4, 5]
+// 1 6 4 3 (5) [1, 2, 3, 4, 5]
+// 1 10 5 4 (5) [1, 2, 3, 4, 5]
+// 15
+
+// third method
+aa.reduce((total, currentValue, currentIndex, arr) =&gt; {
+  console.log(total, currentValue, currentIndex, arr);
+  return total + currentValue;
+}, 10);
+
+// 10 1 0 (5) [1, 2, 3, 4, 5]
+// 1 11 2 1 (5) [1, 2, 3, 4, 5]
+// 1 13 3 2 (5) [1, 2, 3, 4, 5]
+// 1 16 4 3 (5) [1, 2, 3, 4, 5]
+// 1 20 5 4 (5) [1, 2, 3, 4, 5]
+// 25
+</code></pre>
+<pre><code class="language-js">// 字符串转换
+arr.join(',').split(',').map(item =&gt; Number(item)))
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q36-%E4%BD%BF%E7%94%A8%E8%BF%AD%E4%BB%A3%E7%9A%84%E6%96%B9%E5%BC%8F%E5%AE%9E%E7%8E%B0-flatten-%E5%87%BD%E6%95%B0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

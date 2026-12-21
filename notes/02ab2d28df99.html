@@ -1,0 +1,428 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>产品开发代码规范建议 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具</div><h1>产品开发代码规范建议</h1><h4>目的</h4>
+<ul>
+<li>团队项目不是一个人在写代码，自己写代码爽了，也要让别人看着清晰</li>
+<li>减少 bug 处理，方便 bug 查找解决，提高开发效率，减少不必要的精力消耗</li>
+<li>方便后期维护</li>
+</ul>
+<h4>基本规定</h4>
+<ul>
+<li>代码缩进严格统一，建议都是 2 空格，或者都是 4 空格，禁止一切空格交叉使用导致代码不对齐，看着头痛的情况出现</li>
+<li>禁止代码断层（完整代码块内出现多余的空行）</li>
+<li>重要功能的注释必须写</li>
+<li>禁止直接将<code>css</code>禁止在<code>html</code>代码中书写</li>
+<li>注销无用的代码一律删掉</li>
+<li>便于开发的代码，例如<code>console.log()</code>或<code>alert()</code>在开发完成后一律删掉</li>
+</ul>
+<h4>HTML 规定</h4>
+<ul>
+<li>写注释</li>
+<li>标签合理使用</li>
+</ul>
+<pre><code class="language-html">&lt;!-- 头部 --&gt;
+&lt;header&gt;&lt;/header&gt;
+&lt;!-- 主内容 --&gt;
+&lt;main&gt;&lt;/main&gt;
+&lt;!-- 尾部 --&gt;
+&lt;footer&gt;&lt;/footer&gt;
+&lt;!-- 按钮 --&gt;
+&lt;button&gt;&lt;/button&gt;
+&lt;!-- 导航 --&gt;
+&lt;nav&gt;&lt;/nav&gt;
+&lt;!-- 标题 h1-h6 --&gt;
+&lt;h3&gt;&lt;/h3&gt;
+</code></pre>
+<ul>
+<li>标签<code>class</code>或<code>id</code>命名语义化</li>
+</ul>
+<pre><code>头部：class=&quot;header&quot;
+尾部：footer
+导航：nav
+侧边栏：sidebar
+标签页：tab
+菜单：menu
+</code></pre>
+<ul>
+<li>标签属性值使用<code>&quot;&quot;</code>包裹，不要使用<code>''</code></li>
+</ul>
+<pre><code class="language-html">&lt;!-- yes --&gt;
+&lt;footer class=&quot;footer&quot;&gt;&lt;/footer&gt;
+
+&lt;!-- no --&gt;
+&lt;footer class=&quot;footer&quot;&gt;&lt;/footer&gt;
+</code></pre>
+<ul>
+<li>标签属性书写顺序</li>
+</ul>
+<pre><code>class
+id
+data-*
+src, type, href, value
+title, alt
+</code></pre>
+<pre><code class="language-html">&lt;!-- yes --&gt;
+&lt;a class=&quot;&quot; id=&quot;&quot; data-val=&quot;&quot; href=&quot;&quot;&gt;&lt;/a&gt;
+
+&lt;!-- no --&gt;
+&lt;a id=&quot;&quot; href=&quot;&quot; class=&quot;&quot; data-val=&quot;&quot;&gt;&lt;/a&gt;
+</code></pre>
+<ul>
+<li>禁止代码断层，出现多余的空行造成代码可读性很差</li>
+</ul>
+<h4>CSS 规定</h4>
+<ul>
+<li>项目初始化样式<code>reset.css</code></li>
+</ul>
+<pre><code class="language-css">* {
+  -webkit-box-sizing: content-box;
+  -moz-box-sizing: content-box;
+  box-sizing: content-box;
+}
+body,
+div,
+dl,
+dt,
+dd,
+ul,
+ol,
+li,
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+pre,
+code,
+form,
+fieldset,
+legend,
+input,
+button,
+textarea,
+p,
+blockquote,
+th,
+td {
+  margin: 0;
+  padding: 0;
+}
+body {
+  color: rgba(51, 51, 51, 0.8);
+  font-size: 14px;
+  font-family: &quot;Arial&quot;, &quot;Microsoft YaHei&quot;, &quot;黑体&quot;, &quot;宋体&quot;, sans-serif;
+}
+td,
+th,
+caption {
+  font-size: 14px;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-weight: normal;
+  font-size: 100%;
+}
+address,
+caption,
+cite,
+code,
+dfn,
+em,
+strong,
+th,
+var {
+  font-style: normal;
+  font-weight: normal;
+}
+a {
+  color: #555;
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: none;
+}
+img {
+  border: none;
+  vertical-align: middle;
+}
+ol,
+ul,
+li {
+  list-style: none;
+}
+i {
+  font-style: normal;
+}
+input,
+textarea,
+select,
+button {
+  font: 14px &quot;Arial&quot;, &quot;Microsoft YaHei&quot;, &quot;黑体&quot;, &quot;宋体&quot;, sans-serif;
+}
+input,
+button {
+  border: none;
+  outline: none;
+}
+input[type=&quot;checkbox&quot;],
+input[type=&quot;radio&quot;] {
+  margin: 0;
+}
+table {
+  border-collapse: collapse;
+}
+html {
+  overflow-y: scroll;
+}
+p {
+  margin: 0;
+}
+.clearfix:after {
+  content: &quot;.&quot;;
+  display: block;
+  height: 0;
+  clear: both;
+  visibility: hidden;
+}
+.clearfix {
+  *zoom: 1;
+} /*公共类*/
+</code></pre>
+<ul>
+<li>项目自定义公用样式统一放在某一指定<code>css</code>中
+将一些经常使用到的样式统一放到<code>public.css</code>文件中，避免重复书写</li>
+</ul>
+<pre><code class="language-css">/*
+ * public.css
+ */
+
+.fl {
+  float: left;
+}
+.fr {
+  float: right;
+}
+.ac {
+  text-align: center;
+}
+.ar {
+  text-align: right;
+}
+.df {
+  display: -webkit-flex;
+  display: flex;
+}
+.df-aic {
+  display: -webkit-flex;
+  display: flex;
+  align-items: center;
+}
+.df-jcc {
+  display: -webkit-flex;
+  display: flex;
+  justify-content: center;
+}
+.flex-1 {
+  flex: 1;
+}
+.bs {
+  -webkit-box-sizing: border-box;
+  -moz-box-sizing: border-box;
+  box-sizing: border-box;
+}
+.cp {
+  cursor: pointer;
+}
+.bg-white {
+  background-color: #fff;
+}
+.w100 {
+  width: 100%;
+}
+.h100 {
+  height: 100%;
+}
+.mb-20 {
+  margin-bottom: 20px;
+}
+</code></pre>
+<ul>
+<li>写注释</li>
+<li><code>css</code>书写顺序
+文本位置样式
+<code>float，position，left，top，display，z-index...</code>
+文本宽高，边距
+<code>width，height，padding，margin...</code>
+文本内容颜色，大小
+<code>color，line-height，font-size，text-align...</code>
+文本背景，边框
+<code>background，border...</code>
+其他
+<code>border-radius，transform，transiton...</code></li>
+</ul>
+<pre><code class="language-css">nav ul li {
+  float: left;
+  width: 90px;
+  height: 32px;
+  margin: 10px;
+  padding: 0 20px 0 10px;
+  font-size: 18px;
+  text-align: right;
+  border: 1px solid #eee;
+  border-radius: 4px;
+}
+</code></pre>
+<ul>
+<li><code>css</code>选择器两边各保留一个空格</li>
+</ul>
+<pre><code class="language-css">label + input {
+  margin-left: 10px;
+}
+nav &gt; ul &gt; li {
+  margin-left: 10px;
+}
+</code></pre>
+<h4>JavaScript 规定</h4>
+<ul>
+<li>写注释</li>
+</ul>
+<pre><code class="language-php">整功能模块注释
+/**
+ *   列表筛选
+ *   @param {Array} xxxxx              保存所选省份
+ *   @param {String} xxxxxxxxxx        保存所选年代
+ *   @method xxxx                      保存所选部分，用于筛选
+ *   @method xxxx                      删除筛选中所选条件
+ *   ......
+ */
+整功能模块内部小功能代码注释也需要写
+// 列表分页
+xxxx
+// 重置筛选条件
+xxxx
+</code></pre>
+<ul>
+<li>驼峰命名</li>
+</ul>
+<pre><code class="language-js">let searchVal = &quot;&quot;;
+function getUserInfo() {}
+</code></pre>
+<ul>
+<li>加空格让代码更优雅</li>
+</ul>
+<pre><code class="language-js">const name = &quot;yuci&quot;;
+const userArr = [&quot;a&quot;, &quot;b&quot;, &quot;c&quot;];
+if (i === 0) {
+  // do
+}
+for (let i = 0, len = arr.length; i &lt; len; i++) {
+  // do
+}
+
+if (i === 0) {
+  // do
+} else {
+  // do
+}
+try {
+  // do
+} catch {
+  // do
+}
+switch (
+  dataSort
+  // do
+) {
+}
+for (let i = 0, len = arr.length; i &lt; len; i++) {
+  // do
+}
+const fn = (username) =&gt; {
+  // do
+};
+function fn() {
+  // do
+}
+
+const user = {
+  name: &quot;xxx&quot;,
+  age: &quot;xxx&quot;,
+};
+this.state = {
+  username: &quot;&quot;,
+};
+this.setState({
+  username: &quot;yucihent&quot;,
+});
+</code></pre>
+<ul>
+<li>禁止代码断层（可读性非常差）</li>
+<li>一行代码不要过多</li>
+<li>简洁清晰</li>
+</ul>
+<pre><code class="language-js">// 结构赋值
+this.state = {
+  name: &quot;xxx&quot;,
+  age: &quot;xxx&quot;,
+};
+const { name, age } = this.state;
+</code></pre>
+<pre><code class="language-js">// 属性名属性值相同简写
+components: {
+  Header, Footer;
+}
+</code></pre>
+<pre><code class="language-js">// 函数
+methods: {
+    delItem(index) {
+        this.$emit('delItem', index)
+    }
+}
+</code></pre>
+<ul>
+<li>‘ID’在变量名中全大写</li>
+</ul>
+<pre><code class="language-js">let goodID;
+</code></pre>
+<ul>
+<li>常量全大写，用下划线连接构造函数，大写第一个字母</li>
+</ul>
+<pre><code class="language-js">let MAX_COUNT = 10;
+</code></pre>
+<ul>
+<li>jquery 对象必须以’$’开头命名</li>
+</ul>
+<pre><code class="language-js">let $body = $(&quot;body&quot;);
+</code></pre>
+<ul>
+<li>使用对象方法速记语法</li>
+</ul>
+<pre><code class="language-js">const atom = {
+  value: 1,
+  addValue(value) {
+    return atom.value + value;
+  },
+};
+const obj = {
+  lukeSkywalker,
+};
+</code></pre>
+<ul>
+<li>使用模板字符串而不是字符串连接</li>
+</ul>
+<pre><code class="language-js">function sayHi(name) {
+  return `How are you, ${name}?`;
+}
+</code></pre>
+<ul>
+<li>总是使用 const 或 let 来声明变量。 不这样做会导致产生全局变量。 我们希望避免污染全局命名空间</li>
+<li>使用 <code>===</code> 和 <code>!==</code> 优先于 <code>==</code> 和 <code>!=</code></li>
+</ul>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/%E4%BA%A7%E5%93%81%E5%BC%80%E5%8F%91%E4%BB%A3%E7%A0%81%E8%A7%84%E8%8C%83%E5%BB%BA%E8%AE%AE.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>remote: Support for password authentication was removed on August 13, 2021 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Git</div><h1>remote: Support for password authentication was removed on August 13, 2021</h1><h3>问题描述</h3>
+<p>这是什么情况，大概意思就是你原先的密码凭证从 2021 年 8 月 13 日开始就不能用了，必须使用个人访问令牌（personal access token），就是把你的密码替换成 token！</p>
+<h3>token 的好处</h3>
+<p>近年来，GitHub 客户受益于 GitHub.com 的许多安全增强功能，例如双因素身份验证、登录警报、经过验证的设备、防止使用泄露密码和 WebAuthn 支持。 这些功能使攻击者更难获取在多个网站上重复使用的密码并使用它来尝试访问您的 GitHub 帐户。 尽管有这些改进，但由于历史原因，未启用双因素身份验证的客户仍能够仅使用其 GitHub 用户名和密码继续对 Git 和 API 操作进行身份验证。</p>
+<p>从 2021 年 8 月 13 日开始，我们将在对 Git 操作进行身份验证时不再接受帐户密码，并将要求使用基于令牌（token）的身份验证，例如个人访问令牌（针对开发人员）或 OAuth 或 GitHub 应用程序安装令牌（针对集成商） GitHub.com 上所有经过身份验证的 Git 操作。 您也可以继续在您喜欢的地方使用 SSH 密钥（如果你要使用 ssh 密钥可以参考）。</p>
+<p>令牌（token）与基于密码的身份验证相比，令牌提供了许多安全优势：</p>
+<ul>
+<li>唯一： 令牌特定于 GitHub，可以按使用或按设备生成</li>
+<li>可撤销：可以随时单独撤销令牌，而无需更新未受影响的凭据</li>
+<li>有限 ： 令牌可以缩小范围以仅允许用例所需的访问</li>
+<li>随机：令牌不需要记住或定期输入的更简单密码可能会受到的字典类型或蛮力尝试的影响</li>
+</ul>
+<h3>如何解决？</h3>
+<ol>
+<li>在个人设置页面，找到 <code>Setting</code></li>
+<li>选择开发者设置 <code>Developer setting</code></li>
+<li>选择个人访问令牌 <code>Personal access tokens</code>，然后选中生成令牌 <code>Generate new token</code></li>
+<li>设置 token 的有效期，访问权限等
+<ul>
+<li>选择要授予此令牌 token 的范围或权限。</li>
+<li>要使用 token 从命令行访问仓库，请选择 <code>repo</code>。</li>
+<li>要使用 token 从命令行删除仓库，请选择 <code>delete_repo</code></li>
+<li>其他根据需要进行勾选</li>
+</ul>
+</li>
+<li>生成令牌 <code>Generate token</code></li>
+</ol>
+<blockquote>
+<p>注意：记得把你的 token 保存下来，因为你再次刷新网页的时候，你已经没有办法看到它了，所以我还没有彻底搞清楚这个 token 的使用，后续还会继续探索！</p>
+</blockquote>
+<ol start="6">
+<li>之后用自己生成的 token 登录，把上面生成的 token 粘贴到输入密码的位置，然后成功 push 代码！</li>
+</ol>
+<p>也可以 把 token 直接添加远程仓库链接中，这样就可以避免同一个仓库每次提交代码都要输入 token 了：</p>
+<pre><code class="language-shell">git remote set-url origin https://&lt;your_token&gt;@github.com/&lt;USERNAME&gt;/&lt;REPO&gt;.git
+</code></pre>
+<ul>
+<li><code>&lt;your_token&gt;</code>：换成你自己得到的 token</li>
+<li><code>&lt;USERNAME&gt;</code>：是你自己 github 的用户名</li>
+<li><code>&lt;REPO&gt;</code>：是你的仓库名称</li>
+</ul>
+<blockquote>
+<p>原文链接：<a href="https://blog.csdn.net/weixin_41010198/article/details/119698015">github 开发人员在七夕搞事情：remote: Support for password authentication was removed on August 13, 2021.</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/git/2022-04-05-remote-Support-for-password-authentication-was-removed-on.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

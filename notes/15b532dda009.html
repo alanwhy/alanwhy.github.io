@@ -1,0 +1,244 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>requestAnimationFrame 详解 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>requestAnimationFrame 详解</h1><blockquote>
+<p>原文链接: https://www.jianshu.com/p/fa5512dfb4f5
+其他资料：<a href="26e6347ac7a6.html">requestAnimationFrame-执行机制探索</a></p>
+</blockquote>
+<p>源于看到的一道面试题，<strong>问题是用 js 实现一个无限循环的动画</strong></p>
+<p>首先想到的是定时器</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+    &lt;style&gt;
+      #e {
+        width: 100px;
+        height: 100px;
+        background: red;
+        position: absolute;
+        left: 0;
+        top: 0;
+        zoom: 1;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;e&quot;&gt;&lt;/div&gt;
+    &lt;script&gt;
+      var e = document.getElementById(&quot;e&quot;);
+      var flag = true;
+      var left = 0;
+
+      function render() {
+        if (flag == true) {
+          if (left &gt;= 100) {
+            flag = false;
+          }
+          e.style.left = ` ${left++}px`;
+        } else {
+          if (left &lt;= 0) {
+            flag = true;
+          }
+          e.style.left = ` ${left--}px`;
+        }
+      }
+      setInterval(function () {
+        render();
+      }, 1000 / 60);
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>可以说是完美实现！</p>
+<p>至于时间间隔为什么是 1000/60,这是因为大多数屏幕渲染的时间间隔是每秒 60 帧。</p>
+<p>既然 <code>setInterval</code> 可以搞定为啥还要用 <code>requestAnimationFrame</code> 呢？最直观的感觉就是，添加 api 的人是个大神级牛人，我只能怀疑自己。</p>
+<p>所以搜索相关问题发现以下两点</p>
+<p><code>requestAnimationFrame</code> 比起 <code>setTimeout</code>、<code>setInterval</code> 的优势主要有两点：</p>
+<ol>
+<li><code>requestAnimationFrame</code> 会把每一帧中的所有 DOM 操作集中起来，在一次重绘或回流中就完成，并且重绘或回流的时间间隔紧紧跟随浏览器的刷新频率，一般来说，这个频率为每秒 60 帧。</li>
+<li>在隐藏或不可见的元素中，<code>requestAnimationFrame</code> 将不会进行重绘或回流，这当然就意味着更少的的 cpu，gpu 和内存使用量。</li>
+</ol>
+<p>直接上代码：</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+    &lt;style&gt;
+      #e {
+        width: 100px;
+        height: 100px;
+        background: red;
+        position: absolute;
+        left: 0;
+        top: 0;
+        zoom: 1;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;e&quot;&gt;&lt;/div&gt;
+    &lt;script&gt;
+      var e = document.getElementById(&quot;e&quot;);
+      var flag = true;
+      var left = 0;
+
+      function render() {
+        if (flag == true) {
+          if (left &gt;= 100) {
+            flag = false;
+          }
+          e.style.left = ` ${left++}px`;
+        } else {
+          if (left &lt;= 0) {
+            flag = true;
+          }
+          e.style.left = ` ${left--}px`;
+        }
+      }
+
+      //requestAnimationFrame效果
+      (function animloop() {
+        render();
+        window.requestAnimationFrame(animloop);
+      })();
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>我没有添加各个浏览器的兼容写法，这里只说用法。</p>
+<p>效果是实现了，不过我想到两个问题。</p>
+<ol>
+<li>怎么停止 <code>requestAnimationFrame</code>？是否有类似 <code>clearInterval</code> 这样的类似方法？</li>
+</ol>
+<p>第一个问题：答案是确定的 必须有：<code>cancelAnimationFrame()</code>接收一个参数 <code>requestAnimationFrame</code> 默认返回一个 id，<code>cancelAnimationFrame</code> 只需要传入这个 id 就可以停止了。</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+    &lt;style&gt;
+      #e {
+        width: 100px;
+        height: 100px;
+        background: red;
+        position: absolute;
+        left: 0;
+        top: 0;
+        zoom: 1;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;e&quot;&gt;&lt;/div&gt;
+    &lt;script&gt;
+      var e = document.getElementById(&quot;e&quot;);
+      var flag = true;
+      var left = 0;
+      var rafId = null;
+
+      function render() {
+        if (flag == true) {
+          if (left &gt;= 100) {
+            flag = false;
+          }
+          e.style.left = ` ${left++}px`;
+        } else {
+          if (left &lt;= 0) {
+            flag = true;
+          }
+          e.style.left = ` ${left--}px`;
+        }
+      }
+
+      //requestAnimationFrame效果
+      (function animloop(time) {
+        console.log(time, Date.now());
+        render();
+        rafId = requestAnimationFrame(animloop);
+        //如果left等于50 停止动画
+        if (left == 50) {
+          cancelAnimationFrame(rafId);
+        }
+      })();
+
+      //setInterval效果
+      // setInterval(function(){
+      //     render()
+      // },1000/60)
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/15081804-df8b351c84ea0d64.gif" alt="效果图" loading="lazy" referrerpolicy="no-referrer" /></p>
+<ol start="2">
+<li>如果我想动画频率降低怎么做，为什么不考虑加快呵呵 当前刷新频率已经是屏幕的刷新频率了再快也没有意义了</li>
+</ol>
+<p>这个略微麻烦点</p>
+<p>默认情况下，<code>requestAnimationFrame</code> 执行频率是 1000/60,大概是 16ms 多执一次。</p>
+<p>如果我们想每 50ms 执行一次怎么办呢？</p>
+<p><code>requestAnimationFrame</code> 执行条件类似递归调用 （说的是类似）别咬我，既然这样的话我们能否自定一个时间间隔再执行呢？当然定时器这么 low 的东西我们就不考虑了，都已经抛弃它用 rAF 了（都快结束了我才想起写简写太他妈长了）</p>
+<p>这个思路来源于我几年前搞 IM 的一个项目，服务端推送消息为了减小包的大小不给时间戳，这个我们做前端的都知道，我们虽然很牛逼 不过用户更牛逼，万一改了时间就不好玩了。</p>
+<p>解决方案是 当和服务端通信时 记录下一个时间差，（时间差等于服务端时间-本地时间）不管正负我们只要这个时间差。这样每当我们接受到消息 或者发送消息的时候我们就拿本地时间和是价差相加。这样就可以保证和服务端时间是一致的了，思路是不是很牛逼哈哈。</p>
+<p>撤了半天我们通过以上思路来解决下 rAF 改变间隔的问题</p>
+<p>上代码</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;title&gt;Document&lt;/title&gt;
+    &lt;style&gt;
+      #e {
+        width: 100px;
+        height: 100px;
+        background: red;
+        position: absolute;
+        left: 0;
+        top: 0;
+        zoom: 1;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;div id=&quot;e&quot;&gt;&lt;/div&gt;
+    &lt;script&gt;
+      var e = document.getElementById(&quot;e&quot;);
+      var flag = true;
+      var left = 0;
+      //当前执行时间
+      var nowTime = 0;
+      //记录每次动画执行结束的时间
+      var lastTime = Date.now();
+      //我们自己定义的动画时间差值
+      var diffTime = 40;
+
+      function render() {
+        if (flag == true) {
+          if (left &gt;= 100) {
+            flag = false;
+          }
+          e.style.left = ` ${left++}px`;
+        } else {
+          if (left &lt;= 0) {
+            flag = true;
+          }
+          e.style.left = ` ${left--}px`;
+        }
+      }
+
+      //requestAnimationFrame效果
+      (function animloop() {
+        //记录当前时间
+        nowTime = Date.now();
+        // 当前时间-上次执行时间如果大于diffTime，那么执行动画，并更新上次执行时间
+        if (nowTime - lastTime &gt; diffTime) {
+          lastTime = nowTime;
+          render();
+        }
+        requestAnimationFrame(animloop);
+      })();
+    &lt;/script&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p><img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/15081804-bff3cfa4207dc7f6.gif" alt="效果图" loading="lazy" referrerpolicy="no-referrer" /></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/requestAnimationFrame%E8%AF%A6%E8%A7%A3.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,105 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>实现一个美化原生拖拽的draggable polyfill · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>实现一个美化原生拖拽的draggable polyfill</h1><h4>拖拽的实现</h4>
+<p>在 HTML5 还未普及之前，实现元素的拖拽还算是一件比较麻烦的事，大概思路就是监听鼠标移动相关事件，下面是伪代码</p>
+<pre><code class="language-js">oDiv.onmousedown = function (ev) {
+  //记录起始位置
+};
+document.onmousemove = function (ev) {
+  //移动目标元素
+};
+document.onmouseup = function (ev) {
+  //取消鼠标移动事件
+};
+</code></pre>
+<p>HTML5 新增了拖放 draggable 标准，拖拽就变得简单了，只需要通过监听元素的拖放事件就能实现各种拖放功能。</p>
+<pre><code class="language-html">&lt;div draggable=&quot;true&quot;&gt;drag me&lt;/div&gt;
+</code></pre>
+<p>除了设置<code>draggable=&quot;true&quot;</code>属性外，默认情况下 img、链接默认是可拖拽的</p>
+<p>当然，设置<code>draggable=&quot;true&quot;</code>元素仅仅是“可拖拽”，松手后就还原，如果需要拖拽到指定位置仅需要在 drop 记录一下就行了</p>
+<pre><code class="language-js">dropbox.addEventListener(&quot;drop&quot;, function (ev) {
+  dragbox.style.left = XX;
+  dragbox.style.top = XX;
+});
+</code></pre>
+<h4>自定义原生的拖拽</h4>
+<p>实现思路</p>
+<ul>
+<li>去除默认的预览图</li>
+<li>复制一份当前目标元素，cloneObj</li>
+<li>监听拖拽事件，改变 cloneObj 的位置</li>
+<li>拖拽结束移除 cloneObj</li>
+</ul>
+<h6>1.去除默认的预览图</h6>
+<p>虽然<code>setDragImage</code>比较鸡肋，但是我们可以设置一张透明的图片就可以实现去除默认的预览图的效果了</p>
+<pre><code class="language-js">dragbox.addEventListener('dragstart', function (ev) {
+    var img = new Image();
+    img.src = &quot;data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' %3E%3Cpath /%3E%3C/svg%3E&quot;;
+    ev.dataTransfer.setDragImage(img, 0, 0);
+}
+</code></pre>
+<p>普通元素设置<code>draggable=&quot;true&quot;</code>后，Chrome 可以直接拖拽，FireFox 需要在<code>dragstart</code>设置<code>ev.dataTransfer.setData('text','任意值')</code>才行</p>
+<h6>2.复制一份当前目标元素，cloneObj</h6>
+<p>复制一份当前目标元素，并且设置<code>position:fixed</code>等属性，可以悬浮在页面之上，然后添加到 body，如下</p>
+<pre><code class="language-js">var cloneObj = this.cloneNode(true);
+cloneObj.style =
+  &quot;position:fixed;left:0;top:0;z-index:999;pointer-events:none;transform:translate3d( &quot; +
+  left +
+  &quot;px ,&quot; +
+  top +
+  &quot;px,0);&quot;;
+document.body.appendChild(cloneObj);
+</code></pre>
+<h6>3.监听拖拽事件，改变 cloneObj 的位置</h6>
+<p>拖拽元素时会触发<code>drag</code>事件，和鼠标移动事件类似，可以取到当前鼠标位置（在拖拽过程中并不触发<code>mousemove</code>事件），同时也能隐藏原目标</p>
+<pre><code class="language-js">dragbox.addEventListener(&quot;drag&quot;, function (ev) {
+  if (cloneObj) {
+    cloneObj.style.transform = &quot;translate3d( &quot; + left + &quot;px ,&quot; + top + &quot;px,0)&quot;;
+    dragbox.style.visibility = &quot;visible&quot;;
+  }
+});
+</code></pre>
+<p>Chrome 确实是这样，FireFox 虽然也能触发<code>drag</code>事件，然后里面却取不到鼠标位置信息（均为 0），所以，我们只能把监听放在<code>dragover</code>上，虽然不太完美，也是一个方法</p>
+<pre><code class="language-js">document.addEventListener(&quot;dragover&quot;, function (ev) {
+  if (cloneObj) {
+    cloneObj.style.transform = &quot;translate3d( &quot; + left + &quot;px ,&quot; + top + &quot;px,0)&quot;;
+  }
+});
+</code></pre>
+<h6>4.拖拽结束移除 cloneObj</h6>
+<p>拖拽结束移除 cloneObj，并且还原原目标</p>
+<pre><code class="language-javascript">oDiv.addEventListener(&quot;dragend&quot;, function (ev) {
+  document.body.removeChild(cloneObj);
+  cloneObj = null;
+  dragbox.style.visibility = &quot;visible&quot;;
+});
+</code></pre>
+<h4>效果图</h4>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-e0efbe54cae7f63c.gif?imageMogr2/auto-orient/strip" alt="效果.gif" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h4>原作者使用方式提供</h4>
+<p>1.直接引用</p>
+<pre><code class="language-html">&lt;script src=&quot;./lib/draggable-polyfill.js&quot;&gt;&lt;/script&gt;
+</code></pre>
+<p>2.工程项目</p>
+<pre><code class="language-shell">npm i draggable-polyfill
+
+import draggable-polyfill;
+</code></pre>
+<p>需要注意的一点是：由于只是复制了当前节点，所以如果你的样式依赖于父级，那么复制出来的样式就会和原目标不一样</p>
+<pre><code class="language-css">.parent .dragbox {
+  background: red;
+}
+/*改为*/
+.dragbox {
+  background: red;
+}
+</code></pre>
+<blockquote>
+<p>原文链接：# <a href="https://segmentfault.com/a/1190000020842646">实现一个美化原生拖拽的 draggable-polyfill</a>
+项目地址：<a href="https://github.com/XboxYan/draggable-polyfill">https://github.com/XboxYan/draggable-polyfill</a>
+更多示例：<a href="http://xboxyan.codelabo.cn/draggable-polyfill/example/index.html">http://xboxyan.codelabo.cn/draggable-polyfill/example/index.html</a>
+回收箱案例：<a href="https://www.zhangxinxu.com/study/201102/html5-drag-and-drop.html">https://www.zhangxinxu.com/study/201102/html5-drag-and-drop.html</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA%E7%BE%8E%E5%8C%96%E5%8E%9F%E7%94%9F%E6%8B%96%E6%8B%BD%E7%9A%84draggable-polyfill.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

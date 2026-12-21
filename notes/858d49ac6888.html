@@ -1,0 +1,261 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿里面试 有关symbol的一些知识 1 基础知识 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>阿里面试 有关symbol的一些知识 1 基础知识</h1><blockquote>
+<p>相关文章：<a href="https://www.jianshu.com/p/28917f8e1e38">【阿里面试】有关 symbol 的一些知识(1)-基础知识</a>
+<a href="https://www.jianshu.com/p/222eb18862ff">【阿里面试】有关 symbol 的一些知识(2)-实例</a>
+<a href="https://www.jianshu.com/p/e98c9dba7d83">【阿里面试】有关 symbol 的一些知识(3)-内置方法</a></p>
+</blockquote>
+<h4>作用</h4>
+<p>ES5 的对象属性名都是字符串，这容易造成属性名的冲突。比如，你使用了一个他人提供的对象，但又想为这个对象添加新的方法（mixin 模式），新方法的名字就有可能与现有方法产生冲突。如果有一种机制，保证每个属性的名字都是独一无二的就好了，这样就从根本上防止属性名的冲突。这就是 ES6 引入<code>Symbol</code>的原因。</p>
+<h4>简介</h4>
+<p>ES6 引入了一种新的原始数据类型<code>Symbol</code>，表示独一无二的值。它是 JavaScript 语言的第七种数据类型，前六种是：<code>undefined</code>、<code>null</code>、布尔值（<code>Boolean</code>）、字符串（<code>String</code>）、数值（<code>Number</code>）、对象（<code>Object</code>）。</p>
+<pre><code class="language-js">let s = Symbol();
+
+typeof s;
+// &quot;symbol&quot;
+</code></pre>
+<p>注意，<code>Symbol</code>函数前不能使用<code>new</code>命令，否则会报错。这是因为生成的 <code>Symbol</code> 是一个原始类型的值，不是对象。</p>
+<p>也就是说，由于 Symbol 值不是对象，所以不能添加属性。基本上，它是一种类似于字符串的数据类型。</p>
+<p><code>Symbol</code> 函数可以接受一个字符串作为参数，表示对 <code>Symbol</code> 实例的描述，主要是为了在控制台显示，或者转为字符串时，比较容易区分。</p>
+<pre><code class="language-js">let s1 = Symbol(&quot;foo&quot;);
+let s2 = Symbol(&quot;bar&quot;);
+
+s1; // Symbol(foo)
+s2; // Symbol(bar)
+
+s1.toString(); // &quot;Symbol(foo)&quot;
+s2.toString(); // &quot;Symbol(bar)&quot;
+</code></pre>
+<p>如果 <code>Symbol</code> 的参数是一个对象，就会调用该对象的 <code>toString</code> 方法，将其转为字符串，然后才生成一个 <code>Symbol</code> 值。</p>
+<pre><code class="language-js">const obj = {
+  toString() {
+    return &quot;abc&quot;;
+  },
+};
+const sym = Symbol(obj);
+sym; // Symbol(abc)
+</code></pre>
+<p>注意，<code>Symbol</code> 函数的参数只是表示对当前 <code>Symbol</code> 值的描述，因此相同参数的 <code>Symbol</code> 函数的返回值是不相等的。</p>
+<pre><code class="language-js">// 没有参数的情况
+let s1 = Symbol();
+let s2 = Symbol();
+
+s1 === s2; // false
+
+// 有参数的情况
+let s1 = Symbol(&quot;foo&quot;);
+let s2 = Symbol(&quot;foo&quot;);
+
+s1 === s2; // false
+</code></pre>
+<p><code>Symbol</code> 值不能与其他类型的值进行运算，会报错。</p>
+<pre><code class="language-js">let sym = Symbol(&quot;My symbol&quot;);
+
+&quot;your symbol is &quot; + sym;
+// TypeError: can't convert symbol to string
+`your symbol is ${sym}`;
+// TypeError: can't convert symbol to string
+</code></pre>
+<p>但是，<code>Symbol</code> 值可以显式转为字符串。</p>
+<pre><code class="language-js">let sym = Symbol(&quot;My symbol&quot;);
+
+String(sym); // 'Symbol(My symbol)'
+sym.toString(); // 'Symbol(My symbol)'
+</code></pre>
+<p>另外，<code>Symbol</code> 值也可以转为布尔值，但是不能转为数值。</p>
+<pre><code class="language-js">let sym = Symbol();
+Boolean(sym); // true
+!sym; // false
+
+if (sym) {
+  // ...
+}
+
+Number(sym); // TypeError
+sym + 2; // TypeError
+</code></pre>
+<h4><code>Symbol.prototype.description</code></h4>
+<p>ES2019 提供了一个实例属性 <code>description</code>，直接返回 <code>Symbol</code> 的描述。</p>
+<pre><code class="language-js">const sym = Symbol(&quot;foo&quot;);
+
+sym.description; // &quot;foo&quot;
+</code></pre>
+<h4>作为属性名的 <code>Symbol</code></h4>
+<p>由于每一个 <code>Symbol</code> 值都是不相等的，这意味着 <code>Symbol</code> 值可以作为标识符，用于对象的属性名，就能保证不会出现同名的属性。这对于一个对象由多个模块构成的情况非常有用，<strong>能防止某一个键被不小心改写或覆盖</strong>。</p>
+<pre><code class="language-js">let mySymbol = Symbol();
+
+// 第一种写法
+let a = {};
+a[mySymbol] = &quot;Hello!&quot;;
+
+// 第二种写法
+let a = {
+  [mySymbol]: &quot;Hello!&quot;,
+};
+
+// 第三种写法
+let a = {};
+Object.defineProperty(a, mySymbol, { value: &quot;Hello!&quot; });
+
+// 以上写法都得到同样结果
+a[mySymbol]; // &quot;Hello!&quot;
+</code></pre>
+<p>注意，<code>Symbol</code> 值作为对象属性名时，不能用点运算符</p>
+<pre><code class="language-js">const mySymbol = Symbol();
+const a = {};
+
+a.mySymbol = &quot;Hello!&quot;;
+a[mySymbol]; // undefined
+a[&quot;mySymbol&quot;]; // &quot;Hello!&quot;
+</code></pre>
+<p>上面代码中，因为点运算符后面总是字符串，所以不会读取 mySymbol 作为标识名所指代的那个值，导致 a 的属性名实际上是一个字符串，而不是一个 Symbol 值。</p>
+<p>在对象的内部，使用 <code>Symbol</code> 值定义属性时，<code>Symbol</code> 值必须放在方括号之中。</p>
+<pre><code class="language-js">let s = Symbol();
+
+let obj = {
+  [s]: function (arg) { ... }
+};
+
+obj[s](123);
+</code></pre>
+<p>上面代码中，如果 s 不放在方括号中，该属性的键名就是字符串 s，而不是 s 所代表的那个 <code>Symbol</code> 值。</p>
+<p>采用增强的对象写法，上面代码的 obj 对象可以写得更简洁一些。</p>
+<pre><code class="language-js">let obj = {
+  [s](arg) { ... }
+};
+</code></pre>
+<p><code>Symbol</code> 类型还可以用于定义一组常量，保证这组常量的值都是不相等的。</p>
+<pre><code class="language-js">const log = {};
+
+log.levels = {
+  DEBUG: Symbol(&quot;debug&quot;),
+  INFO: Symbol(&quot;info&quot;),
+  WARN: Symbol(&quot;warn&quot;),
+};
+console.log(log.levels.DEBUG, &quot;debug message&quot;); // Symbol(debug) &quot;debug message&quot;
+console.log(log.levels.INFO, &quot;info message&quot;); // Symbol(info) &quot;info message&quot;
+</code></pre>
+<pre><code class="language-js">const COLOR_RED = Symbol();
+const COLOR_GREEN = Symbol();
+
+function getComplement(color) {
+  switch (color) {
+    case COLOR_RED:
+      return COLOR_GREEN;
+    case COLOR_GREEN:
+      return COLOR_RED;
+    default:
+      throw new Error(&quot;Undefined color&quot;);
+  }
+}
+</code></pre>
+<p>常量使用 <code>Symbol</code> 值最大的好处，就是<strong>其他任何值都不可能有相同的值</strong>了，因此可以保证上面的 <code>switch</code> 语句会按设计的方式工作。</p>
+<p>还有一点需要注意，<code>Symbol</code> 值作为属性名时，该属性还是公开属性，不是私有属性。</p>
+<h4>属性名的遍历</h4>
+<p><code>Symbol</code> 作为属性名，遍历对象的时候，该属性不会出现在 <code>for...in</code>、<code>for...of</code> 循环中，也不会被 <code>Object.keys()</code>、<code>Object.getOwnPropertyNames()</code>、<code>JSON.stringify()</code>返回。</p>
+<p>但是，它也不是私有属性，有一个 <code>Object.getOwnPropertySymbols()</code>方法，可以获取指定对象的所有 <code>Symbol</code> 属性名。该方法返回一个<strong>数组</strong>，成员是当前对象的所有用作属性名的 <code>Symbol</code> 值。</p>
+<pre><code class="language-js">const obj = {};
+let a = Symbol(&quot;a&quot;);
+let b = Symbol(&quot;b&quot;);
+
+obj[a] = &quot;Hello&quot;;
+obj[b] = &quot;World&quot;;
+
+const objectSymbols = Object.getOwnPropertySymbols(obj);
+
+objectSymbols;
+// [Symbol(a), Symbol(b)]
+</code></pre>
+<pre><code class="language-js">const obj = {};
+const foo = Symbol(&quot;foo&quot;);
+
+obj[foo] = &quot;bar&quot;;
+
+for (let i in obj) {
+  console.log(i); // 无输出
+}
+
+Object.getOwnPropertyNames(obj); // []
+Object.getOwnPropertySymbols(obj); // [Symbol(foo)]
+</code></pre>
+<p>另一个新的 API，<code>Reflect.ownKeys()</code>方法可以返回所有类型的键名，包括常规键名和 <code>Symbol</code> 键名。</p>
+<pre><code class="language-js">let obj = {
+  [Symbol(&quot;my_key&quot;)]: 1,
+  enum: 2,
+  nonEnum: 3,
+};
+
+Reflect.ownKeys(obj);
+//  [&quot;enum&quot;, &quot;nonEnum&quot;, Symbol(my_key)]
+</code></pre>
+<p>由于以 <code>Symbol</code> 值作为键名，不会被常规方法遍历得到。我们可以利用这个特性，为对象定义一些非私有的、但又希望只用于内部的方法。</p>
+<pre><code class="language-js">let size = Symbol(&quot;size&quot;);
+
+class Collection {
+  constructor() {
+    this[size] = 0;
+  }
+
+  add(item) {
+    this[this[size]] = item;
+    this[size]++;
+  }
+
+  static sizeOf(instance) {
+    return instance[size];
+  }
+}
+
+let x = new Collection();
+Collection.sizeOf(x); // 0
+
+x.add(&quot;foo&quot;);
+Collection.sizeOf(x); // 1
+
+Object.keys(x); // ['0']
+Object.getOwnPropertyNames(x); // ['0']
+Object.getOwnPropertySymbols(x); // [Symbol(size)]
+</code></pre>
+<p>对象 x 的 size 属性是一个 <code>Symbol</code> 值，所以 <code>Object.keys(x)</code>、<code>Object.getOwnPropertyNames(x)</code>都无法获取它。这就造成了一种非私有的内部方法的效果。</p>
+<h4><code>Symbol.for()</code>，<code>Symbol.keyFor()</code></h4>
+<p>我们希望重新使用同一个 <code>Symbol</code> 值，<code>Symbol.for()</code>方法可以做到这一点。它接受一个字符串作为参数，然后搜索有没有以该参数作为名称的 <code>Symbol</code> 值。如果有，就返回这个 <code>Symbol</code> 值，否则就新建一个以该字符串为名称的 <code>Symbol</code> 值，并将其注册到全局。</p>
+<pre><code class="language-js">let s1 = Symbol.for(&quot;foo&quot;);
+let s2 = Symbol.for(&quot;foo&quot;);
+
+s1 === s2; // true
+</code></pre>
+<p><code>Symbol.for()</code>与 <code>Symbol()</code>这两种写法，都会生成新的 <code>Symbol</code>。</p>
+<p>它们的区别是，前者<strong>会被登记在全局环境中供搜索</strong>，后者不会。<code>Symbol.for()</code>不会每次调用就返回一个新的 <code>Symbol</code> 类型的值，而是会先检查给定的 key 是否已经存在，如果不存在才会新建一个值。</p>
+<p>比如，如果你调用 <code>Symbol.for(&quot;cat&quot;)</code>30 次，每次都会返回同一个 <code>Symbol</code> 值，但是调用 <code>Symbol(&quot;cat&quot;)</code>30 次，会返回 30 个不同的 <code>Symbol</code> 值。</p>
+<p><code>Symbol.keyFor()</code>方法返回一个<strong>已登记</strong>的 <code>Symbol</code> 类型值的 key。</p>
+<pre><code class="language-js">let s1 = Symbol.for(&quot;foo&quot;);
+Symbol.keyFor(s1); // &quot;foo&quot;
+
+let s2 = Symbol(&quot;foo&quot;);
+Symbol.keyFor(s2); // undefined
+</code></pre>
+<p>注意，<code>Symbol.for()</code>为 <code>Symbol</code> 值登记的名字，是全局环境的，不管有没有在全局环境运行</p>
+<pre><code class="language-js">function foo() {
+  return Symbol.for(&quot;bar&quot;);
+}
+
+const x = foo();
+const y = Symbol.for(&quot;bar&quot;);
+console.log(x === y); // true
+</code></pre>
+<p><code>Symbol.for()</code>的这个全局登记特性，可以用在不同的 iframe 或 service worker 中取到同一个值。</p>
+<pre><code class="language-js">iframe = document.createElement(&quot;iframe&quot;);
+iframe.src = String(window.location);
+document.body.appendChild(iframe);
+
+// iframe 窗口生成的 Symbol 值，可以在主页面得到。
+iframe.contentWindow.Symbol.for(&quot;foo&quot;) === Symbol.for(&quot;foo&quot;);
+// true
+</code></pre>
+<blockquote>
+<p>原文：[# <a href="https://es6.ruanyifeng.com/">ECMAScript 6 入门</a>
+](<a href="https://es6.ruanyifeng.com/#docs/symbol">https://es6.ruanyifeng.com/#docs/symbol</a>)</p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/%E9%98%BF%E9%87%8C%E9%9D%A2%E8%AF%95-%E6%9C%89%E5%85%B3symbol%E7%9A%84%E4%B8%80%E4%BA%9B%E7%9F%A5%E8%AF%86-1-%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

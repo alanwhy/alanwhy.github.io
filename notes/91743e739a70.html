@@ -1,0 +1,472 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>如何写出优雅耐看的JavaScript代码 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>如何写出优雅耐看的JavaScript代码</h1><h4>变量</h4>
+<h6>1、变量命名</h6>
+<p>一般我们在定义变量是要使用有意义的词汇命令，要做到见面知义</p>
+<pre><code class="language-js">//bad code
+const yyyymmdstr = moment().format(&quot;YYYY/MM/DD&quot;);
+//better code
+const currentDate = moment().format(&quot;YYYY/MM/DD&quot;);
+</code></pre>
+<h6>2、可描述</h6>
+<p>通过一个变量生成了一个新变量，也需要为这个新变量命名，也就是说每个变量当你看到他第一眼你就知道他是干什么的。</p>
+<pre><code class="language-js">//bad code
+const ADDRESS = &quot;One Infinite Loop, Cupertino 95014&quot;;
+const CITY_ZIP_CODE_REGEX = /^[^,\\]+[,\\\s]+(.+?)\s*(\d{5})?$/;
+saveCityZipCode(ADDRESS.match(CITY_ZIP_CODE_REGEX)[1], ADDRESS.match(CITY_ZIP_CODE_REGEX)[2]);
+
+//better code
+const ADDRESS = &quot;One Infinite Loop, Cupertino 95014&quot;;
+const CITY_ZIP_CODE_REGEX = /^[^,\\]+[,\\\s]+(.+?)\s*(\d{5})?$/;
+const [, city, zipCode] = ADDRESS.match(CITY_ZIP_CODE_REGEX) || [];
+saveCityZipCode(city, zipCode);
+</code></pre>
+<h6>3、形参命名</h6>
+<p>在 for、forEach、map 的循环中我们在命名时要直接</p>
+<pre><code class="language-javascript">//bad code
+const locations = [&quot;Austin&quot;, &quot;New York&quot;, &quot;San Francisco&quot;];
+locations.map((l) =&gt; {
+  doStuff();
+  doSomeOtherStuff();
+  // ...
+  // ...
+  // ...
+  // 需要看其他代码才能确定 'l' 是干什么的。
+  dispatch(l);
+});
+
+//better code
+const locations = [&quot;Austin&quot;, &quot;New York&quot;, &quot;San Francisco&quot;];
+locations.forEach((location) =&gt; {
+  doStuff();
+  doSomeOtherStuff();
+  // ...
+  // ...
+  // ...
+  dispatch(location);
+});
+</code></pre>
+<h6>4、避免无意义的前缀</h6>
+<p>例如我们只创建一个对象是，没有必要再把每个对象的属性上再加上对象名</p>
+<pre><code class="language-js">//bad code
+const car = {
+  carMake: &quot;Honda&quot;,
+  carModel: &quot;Accord&quot;,
+  carColor: &quot;Blue&quot;,
+};
+
+function paintCar(car) {
+  car.carColor = &quot;Red&quot;;
+}
+
+//better code
+const car = {
+  make: &quot;Honda&quot;,
+  model: &quot;Accord&quot;,
+  color: &quot;Blue&quot;,
+};
+
+function paintCar(car) {
+  car.color = &quot;Red&quot;;
+}
+</code></pre>
+<h6>5、默认值</h6>
+<pre><code class="language-js">//bad code
+function createMicrobrewery(name) {
+  const breweryName = name || &quot;Hipster Brew Co.&quot;;
+  // ...
+}
+
+//better code
+function createMicrobrewery(name = &quot;Hipster Brew Co.&quot;) {
+  // ...
+}
+</code></pre>
+<h4>函数</h4>
+<h6>1、参数</h6>
+<p>一般参数多的话要使用 ES6 的解构传参的方式</p>
+<pre><code class="language-js">//bad code
+function createMenu(title, body, buttonText, cancellable) {
+  // ...
+}
+
+//better code
+function createMenu({ title, body, buttonText, cancellable }) {
+  // ...
+}
+
+//better code
+createMenu({
+  title: &quot;Foo&quot;,
+  body: &quot;Bar&quot;,
+  buttonText: &quot;Baz&quot;,
+  cancellable: true,
+});
+</code></pre>
+<h6>2、单一化处理</h6>
+<p>一个方法里面最好只做一件事，不要过多的处理，这样代码的可读性非常高</p>
+<pre><code class="language-javascript">//bad code
+function emailClients(clients) {
+  clients.forEach((client) =&gt; {
+    const clientRecord = database.lookup(client);
+    if (clientRecord.isActive()) {
+      email(client);
+    }
+  });
+}
+
+//better code
+function emailActiveClients(clients) {
+  clients.filter(isActiveClient).forEach(email);
+}
+function isActiveClient(client) {
+  const clientRecord = database.lookup(client);
+  return clientRecord.isActive();
+}
+</code></pre>
+<h6>3、对象设置默认属性</h6>
+<pre><code class="language-js">//bad code
+const menuConfig = {
+  title: null,
+  body: &quot;Bar&quot;,
+  buttonText: null,
+  cancellable: true,
+};
+function createMenu(config) {
+  config.title = config.title || &quot;Foo&quot;;
+  config.body = config.body || &quot;Bar&quot;;
+  config.buttonText = config.buttonText || &quot;Baz&quot;;
+  config.cancellable = config.cancellable !== undefined ? config.cancellable : true;
+}
+createMenu(menuConfig);
+
+//better code
+const menuConfig = {
+  title: &quot;Order&quot;,
+  // 'body' key 缺失
+  buttonText: &quot;Send&quot;,
+  cancellable: true,
+};
+
+function createMenu(config) {
+  config = Object.assign(
+    {
+      title: &quot;Foo&quot;,
+      body: &quot;Bar&quot;,
+      buttonText: &quot;Baz&quot;,
+      cancellable: true,
+    },
+    config
+  );
+
+  // config 就变成了: {title: &quot;Order&quot;, body: &quot;Bar&quot;, buttonText: &quot;Send&quot;, cancellable: true}
+  // ...
+}
+
+createMenu(menuConfig);
+</code></pre>
+<h6>4、避免副作用</h6>
+<p>函数接收一个值返回一个新值，除此之外的行为我们都称之为副作用，比如修改全局变量、对文件进行 IO 操作等。
+当函数确实需要副作用时，比如对文件进行 IO 操作时，请不要用多个函数/类进行文件操作，有且仅用一个函数/类来处理。也就是说副作用需要在唯一的地方处理。
+副作用的三大天坑：随意修改可变数据类型、随意分享没有数据结构的状态、没有在统一地方处理副作用。</p>
+<pre><code class="language-js">//bad code
+// 全局变量被一个函数引用
+// 现在这个变量从字符串变成了数组，如果有其他的函数引用，会发生无法预见的错误。
+var name = &quot;Ryan McDermott&quot;;
+function splitIntoFirstAndLastName() {
+  name = name.split(&quot; &quot;);
+}
+splitIntoFirstAndLastName();
+console.log(name); // ['Ryan', 'McDermott'];
+
+//better code
+var name = &quot;Ryan McDermott&quot;;
+var newName = splitIntoFirstAndLastName(name);
+
+function splitIntoFirstAndLastName(name) {
+  return name.split(&quot; &quot;);
+}
+
+console.log(name); // 'Ryan McDermott';
+console.log(newName); // ['Ryan', 'McDermott'];
+</code></pre>
+<p>在 JavaScript 中，基本类型通过赋值传递，对象和数组通过引用传递。以引用传递为例：</p>
+<p>假如我们写一个购物车，通过 addItemToCart()方法添加商品到购物车，修改 购物车数组。此时调用 purchase()方法购买，由于引用传递，获取的 购物车数组正好是最新的数据。</p>
+<p>看起来没问题对不对？</p>
+<p>如果当用户点击购买时，网络出现故障， purchase()方法一直在重复调用，与此同时用户又添加了新的商品，这时网络又恢复了。那么 purchase()方法获取到 购物车数组就是错误的。</p>
+<p>为了避免这种问题，我们需要在每次新增商品时，克隆 购物车数组并返回新的数组。</p>
+<pre><code class="language-js">//bad code
+const addItemToCart = (cart, item) =&gt; {
+  cart.push({ item, date: Date.now() });
+};
+
+//better code
+const addItemToCart = (cart, item) =&gt; {
+  return [...cart, { item, date: Date.now() }];
+};
+</code></pre>
+<h6>5、全局方法</h6>
+<p>在 JavaScript 中，永远不要污染全局，会在生产环境中产生难以预料的 bug。举个例子，比如你在 <code>Array.prototype</code>上新增一个 <code>diff</code>方法来判断两个数组的不同。而你同事也打算做类似的事情，不过他的 <code>diff</code>方法是用来判断两个数组首位元素的不同。很明显你们方法会产生冲突，遇到这类问题我们可以用 ES2015/ES6 的语法来对 <code>Array</code>进行扩展。</p>
+<pre><code class="language-js">//bad code
+Array.prototype.diff = function diff(comparisonArray) {
+  const hash = new Set(comparisonArray);
+  return this.filter((elem) =&gt; !hash.has(elem));
+};
+
+//better code
+class SuperArray extends Array {
+  diff(comparisonArray) {
+    const hash = new Set(comparisonArray);
+    return this.filter((elem) =&gt; !hash.has(elem));
+  }
+}
+</code></pre>
+<h6>6、避免类型检查</h6>
+<p>JavaScript 是无类型的，意味着你可以传任意类型参数，这种自由度很容易让人困扰，不自觉的就会去检查类型。仔细想想是你真的需要检查类型还是你的 API 设计有问题？</p>
+<pre><code class="language-js">//bad code
+function travelToTexas(vehicle) {
+  if (vehicle instanceof Bicycle) {
+    vehicle.pedal(this.currentLocation, new Location(&quot;texas&quot;));
+  } else if (vehicle instanceof Car) {
+    vehicle.drive(this.currentLocation, new Location(&quot;texas&quot;));
+  }
+}
+
+//better code
+function travelToTexas(vehicle) {
+  vehicle.move(this.currentLocation, new Location(&quot;texas&quot;));
+}
+</code></pre>
+<p>如果你需要做静态类型检查，比如字符串、整数等，推荐使用 TypeScript，不然你的代码会变得又臭又长。</p>
+<pre><code class="language-javascript">//bad code
+function combine(val1, val2) {
+  if (
+    (typeof val1 === &quot;number&quot; &amp;&amp; typeof val2 === &quot;number&quot;) ||
+    (typeof val1 === &quot;string&quot; &amp;&amp; typeof val2 === &quot;string&quot;)
+  ) {
+    return val1 + val2;
+  }
+
+  throw new Error(&quot;Must be of type String or Number&quot;);
+}
+
+//better code
+function combine(val1, val2) {
+  return val1 + val2;
+}
+</code></pre>
+<h4>复杂条件判断</h4>
+<h6>1、if/else</h6>
+<pre><code class="language-js">/**
+ * 按钮点击事件
+ * @param {number} status 活动状态：1 开团进行中 2 开团失败 3 商品售罄 4 开团成功 5 系统取消
+ */
+const onButtonClick = (status) =&gt; {
+  if (status == 1) {
+    sendLog(&quot;processing&quot;);
+    jumpTo(&quot;IndexPage&quot;);
+  } else if (status == 2) {
+    sendLog(&quot;fail&quot;);
+    jumpTo(&quot;FailPage&quot;);
+  } else if (status == 3) {
+    sendLog(&quot;fail&quot;);
+    jumpTo(&quot;FailPage&quot;);
+  } else if (status == 4) {
+    sendLog(&quot;success&quot;);
+    jumpTo(&quot;SuccessPage&quot;);
+  } else if (status == 5) {
+    sendLog(&quot;cancel&quot;);
+    jumpTo(&quot;CancelPage&quot;);
+  } else {
+    sendLog(&quot;other&quot;);
+    jumpTo(&quot;Index&quot;);
+  }
+};
+</code></pre>
+<p>从上面我们可以看到的是通过不同的状态来做不同的事情，代码看起来非常不好看，大家可以很轻易的提出这段代码的改写方案，switch 出场</p>
+<h6>2、switch/case</h6>
+<pre><code class="language-js">/**
+ * 按钮点击事件
+ * @param {number} status 活动状态：1 开团进行中 2 开团失败 3 商品售罄 4 开团成功 5 系统取消
+ */
+const onButtonClick = (status) =&gt; {
+  switch (status) {
+    case 1:
+      sendLog(&quot;processing&quot;);
+      jumpTo(&quot;IndexPage&quot;);
+      break;
+    case 2:
+    case 3:
+      sendLog(&quot;fail&quot;);
+      jumpTo(&quot;FailPage&quot;);
+      break;
+    case 4:
+      sendLog(&quot;success&quot;);
+      jumpTo(&quot;SuccessPage&quot;);
+      break;
+    case 5:
+      sendLog(&quot;cancel&quot;);
+      jumpTo(&quot;CancelPage&quot;);
+      break;
+    default:
+      sendLog(&quot;other&quot;);
+      jumpTo(&quot;Index&quot;);
+      break;
+  }
+};
+</code></pre>
+<p>这样看起来比 if/else 清晰多了，细心的同学也发现了小技巧，case 2 和 case 3 逻辑一样的时候，可以省去执行语句和 break，则 case 2 的情况自动执行 case 3 的逻辑</p>
+<h6>3、存放到 Object</h6>
+<p>将判断条件作为对象的属性名，将处理逻辑作为对象的属性值，在按钮点击的时候，通过对象属性查找的方式来进行逻辑判断，这种写法特别适合一元条件判断的情况。</p>
+<pre><code class="language-js">const actions = {
+  1: [&quot;processing&quot;, &quot;IndexPage&quot;],
+  2: [&quot;fail&quot;, &quot;FailPage&quot;],
+  3: [&quot;fail&quot;, &quot;FailPage&quot;],
+  4: [&quot;success&quot;, &quot;SuccessPage&quot;],
+  5: [&quot;cancel&quot;, &quot;CancelPage&quot;],
+  default: [&quot;other&quot;, &quot;Index&quot;],
+};
+/**
+ * 按钮点击事件
+ * @param {number} status 活动状态：1开团进行中 2开团失败 3 商品售罄 4 开团成功 5 系统取消
+ */
+const onButtonClick = (status) =&gt; {
+  let action = actions[status] || actions[&quot;default&quot;],
+    logName = action[0],
+    pageName = action[1];
+  sendLog(logName);
+  jumpTo(pageName);
+};
+</code></pre>
+<h6>4、存放到 Map</h6>
+<pre><code class="language-js">const actions = new Map([
+  [1, [&quot;processing&quot;, &quot;IndexPage&quot;]],
+  [2, [&quot;fail&quot;, &quot;FailPage&quot;]],
+  [3, [&quot;fail&quot;, &quot;FailPage&quot;]],
+  [4, [&quot;success&quot;, &quot;SuccessPage&quot;]],
+  [5, [&quot;cancel&quot;, &quot;CancelPage&quot;]],
+  [&quot;default&quot;, [&quot;other&quot;, &quot;Index&quot;]],
+]);
+/**
+ * 按钮点击事件
+ * @param {number} status 活动状态：1 开团进行中 2 开团失败 3 商品售罄 4 开团成功 5 系统取消
+ */
+const onButtonClick = (status) =&gt; {
+  let action = actions.get(status) || actions.get(&quot;default&quot;);
+  sendLog(action[0]);
+  jumpTo(action[1]);
+};
+</code></pre>
+<p>这样写用到了 es6 里的 Map 对象，是不是更爽了？Map 对象和 Object 对象有什么区别呢？</p>
+<ul>
+<li>一个对象通常都有自己的原型，所以一个对象总有一个&quot;prototype&quot;键。</li>
+<li>一个对象的键只能是字符串或者 Symbols，但一个 Map 的键可以是任意值。</li>
+<li>你可以通过 size 属性很容易地得到一个 Map 的键值对个数，而对象的键值对个数只能手动确认。 ###代码风格 #####常量大写</li>
+</ul>
+<pre><code class="language-js">//bad code
+const DAYS_IN_WEEK = 7;
+const daysInMonth = 30;
+
+const songs = [&quot;Back In Black&quot;, &quot;Stairway to Heaven&quot;, &quot;Hey Jude&quot;];
+const Artists = [&quot;ACDC&quot;, &quot;Led Zeppelin&quot;, &quot;The Beatles&quot;];
+
+function eraseDatabase() {}
+function restore_database() {}
+
+class animal {}
+class Alpaca {}
+
+//better code
+const DAYS_IN_WEEK = 7;
+const DAYS_IN_MONTH = 30;
+
+const SONGS = [&quot;Back In Black&quot;, &quot;Stairway to Heaven&quot;, &quot;Hey Jude&quot;];
+const ARTISTS = [&quot;ACDC&quot;, &quot;Led Zeppelin&quot;, &quot;The Beatles&quot;];
+
+function eraseDatabase() {}
+function restoreDatabase() {}
+
+class Animal {}
+class Alpaca {}
+</code></pre>
+<h6>先声明后调用</h6>
+<pre><code class="language-js">//bad code
+class PerformanceReview {
+  constructor(employee) {
+    this.employee = employee;
+  }
+
+  lookupPeers() {
+    return db.lookup(this.employee, &quot;peers&quot;);
+  }
+
+  lookupManager() {
+    return db.lookup(this.employee, &quot;manager&quot;);
+  }
+
+  getPeerReviews() {
+    const peers = this.lookupPeers();
+    // ...
+  }
+
+  perfReview() {
+    this.getPeerReviews();
+    this.getManagerReview();
+    this.getSelfReview();
+  }
+
+  getManagerReview() {
+    const manager = this.lookupManager();
+  }
+
+  getSelfReview() {
+    // ...
+  }
+}
+
+const review = new PerformanceReview(employee);
+review.perfReview();
+
+//better code
+class PerformanceReview {
+  constructor(employee) {
+    this.employee = employee;
+  }
+
+  perfReview() {
+    this.getPeerReviews();
+    this.getManagerReview();
+    this.getSelfReview();
+  }
+
+  getPeerReviews() {
+    const peers = this.lookupPeers();
+    // ...
+  }
+
+  lookupPeers() {
+    return db.lookup(this.employee, &quot;peers&quot;);
+  }
+
+  getManagerReview() {
+    const manager = this.lookupManager();
+  }
+
+  lookupManager() {
+    return db.lookup(this.employee, &quot;manager&quot;);
+  }
+
+  getSelfReview() {
+    // ...
+  }
+}
+
+const review = new PerformanceReview(employee);
+review.perfReview();
+</code></pre>
+<blockquote>
+<p>原文链接：# <a href="https://segmentfault.com/a/1190000020444918">如何写出优雅耐看的 JavaScript 代码</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/%E5%A6%82%E4%BD%95%E5%86%99%E5%87%BA%E4%BC%98%E9%9B%85%E8%80%90%E7%9C%8B%E7%9A%84JavaScript%E4%BB%A3%E7%A0%81.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

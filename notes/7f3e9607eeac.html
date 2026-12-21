@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Git 解决 would clobber existing tag 问题 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Git</div><h1>Git 解决 would clobber existing tag 问题</h1><h3>问题</h3>
+<pre><code class="language-shell">&gt; git pull --tags origin master
+From https://github.com/MY/REPO
+* branch            master     -&gt; FETCH_HEAD
+! [rejected]        latest     -&gt; latest  (would clobber existing tag)
+9428765..935da94  master     -&gt; origin/master
+</code></pre>
+<h3>原因</h3>
+<p>我删了原有的一个 tag，然后重新创建了一个相同名字的。</p>
+<h3>解决方式</h3>
+<pre><code class="language-shell"># 强制刷新一下本地的tags
+$ git fetch --tags -f
+</code></pre>
+<p>原文： <a href="http://kerwenzhang.github.io/git/2020/09/25/Git-Tag-Force-Update/">Git 解决 would clobber existing tag 问题</a></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/git/2022-05-30-Git-%E8%A7%A3%E5%86%B3-would-clobber-existing-tag-%E9%97%AE%E9%A2%98.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

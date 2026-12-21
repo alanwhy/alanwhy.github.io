@@ -1,0 +1,54 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q42 实现一个 sleep 函数 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q42 实现一个 sleep 函数</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/63">实现一个 sleep 函数，比如 sleep(1000) 意味着等待 1000 毫秒，可从 Promise、Generator、Async/Await 等角度实现</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<pre><code class="language-js">// Promise
+const sleep = (time) =&gt; {
+  return new Promise((resolve) =&gt; setTimeout(resolve, time));
+};
+
+sleep(1000).then(() =&gt; {
+  // do something
+});
+
+async function sleepAsync() {
+  console.log(&quot;fuck the code&quot;);
+  await sleep(1000);
+  console.log(&quot;fuck the code again&quot;);
+}
+
+sleepAsync();
+</code></pre>
+<pre><code class="language-js">// Generator
+function* sleepGenerator(time) {
+  yield new Promise(function (resolve, reject) {
+    setTimeout(resolve, time);
+  });
+}
+sleepGenerator(1000)
+  .next()
+  .value.then(() =&gt; {
+    console.log(1);
+  });
+</code></pre>
+<pre><code class="language-js">// ES5
+function sleep(callback, time) {
+  if (typeof callback === &quot;function&quot;) setTimeout(callback, time);
+}
+
+function output() {
+  console.log(1);
+}
+sleep(output, 1000);
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q42-%E5%AE%9E%E7%8E%B0%E4%B8%80%E4%B8%AA-sleep-%E5%87%BD%E6%95%B0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

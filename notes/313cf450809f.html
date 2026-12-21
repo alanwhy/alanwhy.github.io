@@ -1,0 +1,25 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q51 Vue 的响应式原理中 Object defineProperty 有什么缺陷 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q51 Vue 的响应式原理中 Object defineProperty 有什么缺陷</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/90">Vue 的响应式原理中 Object.defineProperty 有什么缺陷？</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<p>另外一个问题：为什么在 Vue3.0 采用了 Proxy，抛弃了 Object.defineProperty？</p>
+<ol>
+<li><code>Object.defineProperty</code> 无法监控到数组下标的变化，导致通过数组下标添加元素，不能实时响应；</li>
+<li><code>Object.defineProperty</code> 只能劫持对象的属性，从而需要对每个对象，每个属性进行遍历，如果，属性值是对象，还需要深度遍历。<code>Proxy</code> 可以劫持整个对象，并返回一个新的对象。</li>
+<li><code>Proxy</code> 不仅可以代理对象，还可以代理数组。还可以代理动态增加的属性。</li>
+</ol>
+<h5>补充回答</h5>
+<p><code>Object.defineProperty</code> 本身有一定的监控到数组下标变化的能力，但是在 Vue 中，从性能/体验的性价比考虑，尤大大就弃用了这个特性。</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-57ee51e027b66a0b.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="q51-1.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>图源：<a href="https://segmentfault.com/a/1190000015783546">记一次思否问答的问题思考：Vue 为什么不能检测数组变动</a></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q51-Vue-%E7%9A%84%E5%93%8D%E5%BA%94%E5%BC%8F%E5%8E%9F%E7%90%86%E4%B8%AD-Object-defineProperty-%E6%9C%89%E4%BB%80%E4%B9%88%E7%BC%BA%E9%99%B7.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

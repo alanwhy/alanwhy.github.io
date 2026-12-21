@@ -1,0 +1,300 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vue的一些开发技巧 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>Vue的一些开发技巧</h1><h4>1.require.context() 1.场景:如页面需要导入多个组件,原始写法</h4>
+<pre><code class="language-js">import titleCom from &quot;@/components/home/titleCom&quot;;
+import bannerCom from &quot;@/components/home/bannerCom&quot;;
+import cellCom from &quot;@/components/home/cellCom&quot;;
+components: {
+  titleCom, bannerCom, cellCom;
+}
+</code></pre>
+<p>2.这样就写了大量重复的代码,利用 require.context 可以写成</p>
+<pre><code class="language-js">const path = require(&quot;path&quot;);
+const files = require.context(&quot;@/components/home&quot;, false, /\.vue$/);
+const modules = {};
+files.keys().forEach((key) =&gt; {
+  const name = path.basename(key, &quot;.vue&quot;);
+  modules[name] = files(key).default || files(key);
+});
+components: modules;
+</code></pre>
+<p>3.API 方法</p>
+<blockquote>
+<p>实际上是 webpack 的方法,vue 工程一般基于 webpack,所以可以使用
+<code>require.context(directory,useSubdirectories,regExp)</code>
+接收三个参数:
+<code>directory</code>：说明需要检索的目录
+<code>useSubdirectories</code>：是否检索子目录
+<code>regExp</code>: 匹配文件的正则表达式,一般是文件名</p>
+</blockquote>
+<h4>4.render 函数 1.场景:有些代码在 template 里面写会重复很多,所以这个时候 render 函数就有作用啦</h4>
+<pre><code class="language-html">// 初级
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;div v-if=&quot;level === 1&quot;&gt; &lt;slot&gt;&lt;/slot&gt; &lt;/div&gt;
+    &lt;p v-else-if=&quot;level === 2&quot;&gt; &lt;slot&gt;&lt;/slot&gt; &lt;/p&gt;
+    &lt;h1 v-else-if=&quot;level === 3&quot;&gt; &lt;slot&gt;&lt;/slot&gt; &lt;/h1&gt;
+    &lt;h2 v-else-if=&quot;level === 4&quot;&gt; &lt;slot&gt;&lt;/slot&gt; &lt;/h2&gt;
+    &lt;strong v-else-if=&quot;level === 5&quot;&gt; &lt;slot&gt;&lt;/slot&gt; &lt;/stong&gt;
+    &lt;textarea v-else-if=&quot;level === 6&quot;&gt; &lt;slot&gt;&lt;/slot&gt; &lt;/textarea&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+<pre><code class="language-html">// 优化版,利用 render 函数减小了代码重复率
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;child :level=&quot;level&quot;&gt;Hello world!&lt;/child&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;script type=&quot;text/javascript&quot;&gt;
+  import Vue from &quot;vue&quot;;
+  Vue.component(&quot;child&quot;, {
+    render(h) {
+      const tag = [&quot;div&quot;, &quot;p&quot;, &quot;strong&quot;, &quot;h1&quot;, &quot;h2&quot;, &quot;textarea&quot;][this.level - 1];
+      return h(tag, this.$slots.default);
+    },
+    props: {
+      level: { type: Number, required: true },
+    },
+  });
+  export default {
+    name: &quot;hehe&quot;,
+    data() {
+      return { level: 3 };
+    },
+  };
+&lt;/script&gt;
+</code></pre>
+<p>2.render 和 template 的对比
+前者适合复杂逻辑,后者适合逻辑简单;
+后者属于声明是渲染，前者属于自定 Render 函数;
+前者的性能较高，后者性能较低。</p>
+<h4>5.异步组件</h4>
+<p>场景:项目过大就会导致加载缓慢,所以异步组件实现按需加载就是必须要做的事啦 1.异步注册组件</p>
+<pre><code class="language-javascript">// 工厂函数执行 resolve 回调
+Vue.component(&quot;async-webpack-example&quot;, function (resolve) {
+  // 这个特殊的 `require` 语法将会告诉 webpack
+  // 自动将你的构建代码切割成多个包, 这些包
+  // 会通过 Ajax 请求加载
+  require([&quot;./my-async-component&quot;], resolve);
+});
+
+// 工厂函数返回 Promise
+Vue.component(
+  &quot;async-webpack-example&quot;,
+  // 这个 `import` 函数会返回一个 `Promise` 对象。
+  () =&gt; import(&quot;./my-async-component&quot;)
+);
+
+// 工厂函数返回一个配置化组件对象
+const AsyncComponent = () =&gt; ({
+  // 需要加载的组件 (应该是一个 `Promise` 对象)
+  component: import(&quot;./MyComponent.vue&quot;),
+  // 异步组件加载时使用的组件
+  loading: LoadingComponent,
+  // 加载失败时使用的组件
+  error: ErrorComponent,
+  // 展示加载时组件的延时时间。默认值是 200 (毫秒)
+  delay: 200,
+  // 如果提供了超时时间且组件加载也超时了，
+  // 则使用加载失败时使用的组件。默认值是：`Infinity`
+  timeout: 3000,
+});
+</code></pre>
+<p>异步组件的渲染本质上其实就是执行 2 次或者 2 次以上的渲染, 先把当前组件渲染为注释节点, 当组件加载成功后, 通过 forceRender 执行重新渲染。或者是渲染为注释节点, 然后再渲染为 loading 节点, 在渲染为请求完成的组件</p>
+<p>2.路由的按需加载</p>
+<pre><code class="language-js">webpack&lt; 2.4 时
+{
+  path:'/',
+  name:'home',
+  components:resolve=&gt;require(['@/components/home'],resolve)
+}
+
+webpack&gt; 2.4 时
+{
+  path:'/',
+  name:'home',
+  components:()=&gt;import('@/components/home')
+}
+</code></pre>
+<p>import()方法由 es6 提出，import()方法是动态加载，返回一个 Promise 对象，then 方法的参数是加载到的模块。类似于 Node.js 的 require 方法，主要 import()方法是异步加载的。</p>
+<h4>6.动态组件</h4>
+<p>场景:做一个 tab 切换时就会涉及到组件动态加载</p>
+<pre><code class="language-html">&lt;component v-bind:is=&quot;currentTabComponent&quot;&gt;&lt;/component&gt;
+</code></pre>
+<p>但是这样每次组件都会重新加载,会消耗大量性能,所以&lt;keep-alive&gt; 就起到了作用</p>
+<pre><code class="language-html">&lt;keep-alive&gt;
+  &lt;component v-bind:is=&quot;currentTabComponent&quot;&gt;&lt;/component&gt;
+&lt;/keep-alive&gt;
+</code></pre>
+<p>这样切换效果没有动画效果,这个也不用着急,可以利用内置的&lt;transition&gt;</p>
+<pre><code class="language-html">&lt;transition&gt;
+  &lt;keep-alive&gt;
+    &lt;component v-bind:is=&quot;currentTabComponent&quot;&gt;&lt;/component&gt;
+  &lt;/keep-alive&gt;
+&lt;/transition&gt;
+</code></pre>
+<h4>9.components 和 Vue.component</h4>
+<pre><code class="language-js">// components:局部注册组件
+export default {
+  components: { home },
+};
+
+// Vue.component:全局注册组件
+Vue.component(&quot;home&quot;, home);
+</code></pre>
+<h4>11.mixins</h4>
+<p>场景:有些组件有些重复的 js 逻辑,如校验手机验证码,解析时间等,mixins 就可以实现这种混入</p>
+<pre><code class="language-js">const mixin = {
+  created() {
+    this.dealTime();
+  },
+  methods: {
+    dealTime() {
+      console.log(&quot;这是mixin的dealTime里面的方法&quot;);
+    },
+  },
+};
+
+export default {
+  mixins: [mixin],
+};
+</code></pre>
+<h4>16.Vue.directive</h4>
+<p>场景:官方给我们提供了很多指令,但是我们如果想将文字变成指定的颜色定义成指令使用,这个时候就需要用到 Vue.directive</p>
+<pre><code class="language-javascript">// 全局定义
+Vue.directive(&quot;change-color&quot;,function(el,binding,vnode){
+  el.style[&quot;color&quot;]= binding.value;
+})
+
+// 使用
+&lt;template&gt;
+&lt;div v-change-color=“color”&gt;{{message}}&lt;/div&gt;
+&lt;/template&gt;
+&lt;script&gt;
+  export default{
+    data(){
+      return{
+        color:'green'
+      }
+    }
+  }
+&lt;/script&gt;
+</code></pre>
+<h4>22.Vue.config.performance</h4>
+<p>场景:监听性能</p>
+<pre><code class="language-js">Vue.config.performance = true;
+</code></pre>
+<p>只适用于开发模式和支持 performance.mark API 的浏览器上</p>
+<h4>27.v-once</h4>
+<p>场景:有些 template 中的静态 dom 没有改变,这时就只需要渲染一次,可以降低性能开销</p>
+<pre><code class="language-html">&lt;span v-once&gt; 这时只需要加载一次的标签&lt;/span&gt;
+</code></pre>
+<h4>30.5 Vue.$router</h4>
+<pre><code class="language-js">this.$router.push():跳转到不同的url，但这个方法回向history栈添加一个记录，点击后退会返回到上一个页面
+this.$router.replace():不会有记录
+this.$router.go(n):n可为正数可为负数。正数返回上一个页面,类似 window.history.go(n)
+</code></pre>
+<h4>33.2 transformToRequire</h4>
+<p>场景:以前在写 Vue 的时候经常会写到这样的代码：把图片提前 require 传给一个变量再传给组件</p>
+<pre><code class="language-html">// page 代码
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;avatar :img-src=&quot;imgSrc&quot;&gt;&lt;/avatar&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+&lt;script&gt;
+  export default {
+    created() {
+      this.imgSrc = require(&quot;./assets/default-avatar.png&quot;);
+    },
+  };
+&lt;/script&gt;
+</code></pre>
+<p>现在:通过配置 transformToRequire 后，就可以直接配置，这样 vue-loader 会把对应的属性自动 require 之后传给组件</p>
+<pre><code class="language-javascript">// vue-cli 2.x在vue-loader.conf.js 默认配置是
+transformToRequire: {
+    video: ['src', 'poster'],
+    source: 'src',
+    img: 'src',
+    image: 'xlink:href'
+}
+
+// 配置文件,如果是vue-cli2.x 在vue-loader.conf.js里面修改
+  avatar: ['default-src']
+
+// vue-cli 3.x 在vue.config.js
+// vue-cli 3.x 将transformToRequire属性换为了transformAssetUrls
+module.exports = {
+  pages,
+  chainWebpack: config =&gt; {
+    config
+      .module
+        .rule('vue')
+        .use('vue-loader')
+        .loader('vue-loader')
+        .tap(options =&gt; {
+          options.transformAssetUrls = {
+            avatar: 'img-src',
+          }
+        return options;
+      });
+  }
+}
+
+// page 代码可以简化为
+&lt;template&gt;
+  &lt;div&gt;
+    &lt;avatar img-src=&quot;./assets/default-avatar.png&quot;&gt;&lt;/avatar&gt;
+  &lt;/div&gt;
+&lt;/template&gt;
+</code></pre>
+<h4>34.为路径设置别名 1.场景:在开发过程中，我们经常需要引入各种文件，如图片、CSS、JS 等，为了避免写很长的相对路径（../），我们可以为不同的目录配置一个别名</h4>
+<p>2.vue-cli 2.x 配置</p>
+<pre><code class="language-js">// 在 webpack.base.config.js中的 resolve 配置项，在其 alias 中增加别名
+resolve: {
+    extensions: ['.js', '.vue', '.json'],
+    alias: {
+      'vue$': 'vue/dist/vue.esm.js',
+      '@': resolve('src'),
+    }
+  },
+</code></pre>
+<p>3.vue-cli 3.x 配置</p>
+<pre><code class="language-js">// 在根目录下创建vue.config.js
+var path = require(&quot;path&quot;);
+function resolve(dir) {
+  console.log(__dirname);
+  return path.join(__dirname, dir);
+}
+module.exports = {
+  chainWebpack: (config) =&gt; {
+    config.resolve.alias.set(key, value); // key,value自行定义，比如.set('@@', resolve('src/components'))
+  },
+};
+</code></pre>
+<h4>35.img 加载失败</h4>
+<p>场景:有些时候后台返回图片地址不一定能打开,所以这个时候应该加一张默认图片</p>
+<pre><code class="language-html">// page 代码
+&lt;img :src=&quot;imgUrl&quot; @error=&quot;handleError&quot; alt=&quot;&quot; /&gt;
+&lt;script&gt;
+  export default {
+    data() {
+      return {
+        imgUrl: &quot;&quot;,
+      };
+    },
+    methods: {
+      handleError(e) {
+        e.target.src = reqiure(&quot;图片路径&quot;); //当然如果项目配置了transformToRequire,参考上面 27.2
+      },
+    },
+  };
+&lt;/script&gt;
+</code></pre>
+<blockquote>
+<p>原文链接：# <a href="https://segmentfault.com/a/1190000020620972">Vue 开发必须知道的 36 个技巧【近 1W 字】</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/Vue%E7%9A%84%E4%B8%80%E4%BA%9B%E5%BC%80%E5%8F%91%E6%8A%80%E5%B7%A7.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

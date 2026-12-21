@@ -1,0 +1,102 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q90 实现模糊搜索结果的关键词高亮显示 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q90 实现模糊搜索结果的关键词高亮显示</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/140">实现模糊搜索结果的关键词高亮显示</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-a93b7938b6131a30.jpg?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="q90-1.jpg" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>考虑节流、缓存。其实还可以上列表 diff+定时清理缓存</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;UTF-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1.0&quot; /&gt;
+    &lt;meta http-equiv=&quot;X-UA-Compatible&quot; content=&quot;ie=edge&quot; /&gt;
+    &lt;title&gt;auto complete&lt;/title&gt;
+    &lt;style&gt;
+      bdi {
+        color: rgb(0, 136, 255);
+      }
+
+      li {
+        list-style: none;
+      }
+    &lt;/style&gt;
+  &lt;/head&gt;
+  &lt;body&gt;
+    &lt;input class=&quot;inp&quot; type=&quot;text&quot; /&gt;
+    &lt;section&gt;
+      &lt;ul class=&quot;container&quot;&gt;&lt;/ul&gt;
+    &lt;/section&gt;
+  &lt;/body&gt;
+  &lt;script&gt;
+    function debounce(fn, timeout = 300) {
+      let t;
+      return (...args) =&gt; {
+        if (t) {
+          clearTimeout(t);
+        }
+        t = setTimeout(() =&gt; {
+          fn.apply(fn, args);
+        }, timeout);
+      };
+    }
+
+    function memorize(fn) {
+      const cache = new Map();
+      return (name) =&gt; {
+        if (!name) {
+          container.innerHTML = &quot;&quot;;
+          return;
+        }
+        if (cache.get(name)) {
+          container.innerHTML = cache.get(name);
+          return;
+        }
+        const res = fn.call(fn, name).join(&quot;&quot;);
+        cache.set(name, res);
+        container.innerHTML = res;
+      };
+    }
+
+    function handleInput(value) {
+      const reg = new RegExp(`\(${value}\)`);
+      const search = data.reduce((res, cur) =&gt; {
+        if (reg.test(cur)) {
+          const match = RegExp.$1;
+          res.push(`&lt;li&gt;${cur.replace(match, &quot;&lt;bdi&gt;$&amp;&lt;/bdi&gt;&quot;)}&lt;/li&gt;`);
+        }
+        return res;
+      }, []);
+      return search;
+    }
+
+    const data = [
+      &quot;上海野生动物园&quot;,
+      &quot;上饶野生动物园&quot;,
+      &quot;北京巷子&quot;,
+      &quot;上海中心&quot;,
+      &quot;上海黄埔江&quot;,
+      &quot;迪士尼上海&quot;,
+      &quot;陆家嘴上海中心&quot;,
+    ];
+    const container = document.querySelector(&quot;.container&quot;);
+    const memorizeInput = memorize(handleInput);
+    document.querySelector(&quot;.inp&quot;).addEventListener(
+      &quot;input&quot;,
+      debounce((e) =&gt; {
+        memorizeInput(e.target.value);
+      })
+    );
+  &lt;/script&gt;
+&lt;/html&gt;
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q90-%E5%AE%9E%E7%8E%B0%E6%A8%A1%E7%B3%8A%E6%90%9C%E7%B4%A2%E7%BB%93%E6%9E%9C%E7%9A%84%E5%85%B3%E9%94%AE%E8%AF%8D%E9%AB%98%E4%BA%AE%E6%98%BE%E7%A4%BA.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

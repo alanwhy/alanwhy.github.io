@@ -1,0 +1,113 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JS实现字符串 图片 excel下载 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>JS实现字符串 图片 excel下载</h1><h4>前端下载：&lt;a&gt;标签的 download 属性</h4>
+<p>此属性指示浏览器下载 URL 而不是导航到它，因此将提示用户将其保存为本地文件。如果属性有一个值，那么它将作为下载的文件名使用。此属性对允许的值没有限制，但是/和\会被转换为下划线。</p>
+<ul>
+<li>此属性仅适用于同源 URLs。</li>
+<li>尽管 HTTP URL 需要位于同一源中，但是可以使用 blob: URLs 和 data: URLs ，以方便用户下载 JavaScript 方式生成的内容（例如使用在线绘图的 Web 应用创建的照片）。</li>
+</ul>
+<h4>生成并下载字符串文件</h4>
+<h6>Blob 数据</h6>
+<p>Blob(Binary Large Object，二进制类型的大对象)，表示一个不可变的原始数据的类文件对象，我们上传文件时常用的 File 对象就继承于 Blob，并进行了扩展用于支持用户系统上的文件。</p>
+<p>通过 Blob()构造函数来创建一个新的 Blob 对象</p>
+<pre><code class="language-js">// 创建一个json类型的Blob对象，支持传入同类型数据的一个数组
+var debug = { hello: &quot;world&quot; };
+var blob = new Blob([JSON.stringify(debug, null, 2)], { type: &quot;application/json&quot; });
+
+// 此时blob的值
+// Blob(22) {size: 22, type: 'application/json'}
+</code></pre>
+<h6>URL 对象和下载字符串文件</h6>
+<p>URL 接口是一个用来创建 URLs 的对象，包含两个静态方法</p>
+<ul>
+<li>objectURL = URL.createObjectURL(blob)</li>
+<li>URL.revokeObjectURL(objectURL)</li>
+</ul>
+<pre><code class="language-js">var url = URL.createObjectURL(blob);
+// 此时url的值，跟document绑定，所以每个页面创建的字符串均不同
+// blob:https://developer.mozilla.org/defe53c2-2882-43c6-b275-db2a57959789
+</code></pre>
+<p>此时，我们在页面中创建一个新&lt;a&gt;标签，点击即可下载我们想要的文件</p>
+<pre><code class="language-html">&lt;a href=&quot;blob:https://developer.mozilla.org/58702010-433d-4097-990f-e483d84cd02a&quot; download=&quot;file.json&quot;&gt;下载文件链接&lt;/a&gt;
+</code></pre>
+<h6>FileReader 读取 Blob 数据</h6>
+<p>FileReader 对象允许 Web 应用程序异步读取存储在用户计算机上的文件（或原始数据缓冲区）的内容，使用 File 或 Blob 对象指定要读取的文件或数据。</p>
+<p>其中 File 对象可以是来自用户在一个&lt;input&gt;元素上选择文件后返回的 FileList 对象,也可以来自拖放操作生成的 DataTransfer 对象,还可以是来自在一个 HTMLCanvasElement 上执行 mozGetAsFile()方法后返回结果。（详细属性查询文末原文链接）</p>
+<p>我们可以直接读取 Blob 对象的数据：</p>
+<pre><code class="language-js">var reader = new FileReader();
+reader.addEventListener(&quot;loadend&quot;, function () {
+  console.log(reader.result);
+});
+reader.readAsDataURL(blob);
+// 此时result的值
+// data:application/json;base64,ewogICJoZWxsbyI6ICJ3b3JsZCIKfQ==
+reader.readAsText(blob);
+// 此时result的值
+// {
+//     &quot;hello&quot;: &quot;world&quot;
+// }
+</code></pre>
+<h4>下载图片</h4>
+<p>除了浏览器自带的右键保存，我们还可以这么做来下载图片：</p>
+<pre><code class="language-js">// 通过src获取图片的blob对象
+function getImageBlob(url, cb) {
+  var xhr = new XMLHttpRequest();
+  xhr.open(&quot;get&quot;, url, true);
+  xhr.responseType = &quot;blob&quot;;
+  xhr.onload = function () {
+    if (this.status == 200) {
+      cb(this.response);
+    }
+  };
+  xhr.send();
+}
+
+let reader = new FileReader();
+reader.addEventListener(&quot;loadend&quot;, function () {
+  console.log(reader.result);
+});
+getImageBlob(&quot;https://cdn.segmentfault.com/v-5c4ec07f/global/img/user-64.png&quot;, function (blob) {
+  // 读取来看下下载的内容
+  reader.readAsDataURL(blob);
+  // 最终生成的字符串
+  // data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAADAAA...
+  // 生成下载用的URL对象
+  let url = URL.createObjectURL(blob);
+  // 生成一个a标签，并模拟点击，即可下载，批量下载同理
+  let aDom = (aDom = document.createElement(&quot;a&quot;));
+  aDom.href = url;
+  aDom.download = &quot;download.json&quot;;
+  aDom.text = &quot;下载文件&quot;;
+  document.getElementsByTagName(&quot;body&quot;)[0].appendChild(aDom);
+  aDom.click();
+});
+</code></pre>
+<h4>下载 excel 文件</h4>
+<pre><code class="language-js">// 引入CDN文件
+&quot;https://cdn.bootcss.com/xlsx/0.14.1/xlsx.core.min.js&quot;,
+  &quot;https://cdn.bootcss.com/FileSaver.js/2014-11-29/FileSaver.min.js&quot;,
+  &quot;https://cdn.bootcss.com/TableExport/5.2.0/js/tableexport.min.js&quot;;
+
+// 绑定下载事件，这个是我自己的场景下代码，可能不适合大家，具体的参考官方文档
+const tableDom = $(&quot;#table&quot;);
+$(&quot;.table-exportBtn&quot;, tableDom).on(&quot;click&quot;, function () {
+  const tableExport = tableDom.tableExport({
+    formats: [&quot;xlsx&quot;, &quot;txt&quot;],
+    filename: &quot;表格下载&quot;,
+    exportButtons: false,
+  });
+  const type = $(this).data().type;
+  const exportData = tableExport.getExportData()[tableDom[0].id][type];
+  const { data, mimeType, filename, fileExtension, merges, RTL, sheetname } = exportData;
+  // 源码里才能看到完整参数，官方文档没有写全，导致下载的文件格式错误
+  tableExport.export2file(data, mimeType, filename, fileExtension, merges, RTL, sheetname);
+});
+</code></pre>
+<h4>第三方库实现</h4>
+<p><a href="https://github.com/rndme/download">https://github.com/rndme/download</a></p>
+<blockquote>
+<p>原文链接：<a href="https://segmentfault.com/a/1190000018143902">前端 js 实现字符串/图片/excel 文件下载</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/JS%E5%AE%9E%E7%8E%B0%E5%AD%97%E7%AC%A6%E4%B8%B2-%E5%9B%BE%E7%89%87-excel%E4%B8%8B%E8%BD%BD.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

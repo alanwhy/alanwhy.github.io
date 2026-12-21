@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q76 输出以下代码运行结果 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q76 输出以下代码运行结果</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/125">输出以下代码运行结果</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<h6>题目</h6>
+<pre><code class="language-js">// example 1
+var a = {},
+  b = &quot;123&quot;,
+  c = 123;
+a[b] = &quot;b&quot;;
+a[c] = &quot;c&quot;;
+console.log(a[b]);
+
+// example 2
+var a = {},
+  b = Symbol(&quot;123&quot;),
+  c = Symbol(&quot;123&quot;);
+a[b] = &quot;b&quot;;
+a[c] = &quot;c&quot;;
+console.log(a[b]);
+
+// example 3
+var a = {},
+  b = { key: &quot;123&quot; },
+  c = { key: &quot;456&quot; };
+a[b] = &quot;b&quot;;
+a[c] = &quot;c&quot;;
+console.log(a[b]);
+</code></pre>
+<p>这题考察的是对象的键名的转换。</p>
+<ul>
+<li>对象的键名只能是 <code>String</code> 和 <code>Symbol</code> 类型。</li>
+<li>其他类型的键名会被转换成 <code>String</code> 类型。</li>
+<li>对象转字符串默认会调用 toString 方法。</li>
+</ul>
+<pre><code class="language-js">// example 1
+var a = {},
+  b = &quot;123&quot;,
+  c = 123;
+a[b] = &quot;b&quot;;
+
+// c 的键名会被转换成字符串'123'，这里会把 b 覆盖掉。
+a[c] = &quot;c&quot;;
+
+// 输出 c
+console.log(a[b]);
+// example 2
+var a = {},
+  b = Symbol(&quot;123&quot;),
+  c = Symbol(&quot;123&quot;);
+
+// b 是 Symbol 类型，不需要转换。
+a[b] = &quot;b&quot;;
+
+// c 是 Symbol 类型，不需要转换。任何一个 Symbol 类型的值都是不相等的，所以不会覆盖掉 b。
+a[c] = &quot;c&quot;;
+
+// 输出 b
+console.log(a[b]);
+// example 3
+var a = {},
+  b = { key: &quot;123&quot; },
+  c = { key: &quot;456&quot; };
+
+// b 不是字符串也不是 Symbol 类型，需要转换成字符串。
+// 对象类型会调用 toString 方法转换成字符串 [object Object]。
+a[b] = &quot;b&quot;;
+
+// c 不是字符串也不是 Symbol 类型，需要转换成字符串。
+// 对象类型会调用 toString 方法转换成字符串 [object Object]。这里会把 b 覆盖掉。
+a[c] = &quot;c&quot;;
+
+// 输出 c
+console.log(a[b]);
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q76-%E8%BE%93%E5%87%BA%E4%BB%A5%E4%B8%8B%E4%BB%A3%E7%A0%81%E8%BF%90%E8%A1%8C%E7%BB%93%E6%9E%9C.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

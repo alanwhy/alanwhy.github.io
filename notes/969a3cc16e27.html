@@ -1,0 +1,71 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>正则表达式总结 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web基础知识</div><h1>正则表达式总结</h1><h4>什么是正则表达式？</h4>
+<p>正则表达式（Regular Expression 或 Regex），是用于定义某种特定搜索模式的字符组合。正则表达式可用于匹配、查找和替换文本中的字符，进行输入数据的验证，查找英文单词的拼写错误等。 ###调试工具
+<a href="https://regex101.com/">https://regex101.com/</a>
+<a href="https://regexr.com/">https://regexr.com/</a>
+<a href="https://www.regexpal.com/">https://www.regexpal.com/</a> ###规则总结
+在 Javascript 中，一个正则表达式以 <code>/</code>开头和结尾，所以简单至 <code>/hello regexp/</code> 就是一个正则表达式。</p>
+<h5>Flags（标志符或修饰符）</h5>
+<p>Flags 写在结束的<code>/</code>之后，可以影响整个正则表达式的匹配行为。</p>
+<ul>
+<li><code>g</code>：全局匹配（global）；正则表达式默认只会返回第一个匹配结果，使用标志符<code>g</code>则可以返回所有匹配</li>
+<li><code>i</code>：忽略大小写（case-insensitive）；在匹配时忽略英文字母的大小写</li>
+<li><code>m</code>：多行匹配（multiline）；将开始和结束字符（^和$）视为在多行上工作，即分别匹配每一行（由 <code>\n</code> 或 <code>\r</code> 分割）的开始和结束，而不只是只匹配整个输入字符串的最开始和最末尾处
+####Character Sets（字符集合）
+用于匹配字符集合中的任意一个字符</li>
+<li><code>[xyz]</code>：匹配 <code>&quot;x&quot;</code>或<code>&quot;y&quot;</code> <code>&quot;z&quot;</code></li>
+<li><code>[^xyz]</code>：补集，匹配除 <code>&quot;x&quot;</code> <code>&quot;y&quot;</code> <code>&quot;z&quot;</code>的其他字符</li>
+<li><code>[a-z]</code>：匹配从 <code>&quot;a&quot;</code> 到 <code>&quot;z&quot;</code> 的任意字符</li>
+<li><code>[^a-n]</code>：补集，匹配除 <code>&quot;a&quot;</code> 到 <code>&quot;n&quot;</code> 的其他字符</li>
+<li><code>[A-Z]</code>：匹配从 <code>&quot;A&quot;</code> 到 <code>&quot;Z&quot;</code> 的任意字符</li>
+<li><code>[0-9]</code>：匹配从 <code>&quot;0&quot;</code> 到 <code>&quot;9&quot;</code> 的任意数字
+####Quantifiers (量词)
+实现重复匹配</li>
+<li><code>{n}</code>：匹配 <code>n</code> 次</li>
+<li><code>{n,m}</code>：匹配 <code>n-m</code> 次</li>
+<li><code>{n,}</code>：匹配 <code>&gt;=n</code> 次</li>
+<li><code>?</code>：匹配 <code>0 || 1</code> 次</li>
+<li><code>*</code>：匹配 <code>&gt;=0</code> 次，等价于 <code>{0,}</code></li>
+<li><code>+</code>：匹配 <code>&gt;=1</code> 次，等价于 <code>{1,}</code>
+####Metacharacters（元字符）
+在正则表达式中有一些具有特殊含义的字母，被称为元字符，简言之，元字符就是描述字符的字符，它用于对字符表达式的内容、转换及各种操作信息进行描述。</li>
+<li><code>\d</code>：匹配任意数字，等价于 <code>[0-9]</code></li>
+<li><code>\D</code>：匹配任意非数字字符；<code>\d</code> 的补集</li>
+<li><code>\w</code>：匹配任意基本拉丁字母表中的字母和数字，以及下划线；等价于 <code>[A-Za-z0-9_]</code></li>
+<li><code>\W</code>：匹配任意非基本拉丁字母表中的字母和数字，以及下划线；<code>\w</code> 的补集</li>
+<li><code>\s</code>：匹配一个空白符，包括空格、制表符、换页符、换行符和其他 Unicode 空格</li>
+<li><code>\S</code>：匹配一个非空白符；<code>\s</code>的补集</li>
+<li><code>\b</code>：匹配一个零宽单词边界，如一个字母与一个空格之间；例如，<code>/\bno/</code> 匹配 <code>&quot;at noon&quot;</code> 中的 <code>&quot;no&quot;</code>，<code>/ly\b/</code> 匹配 <code>&quot;possibly yesterday.&quot;</code> 中的 <code>&quot;ly&quot;</code></li>
+<li><code>\B</code>：匹配一个零宽非单词边界，如两个字母之间或两个空格之间；例如，<code>/\Bon/</code> 匹配 <code>&quot;at noon&quot;</code> 中的 <code>&quot;on&quot;</code>，<code>/ye\B/</code> 匹配 <code>&quot;possibly yesterday.&quot;</code> 中的 <code>&quot;ye&quot;</code></li>
+<li><code>\t</code>：匹配一个水平制表符（tab)</li>
+<li><code>\n</code>：匹配一个换行符（newline)</li>
+<li><code>\r</code>：匹配一个回车符（carriage return)
+####Special Characters (特殊字符)</li>
+<li>\：转义字符，可以将普通字符转成特殊字符。比如 <code>\w</code>；也可以将特殊字符转成字面意思，比如 <code>\+</code> 匹配 <code>&quot;+&quot;</code></li>
+<li>.：匹配任意单个字符，但是换行符除外：<code>\n</code>, <code>\r</code>, <code>\u2028</code> 或 <code>\u2029</code>；在字符集中（<code>[.]</code>），无特殊含义，即表示 <code>'.'</code> 的字面意思</li>
+<li><code>|</code>：替换字符（alternate character），匹配 <code>|</code> 前或后的表达式。比如需要同时匹配 <code>&quot;bear&quot;</code> 和 <code>&quot;pear&quot;</code>，可以使用 <code>/(b|p)ear/</code> 或者 <code>/bear|pear/</code>；但是不能用 <code>/b|pear/</code>，该表达式只能匹配 <code>&quot;b&quot;</code> 和 <code>&quot;pear&quot;</code></li>
+<li><code>^</code>：匹配输入的开始。比如，<code>/^A/</code> 不匹配 <code>&quot;an Apple&quot;</code> 中的 <code>&quot;A&quot;</code>，但匹配 <code>&quot;An apple&quot;</code> 中的 <code>&quot;A&quot;</code></li>
+<li><code>$</code>：匹配输入的结尾。比如，<code>/t$/</code> 不匹配 <code>&quot;eater&quot;</code> 中的 <code>&quot;t&quot;</code>，但匹配 <code>&quot;eat&quot;</code> 中的 <code>&quot;t&quot;</code>。<code>^</code> 和 <code>$</code> 在表单验证时常需要使用，因为需要验证从开始到结尾的一个完整输入，而不是匹配输入中的某一段
+####Groups（分组）</li>
+<li><code>(xyz)</code>：捕获分组（Capturing Group），匹配并捕获匹配项；例如，<code>/(foo)/</code> 匹配且捕获 <code>&quot;foo bar.&quot;</code> 中的 <code>&quot;foo&quot;</code>。被匹配的子字符串可以在结果数组的元素 [1], ..., [n] 中找到，或在被定义的 RegExp 对象的属性 $1, ..., $9 中找到</li>
+<li><code>(?:xyz)</code>：非捕获分组（Non-capturing Group），匹配但不会捕获匹配项；匹配项不能再次被访问到</li>
+<li><code>\n</code>：<code>n</code> 是一个正整数，表示反向引用（back reference），指向正则表达式中第 n 个括号（从左开始数）中匹配的子字符串；例如，<code>/apple(,)\sorange\1/</code> 匹配 <code>&quot;apple, orange, cherry, peach.&quot;</code> 中的 <code>&quot;apple,orange,&quot;</code>
+####Assertion（断言）</li>
+<li><code>x(?=y)</code>：仅匹配被<code>y</code>跟随的<code>x</code>；例如，<code>/bruce(?=wayne)/</code>，如果<code>&quot;bruce&quot;</code>后面跟着<code>wayne</code>，则匹配之。<code>/bruce(?=wayne|banner)/</code> ，如果<code>&quot;bruce&quot;</code>后面跟着<code>&quot;wayne&quot;</code>或者<code>banner</code>，则匹配之。但是，<code>&quot;wayne&quot;</code> 和 <code>&quot;banner&quot;</code> 都不会在匹配结果中出现</li>
+<li><code>x(?!y)</code>：仅匹配不被<code>y</code>跟随的<code>x</code>；例如，<code>/\d+(?!\.)/</code> 只会匹配不被 <code>&quot;.&quot;</code> 跟随的数字。 ###应用 #####匹配手机号码
+<code>/^1[34578]\d{9}$/</code> 或 <code>/^1(3|4|5|7|8)\d{9}$/</code>
+因为使用捕获括号存在性能损失，所以推荐使用第一种写法 #####匹配电子邮件
+标准的电子邮件组成为 <code>&lt;yourname&gt;@&lt;domain&gt;.&lt;extension&gt;&lt;optional-extension&gt;</code></li>
+<li>yourname：<code>/[a-z\d._-]+/</code></li>
+<li>domain：<code>/[a-z\d-]+/</code></li>
+<li>extension： <code>/[a-z]{2,8}/</code></li>
+<li>optional-extension：<code>/(\.[a-z]{2,8})?/</code>
+<code>/^([a-z\d._-]+)@([a-z\d-]+)\.([a-z]{2,8})(\.[a-z]{2,8})?$/</code></li>
+</ul>
+<blockquote>
+<p>原文链接：<a href="https://segmentfault.com/a/1190000018489883">还不会正则表达式？看这篇！</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%9F%BA%E7%A1%80%E7%9F%A5%E8%AF%86/%E6%AD%A3%E5%88%99%E8%A1%A8%E8%BE%BE%E5%BC%8F%E6%80%BB%E7%BB%93.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

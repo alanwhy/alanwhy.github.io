@@ -1,0 +1,141 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>js 实现左右或上下div拖动改变宽高 类似codepen · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>js 实现左右或上下div拖动改变宽高 类似codepen</h1><h4>原文链接实现了左右，此处就不做代码重复</h4>
+<p>codepen 中可以发现上面的代码部分可以左右拖动，上下也是可以拖动改变的</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-e895e12ee8b93466.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h4>上代码</h4>
+<h6>此处需要注意 codepen 有一个 <code>header</code>，我们大概理解高度为 <code>60px</code></h6>
+<h6>使用了 <code>vue</code> 作为开发框架 不影响使用</h6>
+<pre><code class="language-html">&lt;div class=&quot;run-view-root&quot;&gt;
+  &lt;div class=&quot;header&quot;&gt;
+    &lt;img class=&quot;header-title&quot; src=&quot;./../assets/img/title.png&quot; alt=&quot;&quot; /&gt;
+    &lt;div class=&quot;header-back&quot; @click=&quot;linkToHome&quot;&gt;返回首页&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;container&quot; id=&quot;container-box&quot;&gt;
+    &lt;div id=&quot;code-container&quot;&gt;
+      &lt;div class=&quot;code-text html-code&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;code-text css-code&quot;&gt;&lt;/div&gt;
+      &lt;div class=&quot;code-text js-code&quot;&gt;&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div id=&quot;resize&quot;&gt;&lt;/div&gt;
+    &lt;div id=&quot;result-preview&quot;&gt;&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<pre><code class="language-javascript">export default {
+  methods: {
+    linkToHome() {
+      this.$router.push({
+        name: &quot;Home&quot;,
+      });
+    },
+    resizeChange() {
+      // 获取dom
+      let resize = document.getElementById(&quot;resize&quot;);
+      let top = document.getElementById(&quot;code-container&quot;);
+      let bottom = document.getElementById(&quot;result-preview&quot;);
+      let box = document.getElementById(&quot;container-box&quot;);
+      resize.onmousedown = (e) =&gt; {
+        let startY = e.clientY;
+        // 此处减去header的60px
+        resize.top = resize.offsetTop - 60;
+        document.onmousemove = (e) =&gt; {
+          let endY = e.clientY;
+
+          let moveLen = resize.top + (endY - startY);
+          let maxT = box.clientHeight - resize.offsetHeight;
+          // 保留最小200的高度
+          if (moveLen &lt; 200) moveLen = 200;
+          if (moveLen &gt; maxT - 200) moveLen = maxT - 200;
+
+          resize.style.top = moveLen;
+          top.style.height = moveLen + &quot;px&quot;;
+          // 减去resize的高度10px
+          bottom.style.height = box.clientHeight - moveLen - 10 + &quot;px&quot;;
+        };
+        document.onmouseup = (evt) =&gt; {
+          // 清除事件
+          document.onmousemove = null;
+          document.onmouseup = null;
+          // 鼠标捕获事件
+          resize.releaseCapture &amp;&amp; resize.releaseCapture();
+        };
+        // 鼠标捕获事件
+        resize.setCapture &amp;&amp; resize.setCapture();
+        return false;
+      };
+    },
+  },
+  mounted() {
+    this.resizeChange();
+  },
+};
+</code></pre>
+<pre><code class="language-css">$--run-background-color: #1e1f26;
+$--run-border-color: #333642;
+.run-view-root {
+  min-width: 1200px;
+  width: 100%;
+  height: 100%;
+  .header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+    box-sizing: border-box;
+    border-bottom: 1px solid $--run-border-color;
+    background: $--run-background-color;
+    .header-title {
+      margin-left: 40px;
+    }
+    .header-back {
+      margin-right: 40px;
+      color: #fff;
+      cursor: pointer;
+      &amp;:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+  .container {
+    width: 100%;
+    height: calc(100% - 60px);
+    #code-container {
+      display: flex;
+      width: 100%;
+      height: calc(50% - 5px);
+      background: $--run-background-color;
+      .code-text {
+        width: 33.33%;
+        border-right: 2px solid $--run-border-color;
+        &amp;:last-child {
+          border: 0px;
+        }
+      }
+    }
+    #resize {
+      width: 100%;
+      height: 9px;
+      background: $--run-border-color;
+      border-bottom: 1px solid black;
+      box-shadow: 0 0 1px black;
+      cursor: s-resize;
+      z-index: 999;
+    }
+    #result-preview {
+      width: 100%;
+      height: calc(50% - 5px);
+      background: radial-gradient(circle, #444857, #2c303a);
+    }
+  }
+}
+</code></pre>
+<h4>最终效果</h4>
+<p>此处只实现了上下的拖动，左右拖动可参考原文链接，都是同理</p>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-ef4376d900c58b68.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<blockquote>
+<p>原文链接：<a href="https://github.com/alanwhy/blog/blob/main/doc/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%5Bhttps:/www.jianshu.com/p/014380e6ae50%5D(https:/www.jianshu.com/p/014380e6ae50)">实现左右可拖动改变宽度的 div 内容显示区，并且控制拖动范围</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/js-%E5%AE%9E%E7%8E%B0%E5%B7%A6%E5%8F%B3%E6%88%96%E4%B8%8A%E4%B8%8Bdiv%E6%8B%96%E5%8A%A8%E6%94%B9%E5%8F%98%E5%AE%BD%E9%AB%98-%E7%B1%BB%E4%BC%BCcodepen.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

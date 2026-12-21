@@ -1,0 +1,181 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>axios封装学习 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>axios封装学习</h1><blockquote>
+<p>视频地址：<a href="https://www.imooc.com/learn/1152">https://www.imooc.com/learn/1152</a>
+源码链接：<a href="https://github.com/alanwhy/axios-api">https://github.com/alanwhy/axios-api</a></p>
+</blockquote>
+<p>业务场景是实现一个用户信息列表，具有增删改查的功能，页面操作本文不做说明，具体可以查看源码链接运行看</p>
+<h4>axios 封装文件目录</h4>
+<pre><code class="language-shell">axios-app
+  |- service
+    |- contactApi.js // api的url等
+    |- http.js // 封装文件
+  |- views
+    |- List.vue
+</code></pre>
+<h4>api 的封装</h4>
+<pre><code class="language-js">const CONTACT_API = {
+  // 获取用户的列表
+  getContactList: {
+    method: &quot;get&quot;,
+    url: &quot;/contactList&quot;,
+  },
+  // from-data类型的新增数据
+  newContactFrom: {
+    method: &quot;post&quot;,
+    url: &quot;/contact/new/form&quot;,
+  },
+  // json类型的新增数据
+  newContactJson: {
+    method: &quot;post&quot;,
+    url: &quot;/contact/new/json&quot;,
+  },
+  // 编辑数据
+  editContact: {
+    method: &quot;put&quot;,
+    url: &quot;/contact/edit&quot;,
+  },
+  // 删除数据
+  delContact: {
+    method: &quot;delete&quot;,
+    url: &quot;/contact&quot;,
+  },
+};
+export default CONTACT_API;
+</code></pre>
+<h4>axios 的封装</h4>
+<pre><code class="language-javascript">import axios from &quot;axios&quot;;
+// 引入上面文件封装的api路径
+import service from &quot;./contactApi&quot;;
+// 提示框的引入 用于拦截器的信息提醒 提高用户体验
+import { Toast } from &quot;vant&quot;;
+
+// 新建axios实例 设置好baseurl及过期时间
+// axios的默认过期时间就是1000，所以这里不写也是ok的
+let instance = axios.create({
+  baseURL: &quot;http://192.168.1.10:9000/api&quot;,
+  timeout: 1000,
+});
+
+const Http = {}; // 包裹请求方法的容器
+
+// 请求格式统一
+for (let key in service) {
+  // 拿到每一个API的对象
+  let api = service[key];
+  // 采用async-await，避免回调地狱
+  // params 主要用于post，put，patch等请求参数，get等需要具体参数，见后面代码
+  // isFormData 区分form-data
+  // config 配置参数 如header，token等
+  Http[key] = async function (params, isFormData = false, config = {}) {
+    let newParams = {};
+    // formdata做特殊的判断
+    if (params &amp;&amp; isFormData) {
+      newParams = new FormData();
+      for (let i in params) {
+        newParams.append(i, params[i]);
+      }
+    } else {
+      newParams = params;
+    }
+
+    // 不同请求的判断
+    let response = {}; // 请求的返回值
+    if (api.method === &quot;put&quot; || api.method === &quot;post&quot; || api.method === &quot;patch&quot;) {
+      try {
+        response = await instance[api.method](api.url, newParams, config);
+      } catch (e) {
+        response = e;
+      }
+    } else if (api.method === &quot;delete&quot; || api.method === &quot;get&quot;) {
+      config.params = newParams;
+      try {
+        response = await instance[api.method](api.url, config);
+      } catch (e) {
+        response = e;
+      }
+    }
+    return response;
+  };
+}
+
+// 请求拦截器
+instance.interceptors.request.use(
+  (config) =&gt; {
+    // 请求前 do something
+    // 此处为弹出提示框
+    Toast.loading({
+      mask: false,
+      duration: 0,
+      forbidClick: true,
+      message: &quot;加载中...&quot;,
+    });
+    return config;
+  },
+  (e) =&gt; {
+    Toast.clear();
+    Toast(e.message);
+  }
+);
+
+// 响应拦截器
+instance.interceptors.response.use(
+  (res) =&gt; {
+    // 响应后 do something
+    // 关闭弹出框
+    Toast.clear();
+    return res.data;
+  },
+  (e) =&gt; {
+    Toast.clear();
+    Toast(e.message);
+  }
+);
+
+export default Http;
+</code></pre>
+<h4>暴露全局</h4>
+<p>到 main.js 中加入代码</p>
+<pre><code class="language-js">import Http from &quot;./service/http&quot;;
+// 把http挂载到vue实例上
+Vue.prototype.$Http = Http;
+</code></pre>
+<h4>接口请求使用方式举例</h4>
+<pre><code class="language-js">  // 获取用户信息
+    async getList() {
+      let res = await this.$Http.getContactList();
+      this.list = res.data;
+    },
+    // 修改和新增用户
+    async onSave(info) {
+      if (this.isEdit) {
+        let res = await this.$Http.editContact(info);
+        if (res.code == 200) {
+          this.$toast(&quot;编辑成功！&quot;);
+          this.showEdit = false;
+          this.getList();
+        }
+      } else {
+        let res = await this.$Http.newContactJson(info);
+        if (res.code == 200) {
+          this.$toast(&quot;新建成功！&quot;);
+          this.showEdit = false;
+          this.getList();
+        }
+      }
+    },
+    // 删除用户
+    async onDelete(info) {
+      let res = await this.$Http.delContact({
+        id: info.id
+      });
+      if (res.code == 200) {
+        this.$toast(&quot;删除成功！&quot;);
+        this.showEdit = false;
+        this.getList();
+      }
+    }
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/axios%E5%B0%81%E8%A3%85%E5%AD%A6%E4%B9%A0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

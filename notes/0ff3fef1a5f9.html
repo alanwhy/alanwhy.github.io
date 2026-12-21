@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>git stash 用法总结和注意点 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Git</div><h1>git stash 用法总结和注意点</h1><p>常用 git stash 命令：</p>
+<p>（1）<code>git stash save &quot;save message&quot;</code> : 执行存储时，添加备注，方便查找，只有 git stash 也要可以的，但查找时不方便识别。</p>
+<p>（2）<code>git stash list</code> ：查看 stash 了哪些存储</p>
+<p>（3）<code>git stash show</code> ：显示做了哪些改动，默认 show 第一个存储,如果要显示其他存贮，后面加 stash@{$num}，比如第二个 git stash show stash@{1}</p>
+<p>（4）<code>git stash show -p</code> : 显示第一个存储的改动，如果想显示其他存存储，命令：git stash show stash@{$num} -p ，比如第二个：git stash show stash@{1} -p</p>
+<p>（5）<code>git stash apply</code> :应用某个存储,但不会把存储从存储列表中删除，默认使用第一个存储,即 stash@{0}，如果要使用其他个，git stash apply stash@{$num} ， 比如第二个：git stash apply stash@{1}</p>
+<p>（6）<code>git stash pop</code> ：命令恢复之前缓存的工作目录，将缓存堆栈中的对应 stash 删除，并将对应修改应用到当前的工作目录下,默认为第一个 stash,即 stash@{0}，如果要应用并删除其他 stash，命令：git stash pop stash@{$num} ，比如应用并删除第二个：git stash pop stash@{1}</p>
+<p>（7）<code>git stash drop stash@{$num}</code> ：丢弃 stash@{$num}存储，从列表中删除这个存储</p>
+<p>（8）<code>git stash clear</code> ：删除所有缓存的 stash</p>
+<blockquote>
+<p>参考原文：# <a href="https://www.cnblogs.com/zndxall/p/9586088.html">git stash 用法总结和注意点</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/git/2021-08-16-git-stash-%E7%94%A8%E6%B3%95%E6%80%BB%E7%BB%93%E5%92%8C%E6%B3%A8%E6%84%8F%E7%82%B9.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

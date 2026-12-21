@@ -1,0 +1,255 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>vue config js 优化打包配置参考 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>vue config js 优化打包配置参考</h1><pre><code class="language-js">const path = require(&quot;path&quot;);
+// gzip压缩
+const CompressionPlugin = require(&quot;compression-webpack-plugin&quot;);
+//监控日志
+const SentryCliPlugin = require(&quot;@sentry/webpack-plugin&quot;);
+// 代码压缩
+const UglifyJsPlugin = require(&quot;uglifyjs-webpack-plugin&quot;);
+const Version = new Date().getTime();
+function resolve(dir) {
+  return path.join(__dirname, dir);
+}
+const cdn = {
+  js: [
+    // vue必须在第一个
+    &quot;https://cdn.bootcss.com/vue/2.6.10/vue.min.js&quot;,
+    &quot;https://cdn.bootcss.com/vuex/3.1.0/vuex.min.js&quot;,
+    &quot;https://cdn.bootcss.com/vue-router/3.0.6/vue-router.min.js&quot;,
+    &quot;https://cdn.bootcss.com/axios/0.18.1/axios.min.js&quot;,
+    &quot;https://cdn.bootcss.com/qs/6.5.1/qs.min.js&quot;,
+    &quot;https://cdn.jsdelivr.net/npm/vant@2.5.4/lib/vant.min.js&quot;,
+  ],
+};
+module.exports = {
+  publicPath: &quot;./&quot;, // 部署应用包时的基本 URL
+  outputDir: &quot;wx_vue&quot;, // 当运行 vue-cli-service build 时生成的生产环境构建文件的目录
+  assetsDir: &quot;./&quot; + Version + &quot;/assets&quot;, // 放置生成的静态资源 (js、css、img、fonts) 的 (相对于 outputDir 的) 目录
+  lintOnSave: false, // eslint-loader 是否在保存的时候检查 安装 @vue/cli-plugin-eslint 有效
+  runtimeCompiler: true, // 是否使用包含运行时编译器的 Vue 构建版本。设置 true 后你就可以在使用 template
+  productionSourceMap: false, // 生产环境是否生成 sourceMap 文件 sourceMap 的详解请看末尾
+  filenameHashing: true, // 去掉hash
+  //   pages: {
+  //     index: {
+  //       entry: &quot;src/main.js&quot;,
+  //       template: &quot;public/index.html&quot;,
+  //       filename: &quot;index.html&quot;,
+  //     },
+  //   },
+  configureWebpack: (config) =&gt; {
+    if (process.env.NODE_ENV === &quot;production&quot;) {
+      // 为生产环境修改配置...
+      config.mode = &quot;production&quot;;
+      config.devtool = &quot;source-map&quot;;
+    } else {
+      // 为开发环境修改配置...
+      config.mode = &quot;development&quot;;
+    }
+    // 删除懒加载模块的 prefetch preload，降低带宽压力(使用在移动端)
+    config.plugins.delete(&quot;prefetch&quot;).delete(&quot;preload&quot;);
+    config.optimization.minimize(true);
+    // gzip压缩
+    // config
+    //   .plugin(&quot;compressionPlugin&quot;)
+    //   .use(CompressionPlugin)
+    //   .tap(() =&gt; [
+    //     {
+    //       filename: &quot;[path].gz[query]&quot;,
+    //       algorithm: &quot;gzip&quot;,
+    //       test: /\.js$|\.html$|\.css/, //匹配文件名
+    //       threshold: 10240, //超过10k进行压缩
+    //       minRatio: 0.8, // 只有压缩率小于这个值的资源才会被处理
+    //       deleteOriginalAssets: false, //是否删除源文件
+    //     },
+    //   ]);
+    config.plugins.push(
+      new CompressionPlugin({
+        filename: &quot;[path].gz[query]&quot;,
+        algorithm: &quot;gzip&quot;,
+        test: /\.js$|\.html$|\.css/,
+        threshold: 10240, // 只有大小大于该值的资源会被处理 10240
+        minRatio: 0.8, // 只有压缩率小于这个值的资源才会被处理
+        deleteOriginalAssets: false, // 删除原文件
+      })
+    );
+    // 公共代码抽离
+    config.optimization = {
+      splitChunks: {
+        cacheGroups: {
+          vendor: {
+            chunks: &quot;all&quot;,
+            test: /node_modules/,
+            name: &quot;vendor&quot;,
+            minChunks: 1,
+            maxInitialRequests: 5,
+            minSize: 0,
+            priority: 100,
+          },
+          common: {
+            chunks: &quot;all&quot;,
+            test: /[\\/]src[\\/]js[\\/]/,
+            name: &quot;common&quot;,
+            minChunks: 2,
+            maxInitialRequests: 5,
+            minSize: 0,
+            priority: 60,
+          },
+          styles: {
+            name: &quot;styles&quot;,
+            test: /\.(sa|sc|c)ss$/,
+            chunks: &quot;all&quot;,
+            enforce: true,
+          },
+          runtimeChunk: {
+            name: &quot;manifest&quot;,
+          },
+        },
+      },
+    };
+  },
+  configureWebpack: {
+    resolve: {
+      alias: {
+        vue$: &quot;vue/dist/vue.esm.js&quot;,
+        &quot;@&quot;: resolve(&quot;src&quot;),
+        &quot;@c&quot;: path.resolve(__dirname, &quot;./src/components&quot;),
+        assets: path.resolve(__dirname, &quot;../src/assets&quot;),
+      },
+    },
+    externals: {
+      vue: &quot;Vue&quot;,
+      vuex: &quot;Vuex&quot;,
+      &quot;vue-router&quot;: &quot;VueRouter&quot;,
+      axios: &quot;axios&quot;,
+      qs: &quot;Qs&quot;,
+      vant: &quot;Vant&quot;,
+      //   &quot;weixin-js-sdk&quot;: &quot;weixin-js-sdk&quot;,
+      //   clipboard: &quot;clipboard&quot;,
+      //   qrcodejs2: &quot;qrcodejs2&quot;,
+      //   &quot;js-md5&quot;: &quot;js-md5&quot;,
+    },
+    optimization: {
+      minimizer: [
+        new UglifyJsPlugin({
+          uglifyOptions: {
+            output: {
+              // 删除注释
+              comments: false,
+            },
+            // 生产环境自动删除console
+            compress: {
+              // warnings: false, // 若打包错误，则注释这行
+              drop_debugger: true, // 清除 debugger 语句
+              drop_console: true, // 清除console语句
+              pure_funcs: [&quot;console.log&quot;],
+            },
+          },
+          sourceMap: false,
+          parallel: true,
+        }),
+      ],
+    },
+  },
+
+  // css相关配置
+  css: {
+    extract: false,
+    loaderOptions: {
+      stylus: {
+        &quot;resolve url&quot;: true,
+        import: [],
+      },
+      //   less: {
+      //     // `globalVars` 定义全局对象，可加入全局变量
+      //     globalVars: {
+      //       primary: &quot;#333&quot;,
+      //     },
+      //   },
+    },
+    requireModuleExtension: true,
+  },
+
+  // webpack-dev-server 相关配置
+  devServer: {
+    // 设置代理
+    hot: true, // 热加载
+    host: &quot;localhost&quot;, // ip地址
+    port: 8080, // 端口
+    https: false, // false关闭https，true为开启
+    open: true, // 自动打开浏览器
+    proxy: {
+      // 配置多个跨域
+      &quot;/api&quot;: {
+        // 本地
+        target: &quot;https://yishanol.cn/ysol_wx&quot;,
+        ws: true,
+        changeOrigin: true,
+        pathRewrite: {
+          &quot;^/api&quot;: &quot;&quot;,
+        },
+      },
+    },
+  },
+
+  pluginOptions: {
+    // 第三方插件配置
+    // ...
+  },
+  chainWebpack: (config) =&gt; {
+    // ============压缩图片 start============
+    config.module
+      .rule(&quot;images&quot;)
+      .use(&quot;image-webpack-loader&quot;)
+      .loader(&quot;image-webpack-loader&quot;)
+      .options({
+        // { bypassOnDebug: true }
+        mozjpeg: { progressive: true, quality: 65 }, // Compress JPEG images
+        optipng: { enabled: false }, // Compress PNG images
+        pngquant: { quality: [0.65, 0.9], speed: 4 }, // Compress PNG images
+        gifsicle: { interlaced: false }, // Compress SVG images
+        // webp: { quality: 75 },
+      })
+      .end();
+    // config.module.rules.push({
+    //   test: /\.(png|jpe?g|gif|svg)(\?.*)?$/,
+    //   use: [
+    //     {
+    //       loader: &quot;image-webpack-loader&quot;,
+    //       options: { bypassOnDebug: true },
+    //     },
+    //   ],
+    // });
+    // ============压缩图片 end============
+    config.plugin(&quot;html&quot;).tap((args) =&gt; {
+      args[0].cdn = cdn;
+      return args;
+    });
+    // 添加分析工具
+    if (process.env.NODE_ENV === &quot;production&quot;) {
+      if (process.env.npm_config_report) {
+        config.plugin(&quot;webpack-bundle-analyzer&quot;).use(require(&quot;webpack-bundle-analyzer&quot;).BundleAnalyzerPlugin).end();
+        config.plugins.delete(&quot;prefetch&quot;);
+      }
+    }
+
+    if (process.env.UMI_ENV === &quot;production&quot;) {
+      // 当为 prod 时候才进行 sourcemap 的上传，如果不判断，在项目运行的打包也会上传 这个为线上日志输出 不需要的可以删除掉
+      config.plugin(&quot;sentry&quot;).use(SentryCliPlugin, [
+        {
+          ignore: [&quot;node_modules&quot;],
+          include: /\.map$/, // 上传dist文件的js
+          configFile: &quot;sentry.properties&quot;, // 配置文件地址，这个一定要有，踩坑在这里，忘了写导致一直无法实现上传sourcemap
+          release: &quot;release@0.0.1&quot;, // 版本号，自己定义的变量，整个版本号在项目里面一定要对应
+          deleteAfterCompile: true,
+          urlPrefix: &quot;~/wx_vue/&quot;, // cdn js的代码路径前缀
+        },
+      ]);
+    }
+  },
+};
+</code></pre>
+<p>原文链接：<a href="https://blog.csdn.net/weixin_44021417/article/details/106668042">vue.config.js 打包优化(有效)</a></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/2022-03-02-vue-config-js-%E4%BC%98%E5%8C%96%E6%89%93%E5%8C%85%E9%85%8D%E7%BD%AE%E5%8F%82%E8%80%83.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

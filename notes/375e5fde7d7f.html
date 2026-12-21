@@ -1,0 +1,65 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q22 有以下 3 个判断数组的方法 请分别介绍它们之间的区别和优劣 Object prototype toString c · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q22 有以下 3 个判断数组的方法 请分别介绍它们之间的区别和优劣 Object prototype toString c</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="hhttps://github.com/Advanced-Frontend/Daily-Interview-Question/issues/23">有以下 3 个判断数组的方法，请分别介绍它们之间的区别和优劣 Object.prototype.toString.call() 、 instanceof 以及 Array.isArray()</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h4>正文回答</h4>
+<h5>Object.prototype.toString.call()</h5>
+<p>每一个继承 <code>Object</code> 的对象都有 <code>toString</code> 方法，如果 <code>toString</code> 方法没有重写的话，会返回 <code>[Object type]</code>，其中 <code>type</code> 为对象的类型。但当除了 <code>Object</code> 类型的对象外，其他类型直接使用 <code>toString</code> 方法时，会直接返回都是内容的字符串，所以我们需要使用 <code>call</code> 或者 <code>apply</code> 方法来改变 <code>toString</code> 方法的执行上下文。</p>
+<pre><code class="language-js">const an = [&quot;Hello&quot;, &quot;An&quot;];
+an.toString(); // &quot;Hello,An&quot;
+Object.prototype.toString.call(an); // &quot;[object Array]&quot;
+</code></pre>
+<p>这种方法对于所有基本的数据类型都能进行判断，即使是 null 和 undefined 。</p>
+<pre><code class="language-js">Object.prototype.toString.call(&quot;An&quot;); // &quot;[object String]&quot;
+Object.prototype.toString.call(1); // &quot;[object Number]&quot;
+Object.prototype.toString.call(Symbol(1)); // &quot;[object Symbol]&quot;
+Object.prototype.toString.call(null); // &quot;[object Null]&quot;
+Object.prototype.toString.call(undefined); // &quot;[object Undefined]&quot;
+Object.prototype.toString.call(function () {}); // &quot;[object Function]&quot;
+Object.prototype.toString.call({ name: &quot;An&quot; }); // &quot;[object Object]&quot;
+</code></pre>
+<p><code>Object.prototype.toString.call()</code> 常用于判断浏览器内置对象时。</p>
+<h5>instanceof</h5>
+<p><code>instanceof</code> 的内部机制是通过判断对象的原型链中是不是能找到类型的 <code>prototype</code>。</p>
+<p>使用 <code>instanceof</code> 判断一个对象是否为数组，<code>instanceof</code> 会判断这个对象的原型链上是否会找到对应的 <code>Array</code> 的原型，找到返回 <code>true</code>，否则返回 <code>false</code>。</p>
+<pre><code class="language-js">[] instanceof Array; // true
+</code></pre>
+<p>但 <code>instanceof</code> 只能用来判断对象类型，原始类型不可以。并且所有对象类型 <code>instanceof Object</code> 都是 <code>true</code>。</p>
+<pre><code class="language-js">[] instanceof Object; // true
+</code></pre>
+<h5>Array.isArray()</h5>
+<p>功能：用来判断对象是否为数组</p>
+<h6>instanceof 与 isArray</h6>
+<p>当检测 <code>Array</code> 实例时，<code>Array.isArray</code> 优于 <code>instanceof</code> ，因为 <code>Array.isArray</code> 可以检测出 <code>iframes</code></p>
+<pre><code class="language-js">var iframe = document.createElement(&quot;iframe&quot;);
+document.body.appendChild(iframe);
+xArray = window.frames[window.frames.length - 1].Array;
+var arr = new xArray(1, 2, 3); // [1,2,3]
+
+// Correctly checking for Array
+Array.isArray(arr); // true
+Object.prototype.toString.call(arr); // true
+// Considered harmful, because doesn't work though iframes
+arr instanceof Array; // false
+</code></pre>
+<h6>Array.isArray() 与 Object.prototype.toString.call()</h6>
+<p><code>Array.isArray()</code>是 ES6 新增的方法，当不存在 <code>Array.isArray()</code> ，可以用 <code>Object.prototype.toString.call()</code> 实现。</p>
+<pre><code class="language-js">if (!Array.isArray) {
+  Array.isArray = function (arg) {
+    return Object.prototype.toString.call(arg) === &quot;[object Array]&quot;;
+  };
+}
+</code></pre>
+<p>对于性能问题，测试几遍的结果 <code>Array.isArray</code> 的性能最好，<code>instanceof</code> 比 <code>toString.call</code> 稍微好了一点点</p>
+<h5>typeof</h5>
+<p><code>typeof</code> 只能检测 基本数据类型，包括 <code>boolean</code>、<code>undefined</code>、<code>string</code>、<code>number</code>、<code>symbol</code>，而 <code>null</code> ,<code>Array</code>、<code>Object</code> ,使用 typeof 出来都是 <code>Object</code>。无法检测具体是哪种引用类型。</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q22-%E6%9C%89%E4%BB%A5%E4%B8%8B-3-%E4%B8%AA%E5%88%A4%E6%96%AD%E6%95%B0%E7%BB%84%E7%9A%84%E6%96%B9%E6%B3%95-%E8%AF%B7%E5%88%86%E5%88%AB%E4%BB%8B%E7%BB%8D%E5%AE%83%E4%BB%AC%E4%B9%8B%E9%97%B4%E7%9A%84%E5%8C%BA%E5%88%AB%E5%92%8C%E4%BC%98%E5%8A%A3-Object-prototype-toString-c.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,43 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q98 写出如下代码的打印结果 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q98 写出如下代码的打印结果</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/151">写出如下代码的打印结果</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<h6>题目</h6>
+<pre><code class="language-js">function changeObjProperty(o) {
+  o.siteUrl = &quot;http://www.baidu.com&quot;;
+  o = new Object();
+  o.siteUrl = &quot;http://www.google.com&quot;;
+}
+let webSite = new Object();
+changeObjProperty(webSite);
+console.log(webSite.siteUrl);
+</code></pre>
+<h6>回答</h6>
+<p>函数的形参是值的传递，传递对象的话，函数接受的是这个对象的指针。</p>
+<p>所以答案是 <code>http://www.baidu.com</code></p>
+<pre><code class="language-js">// 这里把o改成a
+// webSite引用地址的值copy给a了
+function changeObjProperty(a) {
+  // 改变对应地址内的对象属性值
+  a.siteUrl = &quot;http://www.baidu.com&quot;;
+  // 变量a指向新的地址 以后的变动和旧地址无关
+  a = new Object();
+  a.siteUrl = &quot;http://www.google.com&quot;;
+  a.name = 456;
+}
+var webSite = new Object();
+webSite.name = &quot;123&quot;;
+changeObjProperty(webSite);
+console.log(webSite); // {name: 123, siteUrl: 'http://www.baidu.com'}
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q98-%E5%86%99%E5%87%BA%E5%A6%82%E4%B8%8B%E4%BB%A3%E7%A0%81%E7%9A%84%E6%89%93%E5%8D%B0%E7%BB%93%E6%9E%9C.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

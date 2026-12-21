@@ -1,0 +1,49 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>WSL报错 fatal unable to look up github com port 9418 Temp · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Linux</div><h1>WSL报错 fatal unable to look up github com port 9418 Temp</h1><blockquote>
+<p>原文解决方式：<a href="https://github.com/microsoft/WSL/issues/5256">WSL2 DNS issues</a></p>
+</blockquote>
+<h4>环境</h4>
+<p>本人环境是 wsl1，Ubuntu</p>
+<h4>报错情况</h4>
+<p>无法更新 github 上的代码，报错如下：</p>
+<pre><code class="language-shell">fatal: unable to look up github.com (port 9418) (Temporary failure in name resolution)
+</code></pre>
+<p>意思就是网络不行，会发现去 ping google 等都不行</p>
+<h4>解决方式</h4>
+<p>Incredibly unhelpful.</p>
+<p>It is the issue for many people, it is the same in issue trackers/forums/etc across the internet.</p>
+<p>The WSL instance cannot resolve domain names. Editing resolv.conf to point to a functioning nameserver &quot;works&quot; for the duration of the session, but as soon as the distro is rebooted resolv.conf is regenerated using WSL's original template. Because <code>etc/resolv.conf</code> is actually a symlink to <code>run/resolvconf/resolv.conf</code></p>
+<p>Steps that have worked for me:</p>
+<ol>
+<li>Boot your distro.</li>
+<li></li>
+</ol>
+<pre><code class="language-bash">cd ~/../../etc
+</code></pre>
+<ol start="3">
+<li>Create <code>wsl.conf</code>, however you see fit. <code>sudo vim wsl.conf</code>, <code>sudo touch wsl.conf</code> and edit it later, whatever.</li>
+<li>Add these lines to <code>wsl.conf</code>:</li>
+</ol>
+<pre><code class="language-ini">[network]
+generateResolvConf=false
+</code></pre>
+<ol start="5">
+<li><code>exit</code> or in Windows cmd <code>wsl --terminate [YourDistroName]</code></li>
+<li>Boot your distro.
+At this point, thanks to wsl.conf, run/resolvconf should no longer exist and will never be created again.</li>
+<li></li>
+</ol>
+<pre><code class="language-bash">cd ~/../../etc
+</code></pre>
+<ol start="8">
+<li><code>sudo rm resolv.conf</code> - this deletes the existing symlink file.</li>
+<li>Create a new <code>resolv.conf</code>, however you see fit. <code>sudo vim resolv.conf</code>, <code>sudo touch resolv.conf</code> and edit it later, whatever.</li>
+<li>Add this line to <code>resolv.conf</code>:</li>
+</ol>
+<pre><code class="language-nginx">nameserver 8.8.8.8
+</code></pre>
+<p>replace 8.8.8.8 with your preferred functional nameserver. 11. <code>exit</code> or in Windows cmd <code>wsl --terminate [YourDistroName]</code> 12. <code>wsl --shutdown</code> just to be sure that you've definitely killed everything. 13. Boot your distro. 14. Confirm that your resolv.conf changes are still in effect, or just ping a domain name and cry tears of joy after struggling to get this working for far too fucking long.</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/linux/2021-06-17-WSL%E6%8A%A5%E9%94%99-fatal-unable-to-look-up-github-com-port-9418-Temp.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

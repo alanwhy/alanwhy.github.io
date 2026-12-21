@@ -1,0 +1,55 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q33 下面的代码打印什么内容 为什么 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q33 下面的代码打印什么内容 为什么</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/48">下面的代码打印什么内容，为什么？</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>题目</h5>
+<pre><code class="language-js">var b = 10;
+(function b() {
+  b = 20;
+  console.log(b);
+})();
+</code></pre>
+<h5>正文回答</h5>
+<p>重点是：非匿名自执行函数，函数名只读。</p>
+<pre><code class="language-js">var b = 10;
+(function b() {
+  // 内部作用域，会先去查找是有已有变量b的声明，有就直接赋值20，确实有了呀。发现了具名函数 function b(){}，拿此b做赋值；
+  // IIFE的函数无法进行赋值（内部机制，类似const定义的常量），所以无效。
+  // （这里说的“内部机制”，想搞清楚，需要去查阅一些资料，弄明白IIFE在JS引擎的工作方式，堆栈存储IIFE的方式等）
+  b = 20;
+  console.log(b); // [Function b]
+  console.log(window.b); // 10，不是20
+})();
+</code></pre>
+<p>所以严格模式下能看到错误：<code>Uncaught TypeError: Assignment to constant variable</code></p>
+<pre><code class="language-js">var b = 10;
+(function b() {
+  &quot;use strict&quot;;
+  b = 20;
+  console.log(b);
+})(); // &quot;Uncaught TypeError: Assignment to constant variable.&quot;
+</code></pre>
+<pre><code class="language-js">var b = 10;
+(function b() {
+  window.b = 20;
+  console.log(b); // [Function b]
+  console.log(window.b); // 20是必然的
+})();
+</code></pre>
+<pre><code class="language-js">var b = 10;
+(function b() {
+  var b = 20; // IIFE内部变量
+  console.log(b); // 20
+  console.log(window.b); // 10
+})();
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q33-%E4%B8%8B%E9%9D%A2%E7%9A%84%E4%BB%A3%E7%A0%81%E6%89%93%E5%8D%B0%E4%BB%80%E4%B9%88%E5%86%85%E5%AE%B9-%E4%B8%BA%E4%BB%80%E4%B9%88.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

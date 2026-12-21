@@ -1,0 +1,355 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>阿里面试 有关symbol的一些知识 3 内置方法 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识</div><h1>阿里面试 有关symbol的一些知识 3 内置方法</h1><blockquote>
+<p>相关文章：<a href="https://www.jianshu.com/p/28917f8e1e38">【阿里面试】有关 symbol 的一些知识(1)-基础知识</a>
+<a href="https://www.jianshu.com/p/222eb18862ff">【阿里面试】有关 symbol 的一些知识(2)-实例</a>
+<a href="https://www.jianshu.com/p/e98c9dba7d83">【阿里面试】有关 symbol 的一些知识(3)-内置方法</a></p>
+</blockquote>
+<h4>内置的 Symbol 值</h4>
+<p>除了定义自己使用的 Symbol 值以外，ES6 还提供了 11 个内置的 <code>Symbol</code> 值，指向语言内部使用的方法。</p>
+<h5>1. <code>Symbol.hasInstance</code></h5>
+<p>对象的 <code>Symbol.hasInstance</code> 属性，指向一个内部方法。当其他对象使用 <code>instanceof</code> 运算符，判断是否为该对象的实例时，会调用这个方法。比如，<code>foo instanceof Foo</code> 在语言内部，实际调用的是 <code>Foo[Symbol.hasInstance](foo)</code>。</p>
+<pre><code class="language-js">class MyClass {
+  [Symbol.hasInstance](foo) {
+    return foo instanceof Array;
+  }
+}
+
+[1, 2, 3] instanceof new MyClass(); // true
+</code></pre>
+<p><code>MyClass</code> 是一个类，<code>new MyClass()</code>会返回一个实例。该实例的 <code>Symbol.hasInstance</code> 方法，会在进行 <code>instanceof</code> 运算时自动调用，判断左侧的运算子是否为 <code>Array</code> 的实例</p>
+<pre><code class="language-js">class Even {
+  static [Symbol.hasInstance](obj) {
+    return Number(obj) % 2 === 0;
+  }
+}
+
+// 等同于
+const Even = {
+  [Symbol.hasInstance](obj) {
+    return Number(obj) % 2 === 0;
+  },
+};
+
+1 instanceof Even; // false
+2 instanceof Even; // true
+12345 instanceof Even; // false
+</code></pre>
+<h5>2. <code>Symbol.isConcatSpreadable</code></h5>
+<p>对象的 <code>Symbol.isConcatSpreadable</code> 属性等于一个布尔值，表示该对象用于 <code>Array.prototype.concat()</code>时，是否可以展开。</p>
+<pre><code class="language-js">let arr1 = [&quot;c&quot;, &quot;d&quot;];
+[&quot;a&quot;, &quot;b&quot;].concat(arr1, &quot;e&quot;); // ['a', 'b', 'c', 'd', 'e']
+arr1[Symbol.isConcatSpreadable]; // undefined
+
+let arr2 = [&quot;c&quot;, &quot;d&quot;];
+arr2[Symbol.isConcatSpreadable] = false;
+[&quot;a&quot;, &quot;b&quot;].concat(arr2, &quot;e&quot;); // ['a', 'b', ['c','d'], 'e']
+</code></pre>
+<p>上面代码说明，数组的默认行为是可以展开，<code>Symbol.isConcatSpreadable</code> 默认等于 <code>undefined</code>。该属性等于 true 时，也有展开的效果。</p>
+<p><strong>类似数组的对象</strong>正好相反，默认不展开。它的 <code>Symbol.isConcatSpreadable</code> 属性设为 true，才可以展开。</p>
+<pre><code class="language-js">let obj = { length: 2, 0: &quot;c&quot;, 1: &quot;d&quot; };
+[&quot;a&quot;, &quot;b&quot;].concat(obj, &quot;e&quot;); // ['a', 'b', obj, 'e']
+
+obj[Symbol.isConcatSpreadable] = true;
+[&quot;a&quot;, &quot;b&quot;].concat(obj, &quot;e&quot;); // ['a', 'b', 'c', 'd', 'e']
+</code></pre>
+<p><code>Symbol.isConcatSpreadable</code> 属性也可以定义在类里面。</p>
+<pre><code class="language-js">class A1 extends Array {
+  constructor(args) {
+    super(args);
+    this[Symbol.isConcatSpreadable] = true;
+  }
+}
+class A2 extends Array {
+  constructor(args) {
+    super(args);
+  }
+  get [Symbol.isConcatSpreadable]() {
+    return false;
+  }
+}
+let a1 = new A1();
+a1[0] = 3;
+a1[1] = 4;
+let a2 = new A2();
+a2[0] = 5;
+a2[1] = 6;
+[1, 2].concat(a1).concat(a2);
+// [1, 2, 3, 4, [5, 6]]
+</code></pre>
+<p>注意，<code>Symbol.isConcatSpreadable</code> 的位置差异，A1 是定义在实例上，A2 是定义在类本身，效果相同。</p>
+<h5>3. <code>Symbol.species</code></h5>
+<p>对象的 <code>Symbol.species</code> 属性，指向一个构造函数。创建衍生对象时，会使用该属性。</p>
+<pre><code class="language-js">class MyArray extends Array {}
+
+const a = new MyArray(1, 2, 3);
+const b = a.map((x) =&gt; x);
+const c = a.filter((x) =&gt; x &gt; 1);
+
+b instanceof MyArray; // true
+c instanceof MyArray; // true
+</code></pre>
+<p><code>Symbol.species</code> 属性就是为了解决这个问题而提供的。现在，我们可以为 MyArray 设置 <code>Symbol.species</code> 属性。</p>
+<pre><code class="language-js">class MyArray extends Array {
+  // 由于定义了Symbol.species属性，创建衍生对象时就会使用这个属性返回的函数，作为构造函数。
+  static get [Symbol.species]() {
+    return Array;
+  }
+
+  // 默认的Symbol.species属性等同于下面的写法
+  // static get [Symbol.species]() {
+  //   return this;
+  // }
+}
+</code></pre>
+<pre><code class="language-js">class MyArray extends Array {
+  static get [Symbol.species]() {
+    return Array;
+  }
+}
+
+const a = new MyArray();
+const b = a.map((x) =&gt; x);
+
+b instanceof MyArray; // false
+b instanceof Array; // true
+</code></pre>
+<pre><code class="language-js">class T1 extends Promise {}
+
+class T2 extends Promise {
+  static get [Symbol.species]() {
+    return Promise;
+  }
+}
+
+new T1((r) =&gt; r()).then((v) =&gt; v) instanceof T1; // true
+new T2((r) =&gt; r()).then((v) =&gt; v) instanceof T2; // false
+</code></pre>
+<p>总之，<code>Symbol.species</code> 的作用在于，实例对象在运行过程中，需要再次调用自身的构造函数时，会调用该属性指定的构造函数。</p>
+<p>它主要的用途是，有些类库是在基类的基础上修改的，那么子类使用继承的方法时，作者可能希望返回基类的实例，而不是子类的实例。</p>
+<h5>4. <code>Symbol.match</code></h5>
+<p>对象的 <code>Symbol.match</code> 属性，指向一个函数。当执行 <code>str.match(myObject)</code>时，如果该属性存在，会调用它，返回该方法的返回值。</p>
+<pre><code class="language-js">String.prototype.match(regexp);
+// 等同于
+regexp[Symbol.match](this);
+
+class MyMatcher {
+  [Symbol.match](string) {
+    return &quot;hello world&quot;.indexOf(string);
+  }
+}
+
+&quot;e&quot;.match(new MyMatcher()); // 1
+</code></pre>
+<h5>5. <code>Symbol.replace</code></h5>
+<p>对象的 <code>Symbol.replace</code> 属性，指向一个方法，当该对象被 <code>String.prototype.replace</code> 方法调用时，会返回该方法的返回值。</p>
+<pre><code class="language-js">String.prototype.replace(searchValue, replaceValue);
+// 等同于
+searchValue[Symbol.replace](this, replaceValue);
+</code></pre>
+<pre><code class="language-js">const x = {};
+x[Symbol.replace] = (...s) =&gt; console.log(s);
+
+&quot;Hello&quot;.replace(x, &quot;World&quot;); // [&quot;Hello&quot;, &quot;World&quot;]
+</code></pre>
+<p><code>Symbol.replace</code> 方法会收到两个参数，第一个参数是 <code>replace</code> 方法正在作用的对象，上面例子是 Hello，第二个参数是替换后的值，上面例子是 World。</p>
+<h5>6. <code>Symbol.search</code></h5>
+<p>对象的 <code>Symbol.search</code> 属性，指向一个方法，当该对象被 <code>String.prototype.search</code> 方法调用时，会返回该方法的返回值。</p>
+<pre><code class="language-js">String.prototype.search(regexp);
+// 等同于
+regexp[Symbol.search](this);
+
+class MySearch {
+  constructor(value) {
+    this.value = value;
+  }
+  [Symbol.search](string) {
+    return string.indexOf(this.value);
+  }
+}
+&quot;foobar&quot;.search(new MySearch(&quot;foo&quot;)); // 0
+</code></pre>
+<h5>7. <code>Symbol.split</code></h5>
+<p>对象的 <code>Symbol.split</code> 属性，指向一个方法，当该对象被 <code>String.prototype.split</code> 方法调用时，会返回该方法的返回值。</p>
+<pre><code class="language-js">String.prototype.split(separator, limit);
+// 等同于
+separator[Symbol.split](this, limit);
+</code></pre>
+<pre><code class="language-js">// 使用Symbol.split方法，重新定义了字符串对象的split方法的行为，
+class MySplitter {
+  constructor(value) {
+    this.value = value;
+  }
+  [Symbol.split](string) {
+    let index = string.indexOf(this.value);
+    if (index === -1) {
+      return string;
+    }
+    return [string.substr(0, index), string.substr(index + this.value.length)];
+  }
+}
+
+&quot;foobar&quot;.split(new MySplitter(&quot;foo&quot;));
+// ['', 'bar']
+
+&quot;foobar&quot;.split(new MySplitter(&quot;bar&quot;));
+// ['foo', '']
+
+&quot;foobar&quot;.split(new MySplitter(&quot;baz&quot;));
+// 'foobar'
+</code></pre>
+<h5>8. <code>Symbol.iterator</code></h5>
+<p>对象的 <code>Symbol.iterator</code> 属性，指向该对象的默认遍历器方法。</p>
+<pre><code class="language-js">const myIterable = {};
+myIterable[Symbol.iterator] = function* () {
+  yield 1;
+  yield 2;
+  yield 3;
+};
+
+[...myIterable]; // [1, 2, 3]
+</code></pre>
+<p>对象进行 <code>for...of</code> 循环时，会调用 <code>Symbol.iterator</code> 方法，返回该对象的默认遍历器</p>
+<pre><code class="language-js">class Collection {
+  *[Symbol.iterator]() {
+    let i = 0;
+    while (this[i] !== undefined) {
+      yield this[i];
+      ++i;
+    }
+  }
+}
+
+let myCollection = new Collection();
+myCollection[0] = 1;
+myCollection[1] = 2;
+
+for (let value of myCollection) {
+  console.log(value);
+}
+// 1
+// 2
+</code></pre>
+<h5>9. <code>Symbol.toPrimitive</code></h5>
+<p>对象的 <code>Symbol.toPrimitive</code> 属性，指向一个方法。该对象被转为原始类型的值时，会调用这个方法，返回该对象对应的原始类型值。</p>
+<p><code>Symbol.toPrimitive</code> 被调用时，会接受一个字符串参数，表示当前运算的模式，一共有三种模式。</p>
+<ul>
+<li>Number：该场合需要转成数值</li>
+<li>String：该场合需要转成字符串</li>
+<li>Default：该场合可以转成数值，也可以转成字符串</li>
+</ul>
+<pre><code class="language-js">let obj = {
+  [Symbol.toPrimitive](hint) {
+    switch (hint) {
+      case &quot;number&quot;:
+        return 123;
+      case &quot;string&quot;:
+        return &quot;str&quot;;
+      case &quot;default&quot;:
+        return &quot;default&quot;;
+      default:
+        throw new Error();
+    }
+  },
+};
+
+2 * obj; // 246
+3 + obj; // '3default'
+obj == &quot;default&quot;; // true
+String(obj); // 'str'
+</code></pre>
+<h5>10. <code>Symbol.toStringTag</code></h5>
+<p>对象的 <code>Symbol.toStringTag</code> 属性，指向一个方法。在该对象上面调用 <code>Object.prototype.toString</code> 方法时，如果这个属性存在，它的返回值会出现在 <code>toString</code> 方法返回的字符串之中，表示对象的类型。也就是说，这个属性可以用来定制<code>[object Object]</code>或<code>[object Array]</code>中 <code>object</code> 后面的那个字符串。</p>
+<pre><code class="language-js">// 例一
+({ [Symbol.toStringTag]: &quot;Foo&quot; }.toString());
+// &quot;[object Foo]&quot;
+
+// 例二
+class Collection {
+  get [Symbol.toStringTag]() {
+    return &quot;xxx&quot;;
+  }
+}
+let x = new Collection();
+Object.prototype.toString.call(x); // &quot;[object xxx]&quot;
+</code></pre>
+<p>ES6 新增内置对象的 <code>Symbol.toStringTag</code> 属性值如下。</p>
+<ul>
+<li><code>JSON[Symbol.toStringTag]</code>：'JSON'</li>
+<li><code>Math[Symbol.toStringTag]</code>：'Math'</li>
+<li>Module 对象<code>M[Symbol.toStringTag]</code>：'Module'</li>
+<li><code>ArrayBuffer.prototype[Symbol.toStringTag]</code>：'ArrayBuffer'</li>
+<li><code>DataView.prototype[Symbol.toStringTag]</code>：'DataView'</li>
+<li><code>Map.prototype[Symbol.toStringTag]</code>：'Map'</li>
+<li><code>Promise.prototype[Symbol.toStringTag]</code>：'Promise'</li>
+<li><code>Set.prototype[Symbol.toStringTag]</code>：'Set'</li>
+<li><code>%TypedArray%.prototype[Symbol.toStringTag]</code>：'Uint8Array'等</li>
+<li><code>WeakMap.prototype[Symbol.toStringTag]</code>：'WeakMap'</li>
+<li><code>WeakSet.prototype[Symbol.toStringTag]</code>：'WeakSet'</li>
+<li><code>%MapIteratorPrototype%[Symbol.toStringTag]</code>：'Map Iterator'</li>
+<li><code>%SetIteratorPrototype%[Symbol.toStringTag]</code>：'Set Iterator'</li>
+<li><code>%StringIteratorPrototype%[Symbol.toStringTag]</code>：'String Iterator'</li>
+<li><code>Symbol.prototype[Symbol.toStringTag]</code>：'Symbol'</li>
+<li><code>Generator.prototype[Symbol.toStringTag]</code>：'Generator'</li>
+<li><code>GeneratorFunction.prototype[Symbol.toStringTag]</code>：'GeneratorFunction'</li>
+</ul>
+<h5>11. <code>Symbol.unscopables</code></h5>
+<p>对象的 <code>Symbol.unscopables</code> 属性，指向一个对象。该对象指定了使用 <code>with</code> 关键字时，哪些属性会被 <code>with</code> 环境排除。</p>
+<pre><code class="language-js">Array.prototype[Symbol.unscopables];
+// {
+//   copyWithin: true,
+//   entries: true,
+//   fill: true,
+//   find: true,
+//   findIndex: true,
+//   includes: true,
+//   keys: true
+// }
+
+Object.keys(Array.prototype[Symbol.unscopables]);
+// ['copyWithin', 'entries', 'fill', 'find', 'findIndex', 'includes', 'keys']
+</code></pre>
+<pre><code class="language-js">// 没有 unscopables 时
+class MyClass {
+  foo() {
+    return 1;
+  }
+}
+
+var foo = function () {
+  return 2;
+};
+
+with (MyClass.prototype) {
+  foo(); // 1
+}
+
+// 有 unscopables 时
+class MyClass {
+  foo() {
+    return 1;
+  }
+  get [Symbol.unscopables]() {
+    return { foo: true };
+  }
+}
+
+var foo = function () {
+  return 2;
+};
+
+with (MyClass.prototype) {
+  foo(); // 2
+}
+</code></pre>
+<p>上面代码通过指定 <code>Symbol.unscopables</code> 属性，使得 <code>with</code> 语法块不会在当前作用域寻找 <code>foo</code> 属性，即 <code>foo</code> 将指向外层作用域的变量。</p>
+<blockquote>
+<p><a href="https://developer.mozilla.org/zh-CN/docs/Web/JavaScript/Reference/Statements/with">MDN with 关键字</a></p>
+</blockquote>
+<blockquote>
+<p>原文：[# <a href="https://es6.ruanyifeng.com/">ECMAScript 6 入门</a>
+](<a href="https://es6.ruanyifeng.com/#docs/symbol">https://es6.ruanyifeng.com/#docs/symbol</a>)</p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/%E9%98%BF%E9%87%8C%E9%9D%A2%E8%AF%95-%E6%9C%89%E5%85%B3symbol%E7%9A%84%E4%B8%80%E4%BA%9B%E7%9F%A5%E8%AF%86-3-%E5%86%85%E7%BD%AE%E6%96%B9%E6%B3%95.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

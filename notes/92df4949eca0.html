@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>兼容多浏览器的js快速复制代码实现 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / web功能代码</div><h1>兼容多浏览器的js快速复制代码实现</h1><blockquote>
+<p>原文链接：<a href="http://www.miaoqiyuan.cn/p/js-copy">浅谈 JS 复制</a></p>
+</blockquote>
+<p>##需求
+点击按钮实现复制 用户名的功能 ##问题分析
+使用 window.clipboardData 实现了 IE 下的复制功能，但不支持 Chrome 等其他浏览器
+百度发现了 Zepto.js，非常好用 ##解决思路
+Chrome/Firefox 支持 Window.getSelection，做了简单的封装，替换掉 Zepto.js，有简化掉了很多代码 ##代码实现</p>
+<pre><code class="language-html">&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;zh-CN&quot;&gt;
+  &lt;head&gt;
+    &lt;meta charset=&quot;utf-8&quot; /&gt;
+    &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot; /&gt;
+    &lt;title&gt;JS复制 演示/支持IE、Chrome，兼容电脑、手机 - miaoqiyuan.cn&lt;/title&gt;
+    &lt;style type=&quot;text/css&quot;&gt;
+      html {
+      }
+
+      body {
+        margin: 0;
+        background: #eee;
+      }
+
+      h2 {
+        text-align: center;
+        font-family: &quot;Microsoft Yahei&quot;;
+      }
+
+      button {
+        float: right;
+      }
+
+      .demo-list {
+        width: 300px;
+        margin: 10px auto;
+      }
+
+      .demo-list-item {
+        background: #fafafa;
+        border: solid 5px #ddd;
+        border-radius: 15px;
+        padding: 15px;
+        margin-top: 15px;
+      }
+    &lt;/style&gt;
+    &lt;script type=&quot;text/javascript&quot;&gt;
+      function copy(domId) {
+        if (copyDom(document.getElementById(domId))) {
+          alert(&quot;复制成功&quot;);
+        } else {
+          alert(&quot;当前浏览器不支持&quot;);
+        }
+      }
+
+      function copyDom(dom) {
+        if (&quot;clipboardData&quot; in window) {
+          window.clipboardData.setData(&quot;Text&quot;, dom.value || dom.innerText || dom.innerHTML);
+        } else if (&quot;execCommand&quot; in document &amp;&amp; &quot;getSelection&quot; in window) {
+          var domType = &quot;input&quot;;
+          try {
+            dom.select();
+          } catch (e) {
+            domType = &quot;text&quot;;
+            window.getSelection().selectAllChildren(dom);
+          }
+          document.execCommand(&quot;Copy&quot;);
+          if (domType == &quot;input&quot;) {
+            dom.blur();
+          } else {
+            window.getSelection().empty();
+          }
+        } else {
+          return false;
+        }
+        return true;
+      }
+    &lt;/script&gt;
+  &lt;/head&gt;
+
+  &lt;body&gt;
+    &lt;h2&gt;&lt;a href=&quot;http://www.miaoqiyuan.cn/p/js-copy&quot;&gt;JS复制 演示/支持IE、Chrome，兼容电脑、手机&lt;/a&gt;&lt;/h2&gt;
+    &lt;div class=&quot;demo-list&quot;&gt;
+      &lt;div class=&quot;demo-list-item&quot;&gt;
+        &lt;button onclick=&quot;copy('demo_div');&quot;&gt;复制&lt;/button&gt;
+        &lt;div id=&quot;demo_div&quot;&gt;DIV&lt;/div&gt;
+      &lt;/div&gt;
+      &lt;div class=&quot;demo-list-item&quot;&gt;
+        &lt;button onclick=&quot;copy('demo_input');&quot;&gt;复制&lt;/button&gt;
+        &lt;input id=&quot;demo_input&quot; value=&quot;INPUT&quot; /&gt;&lt;br /&gt;(不支持iPhone)
+      &lt;/div&gt;
+      &lt;div class=&quot;demo-list-item&quot;&gt;
+        &lt;button onclick=&quot;copy('demo_textarea');&quot;&gt;复制&lt;/button&gt;
+        &lt;textarea id=&quot;demo_textarea&quot;&gt;TEXTAREA&lt;/textarea&gt;&lt;br /&gt;(不支持iPhone)
+      &lt;/div&gt;
+      &lt;div class=&quot;demo-list-item&quot;&gt;
+        &lt;button onclick=&quot;copy('demo_divs');&quot;&gt;复制&lt;/button&gt;
+        &lt;div id=&quot;demo_divs&quot;&gt;
+          &lt;p&gt;DIVS&lt;/p&gt;
+          &lt;p&gt;DIVS&lt;/p&gt;
+        &lt;/div&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/body&gt;
+&lt;/html&gt;
+</code></pre>
+<p>##测试地址
+<a href="http://www.miaoqiyuan.cn/products/copy.html">http://www.miaoqiyuan.cn/products/copy.html</a></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E5%8A%9F%E8%83%BD%E4%BB%A3%E7%A0%81/%E5%85%BC%E5%AE%B9%E5%A4%9A%E6%B5%8F%E8%A7%88%E5%99%A8%E7%9A%84js%E5%BF%AB%E9%80%9F%E5%A4%8D%E5%88%B6%E4%BB%A3%E7%A0%81%E5%AE%9E%E7%8E%B0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

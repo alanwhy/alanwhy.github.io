@@ -1,0 +1,94 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>linux安装docker · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Linux</div><h1>linux安装docker</h1><p>linux 安装 docker 入门，基于 centos7.7</p>
+<h6>1、先删除旧的版本(如果没有可以跳过)</h6>
+<pre><code class="language-shell">$ sudo yum remove docker \
+                  docker-client \
+                  docker-client-latest \
+                  docker-common \
+                  docker-latest \
+                  docker-latest-logrotate \
+                  docker-logrotate \
+                  docker-engine
+</code></pre>
+<h6>2、安装必须的依赖</h6>
+<pre><code class="language-shell">$ sudo yum install -y yum-utils \
+  device-mapper-persistent-data \
+  lvm2
+</code></pre>
+<p>添加 stable 的 Docker-ce 的源：</p>
+<pre><code class="language-shell">$ sudo yum-config-manager \
+    --add-repo \
+    https://download.docker.com/linux/centos/docker-ce.repo
+</code></pre>
+<h6>3、安装 docker-ce</h6>
+<pre><code class="language-bash">sudo yum install docker-ce docker-ce-cli containerd.io
+</code></pre>
+<h6>4、选择指定的安装版本(可选)</h6>
+<pre><code class="language-shell">$ yum list docker-ce --showduplicates | sort -r
+
+docker-ce.x86_64  3:18.09.1-3.el7                     docker-ce-stable
+docker-ce.x86_64  3:18.09.0-3.el7                     docker-ce-stable
+docker-ce.x86_64  18.06.1.ce-3.el7                    docker-ce-stable
+docker-ce.x86_64  18.06.0.ce-3.el7                    docker-ce-stable
+</code></pre>
+<p>我们来举个例子，比如我们要安装 3:18.09.1-3.el7 这个版本，使用如下命令结构：</p>
+<pre><code class="language-shell">sudo yum install docker-ce-&lt;VERSION_STRING&gt; docker-ce-cli-&lt;VERSION_STRING&gt; containerd.io
+</code></pre>
+<p>命令说明：
+第一部分是 docker-ce，第二部分是版本号 18.09.1，看明白了吗？就是这样子：</p>
+<pre><code class="language-shell">sudo yum install -y docker-ce-18.09.1 docker-ce-cli-18.09.1
+</code></pre>
+<h6>5、启动服务并测试一下</h6>
+<pre><code class="language-shell"># 启动服务
+sudo systemctl start docker
+
+# 来一个Hello World吧
+sudo docker run hello-world
+Unable to find image 'hello-world:latest' locally
+latest: Pulling from library/hello-world
+1b930d010525: Pull complete
+Digest: sha256:2557e3c07ed1e38f26e389462d03ed943586f744621577a99efb77324b0fe535
+Status: Downloaded newer image for hello-world:latest
+
+Hello from Docker!
+This message shows that your installation appears to be working correctly.
+
+To generate this message, Docker took the following steps:
+ 1. The Docker client contacted the Docker daemon.
+ 2. The Docker daemon pulled the &quot;hello-world&quot; image from the Docker Hub.
+    (amd64)
+ 3. The Docker daemon created a new container from that image which runs the
+    executable that produces the output you are currently reading.
+ 4. The Docker daemon streamed that output to the Docker client, which sent it
+    to your terminal.
+
+To try something more ambitious, you can run an Ubuntu container with:
+ $ docker run -it ubuntu bash
+
+Share images, automate workflows, and more with a free Docker ID:
+ https://hub.docker.com/
+
+For more examples and ideas, visit:
+ https://docs.docker.com/get-started/
+</code></pre>
+<h6>6、关于升级&amp;删除</h6>
+<p>升级：</p>
+<pre><code class="language-shell"># 更新所有
+yum -y update
+
+# 更新指定
+yum -y update docker-ce docker-ce-cli containerd.io
+</code></pre>
+<p>删除：</p>
+<pre><code class="language-shell">sudo yum remove docker-ce
+
+# 删除文件系统
+sudo rm -rf /var/lib/docker
+</code></pre>
+<blockquote>
+<p>原文链接：<a href="https://www.toimc.com/docker%E5%85%A5%E9%97%A8%E4%B9%8B%E5%AE%89%E8%A3%85%E6%95%99%E7%A8%8B/#more">Docker 入门之安装教程</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/linux/linux%E5%AE%89%E8%A3%85docker.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q62 redux 为什么要把 reducer 设计成纯函数 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q62 redux 为什么要把 reducer 设计成纯函数</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/107">redux 为什么要把 reducer 设计成纯函数</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<p>首先命题应当改一下，中文有歧义，可能改为 “redux 中的 reducer 为什么必须（最好）是纯函数“，我想表达的意思是，<code>redux</code> 没有强制你 <code>reducer</code> 是个纯函数，事实上，没有人能通过框架限制判断一个函数是否是纯函数，所以题目中的'设计成'这个短语貌似在说 <code>redux</code> 已经把 <code>reducer</code> 强制规定是纯函数了。这回让你怀疑你对 <code>redux</code> 的认知。</p>
+<p>正文如下</p>
+<p>然后说一下为什么 <code>reducer</code> 最好是纯函数，首先你得看看文档怎么说 <code>reducer</code> 的作用的，‘接收旧的 <code>state</code> 和 <code>action</code>，返回新的 <code>state</code>’，您可得瞧好咯，他就是起一个对数据做简单处理后返回 <code>state</code> 的作用，为什么只起这个作用，这时用设计这个词回答这个问题才恰当，因为 <code>redux</code> 把 <code>reducer</code> 设计成只负责这个作用。</p>
+<p>很白痴的问答对吧，所以题目的答案也就简单了，<code>reducer</code> 的职责不允许有副作用，副作用简单来说就是不确定性，如果 <code>reducer</code> 有副作用，那么返回的 <code>state</code> 就不确定</p>
+<p>举个例子，你的 <code>reducer</code> 就做了一个 <code>value = value + 1</code> 这个逻辑，然后返回 <code>state</code> 为<code>{value}</code>，ok，这个过程太 jr 纯了，然后你可能觉得要加个请求来取得 value 后再加 1，那么你的逻辑就是 <code>value = getValue() + 1</code>, <code>getValue</code> 是个请求函数，返回一个值，这种情况，退一万步讲，如果你的网络请求这次出错，那么 <code>getValue</code> 就返回的不是一个数值，value 就不确定了，所以 <code>return</code> 的 <code>state</code> 你也不确定了，前端 UI 拿到的数据也不确定了，所以就是这个环节引入了副作用，他娘的 <code>redux</code> 设计好的规范就被你破坏了，<code>redux</code> 就没卵用了。到此为止这个问题回答完了，我没有说什么上面几个 jr 说的教科书的理论，甚至还加了些脏话。请原谅，这只是戏剧需要。</p>
+<p>最后我回答下如何解决这个副作用，实际上也很白痴的问题，这里的请求可以放在 <code>reducer</code> 之前，你先请求，该做出错处理的就做出错处理，等拿到实际数据后在发送 <code>action</code> 来调用 <code>reducer</code>。这样通过前移副作用的方式，使 <code>reducer</code> 变得纯洁。</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q62-redux-%E4%B8%BA%E4%BB%80%E4%B9%88%E8%A6%81%E6%8A%8A-reducer-%E8%AE%BE%E8%AE%A1%E6%88%90%E7%BA%AF%E5%87%BD%E6%95%B0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

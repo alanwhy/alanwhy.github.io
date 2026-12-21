@@ -1,0 +1,124 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q83 var let 和 const 区别的实现原理是什么 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q83 var let 和 const 区别的实现原理是什么</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/133">var、let 和 const 区别的实现原理是什么</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<h6>第一次质疑</h6>
+<p>我第一次质疑我的理解是在遇到 for 循环的时候，代码如下。</p>
+<pre><code class="language-js">// 代码段1
+var liList = document.querySelectorAll(&quot;li&quot;); // 共5个li
+for (var i = 0; i &lt; liList.length; i++) {
+  liList[i].onclick = function () {
+    console.log(i);
+  };
+}
+</code></pre>
+<p>大家都知道依次点击 li 会打印出 5 个 5。如果把 var i 改成 let i，就会分别打印出 0、1、2、3、4：</p>
+<pre><code class="language-js">// 代码段2
+var liList = document.querySelectorAll(&quot;li&quot;); // 共5个li
+for (let i = 0; i &lt; liList.length; i++) {
+  liList[i].onclick = function () {
+    console.log(i);
+  };
+}
+</code></pre>
+<p>然而，用我之前的知识来理解这个代码是不能自圆其说的。因为代码中依然只声明了一个 i，在 for 循环结束后，i 的值还是会变成 5 才对。</p>
+<h6>第二次质疑</h6>
+<p>我在 StackOverflow 上闲逛的时候，无意中发现了一个是关于「let 到底有没有提升」的问题：</p>
+<p><a href="https://stackoverflow.com/questions/31219420/are-variables-declared-with-let-or-const-hoisted">Are variables declared with let or const not hoisted in ES6?</a></p>
+<p>其中一个高票回答认为 JS 中所有的声明（var/let/const/function/class），都存在提升，理由是如下代码：</p>
+<pre><code class="language-js">x = &quot;global&quot;;
+// function scope:
+(function() {
+    x; // not &quot;global&quot;
+    var/let/… x;
+}());
+// block scope (not for `var`s):
+{
+    x; // not &quot;global&quot;
+    let/const/… x;
+}
+</code></pre>
+<p>我觉得他说得挺有道理的。于是我又去 MDN 和 ECMAScript 翻了翻，发现两处疑点：</p>
+<ol>
+<li>MDN 关于 let 是否存在提升的章节，被编辑了两次，第一次说存在提升，第二次说不存在提升（参考 2017 年 3 月 10 号的变更记录）。也就是说 MDN 的维护者都在这个问题上产生过分歧，更何况我们了。</li>
+<li>ES 文档里出现了「var/let hoisting」字样。</li>
+</ol>
+<h6>创建、初始化和赋值</h6>
+<h6>我们来看看 var 声明的「创建、初始化和赋值」过程</h6>
+<pre><code class="language-js">function fn() {
+  var x = 1;
+  var y = 2;
+}
+fn();
+</code></pre>
+<p>在执行 fn 时，会有以下过程（不完全）：</p>
+<ol>
+<li>进入 fn，为 fn 创建一个环境。</li>
+<li>找到 fn 中所有用 var 声明的变量，在这个环境中「创建」这些变量（即 x 和 y）。</li>
+<li>将这些变量「初始化」为 undefined。</li>
+<li>开始执行代码</li>
+<li>x = 1 将 x 变量「赋值」为 1</li>
+<li>y = 2 将 y 变量「赋值」为 2</li>
+</ol>
+<p>也就是说 var 声明会在代码执行之前就将「创建变量，并将其初始化为 undefined」。</p>
+<p>这就解释了为什么在 var x = 1 之前 console.log(x) 会得到 undefined。</p>
+<h6>接下来来看 function 声明的「创建、初始化和赋值」过程</h6>
+<pre><code class="language-js">fn2();
+function fn2() {
+  console.log(2);
+}
+</code></pre>
+<p>JS 引擎会有以下过程：</p>
+<ol>
+<li>找到所有用 function 声明的变量，在环境中「创建」这些变量。</li>
+<li>将这些变量「初始化」并「赋值」为 function(){ console.log(2) }。</li>
+<li>开始执行代码 fn2()</li>
+</ol>
+<p>也就是说 function 声明会在代码执行之前就「创建、初始化并赋值」。</p>
+<h6>接下来看 let 声明的「创建、初始化和赋值」过程</h6>
+<pre><code class="language-js">{
+  let x = 1;
+  x = 2;
+}
+</code></pre>
+<p>我们只看 {} 里面的过程：</p>
+<ol>
+<li>找到所有用 let 声明的变量，在环境中「创建」这些变量</li>
+<li>开始执行代码（注意现在还没有初始化）</li>
+<li>执行 x = 1，将 x 「初始化」为 1（这并不是一次赋值，如果代码是 let x，就将 x 初始化为 undefined）</li>
+<li>执行 x = 2，对 x 进行「赋值」</li>
+</ol>
+<p>这就解释了为什么在 let x 之前使用 x 会报错：</p>
+<pre><code class="language-js">let x = &quot;global&quot;;
+{
+  console.log(x); // Uncaught ReferenceError: x is not defined
+  let x = 1;
+}
+</code></pre>
+<p>原因有两个</p>
+<ol>
+<li>console.log(x) 中的 x 指的是下面的 x，而不是全局的 x</li>
+<li>执行 log 时 x 还没「初始化」，所以不能使用（也就是所谓的暂时死区）</li>
+</ol>
+<p>看到这里，你应该明白了 let 到底有没有提升：</p>
+<ol>
+<li>let 的「创建」过程被提升了，但是初始化没有提升。</li>
+<li>var 的「创建」和「初始化」都被提升了。</li>
+<li>function 的「创建」「初始化」和「赋值」都被提升了。</li>
+</ol>
+<p>最后看 const，其实 const 和 let 只有一个区别，那就是 const 只有「创建」和「初始化」，没有「赋值」过程。</p>
+<p>所谓暂时死区，就是<strong>不能在初始化之前，使用变量</strong>。</p>
+<blockquote>
+<p>原文：<a href="https://fangyinghang.com/let-in-js/">我用了两个月的时间才理解 let</a></p>
+</blockquote>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q83-var-let-%E5%92%8C-const-%E5%8C%BA%E5%88%AB%E7%9A%84%E5%AE%9E%E7%8E%B0%E5%8E%9F%E7%90%86%E6%98%AF%E4%BB%80%E4%B9%88.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

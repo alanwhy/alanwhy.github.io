@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q5 介绍下深度优先遍历和广度优先遍历 如何实现 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q5 介绍下深度优先遍历和广度优先遍历 如何实现</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/9">介绍下深度优先遍历和广度优先遍历，如何实现？</a></p>
+</blockquote>
+<h4>正文回答</h4>
+<pre><code class="language-html">&lt;div class=&quot;parent&quot;&gt;
+  &lt;div class=&quot;child-1&quot;&gt;
+    &lt;div class=&quot;child-1-1&quot;&gt;
+      &lt;div class=&quot;child-1-1-1&quot;&gt;a&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;child-1-2&quot;&gt;
+      &lt;div class=&quot;child-1-2-1&quot;&gt;b&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;child-1-3&quot;&gt;c&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;child-2&quot;&gt;
+    &lt;div class=&quot;child-2-1&quot;&gt;d&lt;/div&gt;
+    &lt;div class=&quot;child-2-2&quot;&gt;e&lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;child-3&quot;&gt;
+    &lt;div class=&quot;child-3-1&quot;&gt;f&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+</code></pre>
+<h5>深度优先遍历 DFS 与树的先序遍历比较类似</h5>
+<p>找到一个节点后，把它的后辈都找出来，最常用递归法。</p>
+<pre><code class="language-js">let deepTraversal1 = (node, nodeList = []) =&gt; {
+  if (node !== null) {
+    nodeList.push(node);
+    let children = node.children;
+    for (let i = 0; i &lt; children.length; i++) {
+      deepTraversal1(children[i], nodeList);
+    }
+  }
+  return nodeList;
+};
+
+let deepTraversal2 = (node) =&gt; {
+  let nodes = [];
+  if (node !== null) {
+    nodes.push(node);
+    let children = node.children;
+    for (let i = 0; i &lt; children.length; i++) {
+      nodes = nodes.concat(deepTraversal2(children[i]));
+    }
+  }
+  return nodes;
+};
+
+// 非递归
+let deepTraversal3 = (node) =&gt; {
+  let stack = [];
+  let nodes = [];
+  if (node) {
+    // 推入当前处理的node
+    stack.push(node);
+    while (stack.length) {
+      let item = stack.pop();
+      let children = item.children;
+      nodes.push(item);
+      // node = [] stack = [parent]
+      // node = [parent] stack = [child3,child2,child1]
+      // node = [parent, child1] stack = [child3,child2,child1-2,child1-1]
+      // node = [parent, child1-1] stack = [child3,child2,child1-2]
+      for (let i = children.length - 1; i &gt;= 0; i--) {
+        stack.push(children[i]);
+      }
+    }
+  }
+  return nodes;
+};
+</code></pre>
+<h5>广度优先遍历</h5>
+<p>找到一个节点后，把他同级的兄弟节点都找出来放在前边，把孩子放到后边，最常用 while</p>
+<pre><code class="language-js">let widthTraversal2 = (node) =&gt; {
+  let nodes = [];
+  let queue = [];
+  if (node) {
+    queue.push(node);
+    while (queue.length) {
+      let item = queue.shift();
+      let children = item.children;
+      nodes.push(item);
+      // 队列，先进先出
+      // nodes = [] queue = [parent]
+      // nodes = [parent] queue = [child1,child2,child3]
+      // nodes = [parent, child1] queue = [child2,child3,child1-1,child1-2]
+      // nodes = [parent,child1,child2]
+      for (let i = 0; i &lt; children.length; i++) {
+        queue.push(children[i]);
+      }
+    }
+  }
+  return nodes;
+};
+</code></pre>
+<h5>应用场景</h5>
+<p>对象的深拷贝</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q5-%E4%BB%8B%E7%BB%8D%E4%B8%8B%E6%B7%B1%E5%BA%A6%E4%BC%98%E5%85%88%E9%81%8D%E5%8E%86%E5%92%8C%E5%B9%BF%E5%BA%A6%E4%BC%98%E5%85%88%E9%81%8D%E5%8E%86-%E5%A6%82%E4%BD%95%E5%AE%9E%E7%8E%B0.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

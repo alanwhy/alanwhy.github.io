@@ -1,0 +1,42 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q97 React 和 Vue 的 diff 时间复杂度从 O n 3 优化到 O n 那么 O n 3 和 O n · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q97 React 和 Vue 的 diff 时间复杂度从 O n 3 优化到 O n 那么 O n 3 和 O n</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/151">React 和 Vue 的 diff 时间复杂度从 O(n^3) 优化到 O(n) ，那么 O(n^3) 和 O(n) 是如何计算出来的？</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<p>原问题标题“React 和 Vue 的 diff 时间复杂度从 O(n^3) 优化到 O(n) ，那么 O(n^3) 和 O(n) 是如何计算出来的？ ”</p>
+<ol>
+<li>这里的 n 指的是页面的 VDOM 节点数，这个不太严谨。如果更严谨一点，我们应该假设变化之前的节点数为 m，变化之后的节点数为 n。</li>
+<li>React 和 Vue 做优化的前提是“放弃了最优解“，本质上是一种权衡，有利有弊。</li>
+</ol>
+<p>React 和 Vue 做的假设是：</p>
+<ul>
+<li>检测 VDOM 的变化只发生在同一层</li>
+<li>检测 VDOM 的变化依赖于用户指定的 key</li>
+</ul>
+<p>如果变化发生在不同层或者同样的元素用户指定了不同的 key 或者不同元素用户指定同样的 key，React 和 Vue 都不会检测到，就会发生莫名其妙的问题。</p>
+<p>但是 React 认为，前端碰到上面的第一种情况概率很小，第二种情况又可以通过提示用户，让用户去解决，因此这个取舍是值得的。 没有牺牲空间复杂度，却换来了在大多数情况下时间上的巨大提升。</p>
+<h6>基本概念</h6>
+<p>其实这是一个典型的最小编辑距离的问题，相关算法有很多，比如 Git 中，提交之前会进行一次对象的 diff 操作，就是用的这个最小距离编辑算法。</p>
+<p>对于树，我们也是一样的，我们定义三种操作，用来将一棵树转化为另外一棵树：</p>
+<ul>
+<li>删除：删除一个节点，将它的 children 交给它的父节点</li>
+<li>插入：在 children 中 插入一个节点</li>
+<li>修改：修改节点的值</li>
+</ul>
+<p>事实上，从一棵树转化为另外一棵树，我们有很多方式，我们要找到最少的。</p>
+<p>直观的方式是用动态规划，通过这种记忆化搜索减少时间复杂度。</p>
+<p>确切地说，树的最小距离编辑算法的时间复杂度是 <code>O(n^2m(1+logmn))</code>,
+我们假设 m 与 n 同阶， 就会变成 <code>O(n^3)</code>。</p>
+<h6>大佬回答</h6>
+<p>Virtual DOM render + diff 显然比渲染 html 字符串要慢，但是！它依然是纯 js 层面的计算，比起后面的 DOM 操作来说，依然便宜了太多。可以看到，innerHTML 的总计算量不管是 js 计算还是 DOM 操作都是和整个界面的大小相关，但 Virtual DOM 的计算量里面，只有 js 计算和界面大小相关，DOM 操作是和数据的变动量相关的。前面说了，和 DOM 操作比起来，js 计算是极其便宜的。</p>
+<p>这才是为什么要有 Virtual DOM：它保证了 1）不管你的数据变化多少，每次重绘的性能都可以接受；2) 你依然可以用类似 innerHTML 的思路去写你的应用。</p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q97-React-%E5%92%8C-Vue-%E7%9A%84-diff-%E6%97%B6%E9%97%B4%E5%A4%8D%E6%9D%82%E5%BA%A6%E4%BB%8E-O-n-3-%E4%BC%98%E5%8C%96%E5%88%B0-O-n-%E9%82%A3%E4%B9%88-O-n-3-%E5%92%8C-O-n.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

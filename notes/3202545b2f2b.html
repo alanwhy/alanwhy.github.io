@@ -1,0 +1,127 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vue SuperMap iClient for Leaflet开发 兼容IE配置 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / SuperMap</div><h1>Vue SuperMap iClient for Leaflet开发 兼容IE配置</h1><h4>一、开发环境说明</h4>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-cee9b9f69c8fccde.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h4>二、配置引入步骤（采用 ES6 import 方式）</h4>
+<h6>1、安装依赖包</h6>
+<p>采用<code>vue-cli3</code>进行 vue 项目的初始化，根据 <a href="http://iclient.supermap.io/web/introduction/leafletDevelop.html#Ready">supermap 官网步骤</a> 引入 leaflet 以及 supermap iclient for leaflet 安装包</p>
+<pre><code class="language-shell">npm install leaflet
+</code></pre>
+<pre><code class="language-shell">npm install @supermap/iclient-leaflet
+</code></pre>
+<h6>说明</h6>
+<p><a href="https://www.npmjs.com/package/@supermap/iclient-leaflet">@supermap/iclient-leaflet</a> 截止文章最后修改时间是 10.0.0 的版本 所依赖的 <a href="https://www.npmjs.com/package/leaflet">leaflet</a> 的版本是 1.5.1
+iclient-leaflet v9.1.2 等 9 的版本依赖于 leaflet 1.3.1 的版本</p>
+<h6>2、引入依赖包</h6>
+<p>在 vue 项目的 main.js 中全局引入</p>
+<pre><code class="language-javascript">import Vue from &quot;vue&quot;;
+import App from &quot;./App.vue&quot;;
+import router from &quot;./router/router&quot;;
+import store from &quot;./store&quot;;
+import L from &quot;leaflet&quot;;
+import &quot;leaflet/dist/leaflet.css&quot;;
+import &quot;@supermap/iclient-leaflet&quot;;
+
+Vue.use(L);
+
+new Vue({
+  router,
+  store,
+  render: (h) =&gt; h(App),
+}).$mount(&quot;#app&quot;);
+</code></pre>
+<p>完成引入，接下来正常写代码即可。 ###三、存在的问题</p>
+<h6>1、IE 兼容问题 ######（1）配置<code>@babel/polyfill</code></h6>
+<p>安装 <code>@babel/polyfill</code></p>
+<pre><code class="language-shell">npm i @babel/polyfill
+</code></pre>
+<p>在<code>main.js</code>中的最上方引入</p>
+<pre><code class="language-shell">import '@babel/polyfill'
+import Vue from 'vue'
+import App from './App.vue'
+...
+</code></pre>
+<p>并在<code>babel.config.js</code>文件中配置如下</p>
+<pre><code class="language-js">module.exports = {
+  presets: [
+    [
+      &quot;@vue/app&quot;,
+      {
+        useBuiltIns: &quot;entry&quot;,
+      },
+    ],
+  ],
+};
+</code></pre>
+<p>如果是 vue-cli2.0 的项目，则在<code>webpack.config.js</code>中添加如下配置</p>
+<pre><code class="language-js">module.exports = {
+  entry: [&quot;babel-polyfill&quot;, &quot;./src/main.js&quot;],
+};
+</code></pre>
+<h6>（2）配置 <code>babel-loader</code></h6>
+<p>因为采用的是 es6 的 module 引入方式，ie 会不兼容，需要通过<code>babel-loader</code>进行转化，
+安装<code>babel-loader</code></p>
+<pre><code class="language-shell">npm i babel-loader
+</code></pre>
+<p>在 vue 工程的根目录新建一个文件 <code>vue.config.js</code>，配置参考 <a href="https://cli.vuejs.org/zh/config/">官方 api</a>
+<img src="https://upload-images.jianshu.io/upload_images/12877063-b2dd4feffa94bdbc.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="transpileDependencies.png" loading="lazy" referrerpolicy="no-referrer" />
+添加配置<code>transpileDependencies</code>，将 <code>node_modules</code> 下 supermap 的包名写进去
+其中 <code>@supermap/iclient-leaflet</code> 依赖了 <code>@supermap/iclient-common</code> 所以都要写进去，配置如下</p>
+<pre><code class="language-js">module.exports = {
+  lintOnSave: process.env.NODE_ENV !== &quot;production&quot;,
+  publicPath: &quot;./&quot;, // 基本路径
+  outputDir: &quot;dist&quot;, // 输出文件目录
+  productionSourceMap: false,
+  transpileDependencies: [&quot;@supermap/iclient-common&quot;, &quot;@supermap/iclient-leaflet&quot;],
+  devServer: {
+    host: &quot;0.0.0.0&quot;, // can be overwritten by process.env.HOST
+    port: 8080, // 端口配置
+    proxy: {},
+  },
+};
+</code></pre>
+<p>如果是 vue-cli2.0 的项目，则在<code>webpack.config.js</code>中添加如下配置
+参考：<a href="http://iclient.supermap.io/web/introduction/leafletDevelop.html#Import">iClient for Leafet 开发指南</a></p>
+<pre><code class="language-js">// 用 npm install 或者 cnpm install --by=npm 安装的依赖
+module: {
+  rules: [
+    {
+      // 使用babel-loader将ES6语法转换为ES5
+      test: /\.js$/,
+      include: [
+        path.resolve(__dirname, &quot;node_modules/@supermap/iclient-common&quot;),
+        path.resolve(__dirname, &quot;node_modules/@supermap/iclient-leaflet&quot;),
+        // 由于iClient对Elasticsearch的API进行了封装而Elasticsearch也使用了ES6的语法
+        path.resolve(__dirname, &quot;node_modules/elasticsearch&quot;),
+      ],
+      loader: &quot;babel-loader&quot;,
+      options: {
+        presets: [&quot;env&quot;],
+      },
+    },
+  ];
+}
+
+// 若您用 cnpm install 安装的依赖
+module: {
+  rules: [
+    {
+      // 使用babel-loader将ES6语法转换为ES5
+      test: /\.js$/,
+      include: [
+        path.resolve(__dirname, &quot;node_modules/_@supermap_iclient-common@10.0.0@@supermap/iclient-common&quot;),
+        path.resolve(__dirname, &quot;node_modules/_@supermap_iclient-leaflet@10.0.0@@supermap/iclient-leaflet&quot;),
+        // 由于iClient对Elasticsearch的API进行了封装而Elasticsearch也使用了ES6的语法
+        path.resolve(__dirname, &quot;node_modules/_elasticsearch@13.0.1@elasticsearch&quot;),
+      ],
+      loader: &quot;babel-loader&quot;,
+      options: {
+        presets: [&quot;env&quot;],
+      },
+    },
+  ];
+}
+</code></pre>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/SuperMap/Vue-SuperMap-iClient-for-Leaflet%E5%BC%80%E5%8F%91-%E5%85%BC%E5%AE%B9IE%E9%85%8D%E7%BD%AE.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

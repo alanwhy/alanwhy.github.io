@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q94 vue 在 v for 时给每项元素绑定事件需要用事件代理吗 为什么 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q94 vue 在 v for 时给每项元素绑定事件需要用事件代理吗 为什么</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/145">vue 在 v-for 时给每项元素绑定事件需要用事件代理吗？为什么？</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<p>首先我们需要知道事件代理主要有什么作用？</p>
+<ul>
+<li>事件代理能够避免我们逐个的去给元素新增和删除事件</li>
+<li>事件代理比每一个元素都绑定一个事件性能要更好</li>
+</ul>
+<p>事件代理作用主要是 2 个</p>
+<ol>
+<li>将事件处理程序代理到父节点，减少内存占用率</li>
+<li>动态生成子节点时能自动绑定事件处理程序到父节点</li>
+</ol>
+<p>这里我生成了十万个 <code>span</code> 节点，通过 performance monitor 来监控内存占用率和事件监听器的数量，对比以下 3 种情况</p>
+<pre><code class="language-html">&lt;!-- 1. 不使用事件代理，每个 span 节点绑定一个 click 事件，并指向同一个事件处理程序 --&gt;
+&lt;div&gt;
+  &lt;span v-for=&quot;(item,index) of 100000&quot; :key=&quot;index&quot; @click=&quot;handleClick&quot;&gt;
+    {{item}}
+  &lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- 2. 不使用事件代理，每个 span 节点绑定一个 click 事件，并指向不同的事件处理程序 --&gt;
+&lt;div&gt;
+  &lt;span v-for=&quot;(item,index) of 100000&quot; :key=&quot;index&quot; @click=&quot;function () {}&quot;&gt;
+    {{item}}
+  &lt;/span&gt;
+&lt;/div&gt;
+
+&lt;!-- 3. 使用事件代理 --&gt;
+&lt;div @click=&quot;handleClick&quot;&gt;
+  &lt;span v-for=&quot;(item,index) of 100000&quot; :key=&quot;index&quot;&gt; {{item}} &lt;/span&gt;
+&lt;/div&gt;
+</code></pre>
+<p>使用事件代理无论是监听器数量和内存占用率都比前两者要少</p>
+<p>同时对比 3 个图中监听器的数量以及我以往阅读 vue 源码的过程中，并没有发现 vue 会自动做事件代理，但是一般给 <code>v-for</code> 绑定事件时，都会让节点指向同一个事件处理程序（第二种情况可以运行，但是 eslint 会警告），一定程度上比每生成一个节点都绑定一个不同的事件处理程序性能好，但是监听器的数量仍不会变，所以使用事件代理会更好一点</p>
+<h6>从 vue 的角度上来看上面两点</h6>
+<ul>
+<li>在 <code>v-for</code> 中，我们直接用一个 <code>for</code> 循环就能在模板中将每个元素都绑定上事件，并且当组件销毁时，vue 也会自动给我们将所有的事件处理器都移除掉。所以事件代理能做到的第一点 vue 已经给我们做到了</li>
+<li>在 <code>v-for</code> 中，给元素绑定的都是相同的事件，所以除非上千行的元素需要加上事件，其实和使用事件代理的性能差别不大，所以也没必要用事件代理</li>
+</ul>
+<p><a href="https://forum.vuejs.org/t/is-event-delegation-necessary/3701/2">vue 源码没有做过事件代理</a></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q94-vue-%E5%9C%A8-v-for-%E6%97%B6%E7%BB%99%E6%AF%8F%E9%A1%B9%E5%85%83%E7%B4%A0%E7%BB%91%E5%AE%9A%E4%BA%8B%E4%BB%B6%E9%9C%80%E8%A6%81%E7%94%A8%E4%BA%8B%E4%BB%B6%E4%BB%A3%E7%90%86%E5%90%97-%E4%B8%BA%E4%BB%80%E4%B9%88.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

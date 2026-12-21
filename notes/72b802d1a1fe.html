@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>elasticdump 将一个es的数据迁移到另一个es中实践 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / elasticsearch</div><h1>elasticdump 将一个es的数据迁移到另一个es中实践</h1><h4>需求</h4>
+<ul>
+<li>elasticsearch 版本均为 6.3.2</li>
+<li>不同的索引和数据录入到了相同版本的却不同的 es 中</li>
+<li>不是整个 data 文件的拷贝，只是部分索引的迁移</li>
+</ul>
+<h4>使用工具 elasticdump</h4>
+<p>工具名称：elasticdump
+描述：用于移动和保存索引的工具（Tools for moving and saving indices.）
+npm 网站地址：<a href="https://www.npmjs.com/package/elasticdump">https://www.npmjs.com/package/elasticdump</a>
+最新的版本说明：Version 6.1.0 and higher of Elasticdump contains a change to the upload/dump process. This change allows for overlapping promise processing. The benefit of which is improved performance due increased parallel processing, but a side-effect exists where-by records (data-set) aren't processing in sequential order (ordering is no longer guaranteed)
+不准确翻译：Elasticdump 6.1.0 及更高版本包含对上载/转储过程的更改。此更改允许重叠的承诺处理。它的好处是由于增加了并行处理而提高了性能，但是存在一个副作用，即 by 记录（数据集）没有按顺序处理（不再保证排序）</p>
+<h4>安装</h4>
+<h6>1、使用 npm 进行 windows 上的全局安装</h6>
+<pre><code class="language-cmake">npm install elasticdump -g
+</code></pre>
+<h6>2、使用 docker</h6>
+<p>地址：<a href="https://hub.docker.com/r/taskrabbit/elasticsearch-dump/">https://hub.docker.com/r/taskrabbit/elasticsearch-dump/</a></p>
+<pre><code class="language-bash">docker pull taskrabbit/elasticsearch-dump
+</code></pre>
+<p>附 docker 的使用例子：</p>
+<pre><code class="language-dockerfile"># Copy an index from production to staging with mappings:
+docker run --rm -ti taskrabbit/elasticsearch-dump \
+  --input=http://production.es.com:9200/my_index \
+  --output=http://staging.es.com:9200/my_index \
+  --type=mapping
+docker run --rm -ti taskrabbit/elasticsearch-dump \
+  --input=http://production.es.com:9200/my_index \
+  --output=http://staging.es.com:9200/my_index \
+  --type=data
+
+# Backup index data to a file:
+docker run --rm -ti -v /data:/tmp taskrabbit/elasticsearch-dump \
+  --input=http://production.es.com:9200/my_index \
+  --output=/tmp/my_index_mapping.json \
+  --type=data
+</code></pre>
+<p>我没有使用 docker 的方式，是直接采用了直接在 windows 上全局安装</p>
+<h4>使用</h4>
+<p>elasticdump 通过将输入发送到输出工作。两者都可以是 Elasticsearch URL 或文件。</p>
+<p>Elasticsearch：</p>
+<ul>
+<li>format: <code>{protocol}://{host}:{port}/{index}</code></li>
+<li>example: <code>http://127.0.0.1:9200/my_index</code></li>
+</ul>
+<p>File:</p>
+<ul>
+<li>format: <code>{FilePath}</code></li>
+<li>example: <code>/Users/evantahler/Desktop/dump.json</code></li>
+</ul>
+<p>开始使用：
+type 为 mapping 是拷贝索引的构成</p>
+<pre><code class="language-routeros">elasticdump \
+  --input=http://192.168.0.1:9200/my_index \
+  --output=http://192.168.0.2:9200/my_index \
+  --type=mapping
+</code></pre>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-cff2a80248bd34b9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>type 为 data 是拷贝索引的数据，可以不用拷贝索引的构成直接拷贝数据</p>
+<pre><code class="language-routeros">elasticdump \
+  --input=http://production.es.com:9200/my_index \
+  --output=http://staging.es.com:9200/my_index \
+  --type=data
+</code></pre>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-9536e6598c1da5a4.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<h4>检查</h4>
+<p>通过 postman 或者浏览器请求<code>http://192.168.0.1:9200/_cat/indices</code>，查看导入索引的健康值，发现是不对的
+<img src="https://upload-images.jianshu.io/upload_images/12877063-e249d341d7b1b4d9.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>用 postman 进行<code>put</code>请求<code>http://192.168.0.1:9200/_settings</code>，参数设置</p>
+<pre><code class="language-json">{
+ &quot;index&quot;:{
+  &quot;number_of_replicas&quot;:0
+ }
+}
+</code></pre>
+<p><img src="https://upload-images.jianshu.io/upload_images/12877063-faf2fa878e553ec1.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p>修改索引健康值
+<img src="https://upload-images.jianshu.io/upload_images/12877063-c71c5ac553342c06.png?imageMogr2/auto-orient/strip%7CimageView2/2/w/1240" alt="image.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/elasticsearch/elasticdump-%E5%B0%86%E4%B8%80%E4%B8%AAes%E7%9A%84%E6%95%B0%E6%8D%AE%E8%BF%81%E7%A7%BB%E5%88%B0%E5%8F%A6%E4%B8%80%E4%B8%AAes%E4%B8%AD%E5%AE%9E%E8%B7%B5.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

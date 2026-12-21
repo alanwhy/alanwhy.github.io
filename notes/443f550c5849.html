@@ -1,0 +1,142 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>element-ui 打包 iconfont 乱码问题 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue</div><h1>element-ui 打包 iconfont 乱码问题</h1><h3>相关依赖版本说明</h3>
+<pre><code class="language-json">{
+  &quot;dependencies&quot;: {
+    &quot;element-ui&quot;: &quot;^2.15.9&quot;,
+    &quot;vue&quot;: &quot;^2.7.5&quot;
+  },
+  &quot;devDependencies&quot;: {
+    &quot;node-sass&quot;: &quot;^7.0.1&quot;,
+    &quot;sass-loader&quot;: &quot;^13.0.2&quot;
+  }
+}
+</code></pre>
+<h3>解决方案</h3>
+<h4>方案一</h4>
+<p>利用 <code>css-unicode-loader</code> 把 <code>dart-sass</code> 编译的图标转换一下</p>
+<pre><code class="language-js">// vue.config.js
+config.module.rules
+  .filter((rule) =&gt; {
+    return rule.test &amp;&amp; rule.test.toString().indexOf(&quot;scss&quot;) !== -1;
+  })
+  .forEach((rule) =&gt; {
+    rule.oneOf.forEach((oneOfRule) =&gt; {
+      oneOfRule.use.splice(
+        oneOfRule.use.indexOf(require.resolve(&quot;sass-loader&quot;)),
+        0,
+        {
+          loader: require.resolve(&quot;css-unicode-loader&quot;),
+        }
+      );
+    });
+  });
+</code></pre>
+<h4>方案二</h4>
+<pre><code class="language-js">css: {
+    loaderOptions: {
+        sass: {
+            additionalData: `@import &quot;@/styles/variables.scss&quot;;`, //引入全局变量
+            sassOptions: { outputStyle: &quot;expanded&quot; }, // 解决dart-sass导致的偶发性乱码
+        },
+    },
+},
+</code></pre>
+<h4>方案三（未尝试）</h4>
+<p>将自定义主题引入入口文件 <code>@import &quot;~element-ui/packages/theme-chalk/src/index.scss&quot;;</code> 中的内容解开引用，这里不去写具体内容，指的注意的是以下：</p>
+<p>注意将第一个 <code>@import &quot;./base.scss&quot;;</code> 再次解开为： <code>@import &quot;./common/transition.scss&quot;;</code> 也就是将 内部的./icon.scss 排除掉</p>
+<p>然后将 elementui 编译好的 icon.css 单独用 js 进行引入加载，即可解决</p>
+<pre><code class="language-scss">//这里写你的自定义主题变量配置
+
+$--color-primary: #4b6eef;
+
+//将入口文件的引用拆出来引用到这里
+
+@import &quot;~element-ui/packages/theme-chalk/src/pagination.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/dialog.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/autocomplete.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/dropdown.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/dropdown-menu.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/dropdown-item.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/menu.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/submenu.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/menu-item.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/menu-item-group.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/input.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/input-number.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/radio.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/radio-group.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/radio-button.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/checkbox.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/checkbox-button.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/checkbox-group.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/switch.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/select.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/button.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/button-group.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/table.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/table-column.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/date-picker.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/time-select.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/time-picker.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/popover.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/tooltip.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/message-box.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/breadcrumb.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/breadcrumb-item.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/form.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/form-item.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/tabs.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/tab-pane.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/tag.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/tree.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/alert.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/notification.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/slider.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/loading.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/row.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/col.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/upload.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/progress.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/spinner.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/message.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/badge.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/card.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/rate.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/steps.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/step.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/carousel.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/scrollbar.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/carousel-item.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/collapse.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/collapse-item.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/cascader.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/color-picker.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/transfer.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/container.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/header.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/aside.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/main.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/footer.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/timeline.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/timeline-item.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/link.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/divider.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/image.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/calendar.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/backtop.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/infinite-scroll.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/page-header.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/cascader-panel.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/avatar.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/drawer.scss&quot;;
+@import &quot;~element-ui/packages/theme-chalk/src/popconfirm.scss&quot;;
+
+// main.js
+@import &quot;element-ui/lib/theme-chalk/icon.css&quot;;
+</code></pre>
+<p>参考链接：<a href="https://github.com/ElemeFE/element/issues/21763">[Bug Report] 使用 dart-sass 打包 element icon 出现乱码 #21763</a>
+<a href="https://github.com/ElemeFE/element/issues/19247">页面刷新有时候 elementui 的字体图标会乱码</a></p>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/element-ui%E6%89%93%E5%8C%85iconfont%E4%B9%B1%E7%A0%81%E9%97%AE%E9%A2%98.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>

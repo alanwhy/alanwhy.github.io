@@ -1,0 +1,37 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q53 输出以下代码的执行结果并解释为什么 · alanwhy</title><link rel="stylesheet" href="../notes.css">
+<script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
+<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
+<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问</div><h1>前端100问 Q53 输出以下代码的执行结果并解释为什么</h1><h4>写在前面</h4>
+<blockquote>
+<p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
+为了备战 2021 春招
+每天一题，督促自己
+从多方面多角度总结答案，丰富知识
+<a href="https://github.com/Advanced-Frontend/Daily-Interview-Question/issues/93">输出以下代码的执行结果并解释为什么</a>
+简书整合地址：<a href="https://www.jianshu.com/c/70e2e00df1b0">前端 100 问</a></p>
+</blockquote>
+<h5>正文回答</h5>
+<h6>题目</h6>
+<pre><code class="language-js">var a = { n: 1 };
+var b = a;
+a.x = a = { n: 2 };
+console.log(a.x);
+console.log(b.x);
+// undefined;
+// {
+//   n: 2;
+// }
+</code></pre>
+<p>首先，a 和 b 同时引用了<code>{n:2}</code>对象，接着执行到 <code>a.x = a = {n：2}</code>语句，尽管赋值是从右到左的没错，但是<code>.</code>的优先级比=要高，所以这里首先执行 <code>a.x</code>，相当于为 a（或者 b）所指向的<code>{n:1}</code>对象新增了一个属性 x，即此时对象将变为<code>{n:1;x:undefined}</code>。</p>
+<p>之后按正常情况，从右到左进行赋值，此时执行 <code>a ={n:2}</code>的时候，a 的引用改变，指向了新对象<code>{n：2}</code>,而 b 依然指向的是旧对象。</p>
+<p>之后执行 <code>a.x = {n：2}</code>的时候，并不会重新解析一遍 a，而是沿用最初解析 <code>a.x</code> 时候的 a，也即旧对象，故此时旧对象的 x 的值为<code>{n：2}</code>，旧对象为 <code>{n:1;x:{n：2}}</code>，它被 <code>b</code> 引用着。</p>
+<p>后面输出 <code>a.x</code> 的时候，又要解析 a 了，此时的 a 是指向新对象的 a，而这个新对象是没有 x 属性的，故访问时输出 <code>undefined</code>；而访问 b.x 的时候，将输出旧对象的 x 的值，即<code>{n:2}</code>。</p>
+<p>在引擎从左到右计算表达式的过程中，尽管可能遇见类似 <code>a.x</code> 这样本不存在的属性，但无论如何，都会存在 <code>{&quot;base&quot;: a, &quot;name&quot;: &quot;x&quot;, ...}</code> 这样的数据结构，而在后续真正对 x 进行 <strong>读写</strong> 的时候，这个 <code>x</code> 才会得到创建。</p>
+<p>这个代码块所做的事情，实际上是<strong>向旧有对象添加一个指向新对象的属性</strong>，并且如果我们想要在后续仍然持有对旧对象的访问，可以在赋值覆盖之前新建一个指向旧对象的变量。</p>
+<h6>考点</h6>
+<ol>
+<li>点的优先级大于等号的优先级</li>
+<li>对象以指针的形式进行存储，每个新对象都是一份新的存储地址</li>
+</ol>
+<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q53-%E8%BE%93%E5%87%BA%E4%BB%A5%E4%B8%8B%E4%BB%A3%E7%A0%81%E7%9A%84%E6%89%A7%E8%A1%8C%E7%BB%93%E6%9E%9C%E5%B9%B6%E8%A7%A3%E9%87%8A%E4%B8%BA%E4%BB%80%E4%B9%88.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>
