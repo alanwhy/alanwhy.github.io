@@ -4,7 +4,7 @@
 <body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#notes">文章</a><a href="../#projects">项目</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
 <main><article><div class="meta"><a href="../#notes">← 文章</a> / 算法必修</div><h1>01 前缀和</h1><p>时间复杂度的优化：O(N) =&gt; O(1)</p>
 <p>简单来说就是针对调用频率很高的重复性求和类的操作，进行一次性的计算，把上下左右等方向的和或者积等提前算好维护起来，需要用的时候直接取值即可</p>
-<p><img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/algorithm/1.jpeg" alt="图解" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p><img src="../img/algorithm/1.jpeg" alt="图解" loading="lazy" referrerpolicy="no-referrer" /></p>
 <pre><code class="language-js">var NumArray = (nums) =&gt; {
   let preSum = new Array(nums.length + 1).fill(0);
 

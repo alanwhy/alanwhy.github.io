@@ -27,9 +27,9 @@
 <h3>二、缓存机制</h3>
 <p>缓存这东西，第一次必须获取到资源后，然后根据返回的信息来告诉如何缓存资源，可能采用的是强缓存，也可能告诉客户端浏览器是协商缓存，这都需要根据响应的 header 内容来决定的。下面用两幅图来描述浏览器的缓存是怎么玩的，让大家有个大概的认知。</p>
 <p>浏览器第一次请求时：
-<img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/24718055-911e8ffb08bb6554.webp" alt="" loading="lazy" referrerpolicy="no-referrer" /></p>
+<img src="../img/24718055-911e8ffb08bb6554.webp" alt="" loading="lazy" referrerpolicy="no-referrer" /></p>
 <p>浏览器后续在进行请求时：
-<img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/24718055-b9da719a965867c0.webp" alt="" loading="lazy" referrerpolicy="no-referrer" /></p>
+<img src="../img/24718055-b9da719a965867c0.webp" alt="" loading="lazy" referrerpolicy="no-referrer" /></p>
 <h3>那么前后端具体如何实现 HTTP 缓存？ 看下面</h3>
 <h4>前端如何实现 HTTP 缓存</h4>
 <p>前端设置 http 缓存,前端设置 html 页面缓存方法：静态的 html 页面想要设置使用缓存需要通过 HTTP 的 META 设置 <code>expires</code> 和 <code>cache-control</code></p>

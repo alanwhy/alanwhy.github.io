@@ -17,7 +17,7 @@
 </code></pre>
 <h3>GeoJSON 数据类型</h3>
 <p>地理数据常见类型就是点、线、面三种，实际应用中又扩展了多点、多线、多面几种数据格式。</p>
-<p><img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/640.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p><img src="../img/640.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></p>
 <p>polygon 可以表达带洞的多边形, Polygon Coordinates 字段中第一个点序列表示外环，第二个及其他表示内环。</p>
 <p>带洞的多边形使用场景很多，比如水系，河流三角洲等等。</p>
 <p>![](/img/640 (1).png)</p>
@@ -27,7 +27,7 @@
 <li>对于多边形有一个以上的环，第一个必须是外环，其他的必须是内环。外环与表面形成边界，内环(如果存在)与表面形成边界孔。</li>
 </ul>
 <h3>多几何体</h3>
-<p><img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/iShot_2022-09-05_09.59.45.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p><img src="../img/iShot_2022-09-05_09.59.45.png" alt="" loading="lazy" referrerpolicy="no-referrer" /></p>
 <p>多几何体和单几何体的数据格式最大差别在于，coordinates 数据维度比单几何体多一维，单点是一维数组，多点是二维。</p>
 <p>多面的使用场景比较多，在行政区划中很多城市不是连续的多边形，多个分开的多边形组成。</p>
 <h3>属性定义</h3>

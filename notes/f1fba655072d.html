@@ -44,7 +44,7 @@ while (true) {}
 <p>1.所有同步任务都在主线程上执行，形成一个执行栈（execution context stack）。 2.主线程之外，还存在一个&quot;任务队列&quot;（task queue）。只要异步任务有了运行结果，就在&quot;任务队列&quot;之中放置一个事件。 3.一旦&quot;执行栈&quot;中的所有同步任务执行完毕，系统就会读取&quot;任务队列&quot;，看看里面有哪些事件。那些对应的异步任务，于是结束等待状态，进入执行栈，开始执行。 4.主线程不断重复上面的第三步。</p>
 </blockquote>
 <p>主线程从&quot;任务队列&quot;中读取事件，这个过程是循环不断的，所以整个的这种运行机制又称为 Event Loop（事件循环）。只要主线程空了，就会去读取&quot;任务队列&quot;，这就是 JavaScript 的运行机制。
-<img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/12877063-8621ac2a15aacf07.png" alt="JavaScript的运行机制.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<img src="../img/12877063-8621ac2a15aacf07.png" alt="JavaScript的运行机制.png" loading="lazy" referrerpolicy="no-referrer" /></p>
 <h3>五、哪些语句会放入异步任务队列及放入时机</h3>
 <h6>以下四种会放入异步任务队列</h6>
 <ul>
@@ -86,7 +86,7 @@ console.log(&quot;c&quot;)
 })
 console.log(&quot;d&quot;);
 </code></pre>
-<p><img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/12877063-11cd9d4ebadda3ae.png" alt="image.png" loading="lazy" referrerpolicy="no-referrer" />
+<p><img src="../img/12877063-11cd9d4ebadda3ae.png" alt="image.png" loading="lazy" referrerpolicy="no-referrer" />
 ajax 加载完成时才会放入异步队列，至于这段时间不确定，所有有两种情况：
 ① 大于 100ms,最后的结果是 d c b a ;
 ② 小于 100ms,最后的结果便是 d c a b。</p>
@@ -102,7 +102,7 @@ ajax 加载完成时才会放入异步队列，至于这段时间不确定，所
 <li>微任务队列里的任务全部执行完毕后，会读取宏任务队列中拍最前的任务。</li>
 <li>执行宏任务的过程中，遇到微任务，依次加入微任务队列。</li>
 <li>栈空后，再次读取微任务队列里的任务，依次类推。
-<img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/12877063-7346d51306b0d6d8.png" alt="当某个宏任务队列的中的任务全部执行完以后,会查看是否有微任务队列。如果有，先执行微任务队列中的所有任务，如果没有，就查看是否有其他宏任务队列。.png" loading="lazy" referrerpolicy="no-referrer" /></li>
+<img src="../img/12877063-7346d51306b0d6d8.png" alt="当某个宏任务队列的中的任务全部执行完以后,会查看是否有微任务队列。如果有，先执行微任务队列中的所有任务，如果没有，就查看是否有其他宏任务队列。.png" loading="lazy" referrerpolicy="no-referrer" /></li>
 </ul>
 <h6>看两道例子来介绍上面流程</h6>
 <pre><code class="language-js">Promise.resolve().then(() =&gt; {
@@ -139,5 +139,5 @@ new Promise((resolve, reject) =&gt; {
 });
 console.log(&quot;----------------- end -----------------&quot;);
 </code></pre>
-<p><img src="https://raw.githubusercontent.com/alanwhy/blog/main/img/12877063-97bf717f5bd0da6b.png" alt="控制台结果.png" loading="lazy" referrerpolicy="no-referrer" /></p>
+<p><img src="../img/12877063-97bf717f5bd0da6b.png" alt="控制台结果.png" loading="lazy" referrerpolicy="no-referrer" /></p>
 <hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/web%E8%BF%9B%E9%98%B6%E7%9F%A5%E8%AF%86/JavaScript%E8%BF%90%E8%A1%8C%E6%9C%BA%E5%88%B6.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>
