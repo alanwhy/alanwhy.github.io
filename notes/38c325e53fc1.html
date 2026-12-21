@@ -1,8 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vue 实现数据双向绑定的原理：Object.defineProperty（） · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
+<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vue 实现数据双向绑定的原理：Object.defineProperty（） · alanwhy</title><script>(function(){try{var t=localStorage.getItem('alanwhy-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();</script><link rel="stylesheet" href="../notes.css?v=4">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>Vue 实现数据双向绑定的原理：Object.defineProperty（）</h1><p>vue 实现数据双向绑定主要是：采用<strong>数据劫持</strong>结合<strong>发布者-订阅者模式</strong>的方式，通过<code>Object.defineProperty（）</code>来劫持各个属性的<code>setter</code>，<code>getter</code>，在数据变动时发布消息给订阅者，触发相应监听回调。当把一个普通 Javascript 对象传给 Vue 实例来作为它的<code>data</code>选项时，Vue 将遍历它的属性，用 <code>Object.defineProperty</code> 将它们转为 <code>getter</code>/<code>setter</code>。用户看不到 <code>getter</code>/<code>setter</code>，但是在内部它们让 Vue 追踪依赖，在属性被访问和修改时通知变化。</p>
+<body id="top" class="page-article">
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="../"><span class="brand-dot" aria-hidden="true"></span><b>~/</b>alanwhy</a>
+<nav aria-label="主导航">
+<a href="../#projects">项目</a>
+<a href="../#notes">文章</a>
+<a href="https://github.com/alanwhy" target="_blank" rel="noopener">GitHub<svg class="ext-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+<button type="button" id="theme-toggle" class="icon-btn" aria-label="切换明暗主题">
+<svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
+</button>
+</nav></div></header>
+<main class="wrap"><article class="post"><div class="meta"><a class="back-link" href="../#notes">← 返回文章列表</a><span class="meta-sep">/</span><span class="tag">Vue</span><span class="meta-sep">·</span><time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>Vue 实现数据双向绑定的原理：Object.defineProperty（）</h1><p>vue 实现数据双向绑定主要是：采用<strong>数据劫持</strong>结合<strong>发布者-订阅者模式</strong>的方式，通过<code>Object.defineProperty（）</code>来劫持各个属性的<code>setter</code>，<code>getter</code>，在数据变动时发布消息给订阅者，触发相应监听回调。当把一个普通 Javascript 对象传给 Vue 实例来作为它的<code>data</code>选项时，Vue 将遍历它的属性，用 <code>Object.defineProperty</code> 将它们转为 <code>getter</code>/<code>setter</code>。用户看不到 <code>getter</code>/<code>setter</code>，但是在内部它们让 Vue 追踪依赖，在属性被访问和修改时通知变化。</p>
 <p>vue 的数据双向绑定 将 MVVM 作为数据绑定的入口，整合<code>Observer</code>，<code>Compile</code>和<code>Watcher</code>三者，通过<code>Observer</code>来监听自己的<code>model</code>的数据变化，通过<code>Compile</code>来解析编译模板指令（vue 中是用来解析 {{}}），最终利用<code>watcher</code>搭起<code>observer</code>和<code>Compile</code>之间的通信桥梁，达到数据变化 —&gt;视图更新；视图交互变化（input）—&gt;数据<code>model</code>变更双向绑定效果。</p>
 <p>js 实现简单的双向绑定</p>
 <pre><code class="language-html">&lt;body&gt;
@@ -86,4 +98,8 @@
 当我们在控制台，给 obj.name 赋值时，会发现输入框的内容也会作出相应更改</p>
 <p>这样我们就实现了一个简陋版的数据双向绑定了，但是这也是有缺点的，这个只是针对对象进行了数据双向绑定,而尤大大的 Vuejs 就是基于<code>Object.defineProperty</code>实现的。</p>
 <p>肯定是有其他方式可以实现的，利用 es6 的<code>proxy</code>代理也可以实现数据双向绑定，但是目前的框架还是比较少使用这种方式。</p>
-<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/Vue%E5%AE%9E%E7%8E%B0%E6%95%B0%E6%8D%AE%E5%8F%8C%E5%90%91%E7%BB%91%E5%AE%9A%E7%9A%84%E5%8E%9F%E7%90%86.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+<div class="post-foot"><a href="../#notes">← 返回首页</a><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/Vue/Vue%E5%AE%9E%E7%8E%B0%E6%95%B0%E6%8D%AE%E5%8F%8C%E5%90%91%E7%BB%91%E5%AE%9A%E7%9A%84%E5%8E%9F%E7%90%86.md" target="_blank" rel="noopener">Markdown 原文 ↗</a></div></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<a href="../">© Alan Wu · 前端与 WebGIS 手记</a>
+<a class="back-top" href="#top">回到顶部 ↑</a>
+</div></footer><script>(function(){var b=document.getElementById('theme-toggle');if(!b)return;function sync(){var d=document.documentElement.dataset.theme!=='light';b.setAttribute('aria-pressed',String(!d));b.setAttribute('title',d?'切换浅色主题':'切换深色主题');}b.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('alanwhy-theme',next);}catch(e){}sync();window.dispatchEvent(new CustomEvent('alanwhy:theme',{detail:next}));});sync();})();</script></body></html>

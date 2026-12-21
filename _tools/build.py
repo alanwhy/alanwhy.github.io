@@ -1,120 +1,420 @@
 from pathlib import Path as P
 from html import escape as esc
-from urllib.parse import quote,unquote,urljoin
-import re,hashlib,math
-from markdown_it import MarkdownIt
-md=MarkdownIt('commonmark',{'html':False}).enable(['table','strikethrough'])
-def slug(path):return hashlib.sha256(str(path).encode()).hexdigest()[:12]+'.html'
-def page(title,body,p='./'):
- return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · alanwhy</title><link rel="stylesheet" href="{p}notes.css?v=3">
-<script>if(/^#(?:review$|set-\d{{4}}-|body-bank-)/.test(location.hash))location.replace('{p}english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="{p}"><b>~/</b>alanwhy</a><nav><a href="{p}#projects">项目</a><a href="{p}#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main>{body}</main><footer><a href="{p}">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>'''
-def mesh():
- lines=''
- for j in range(24):
-  pts=[]
-  for i in range(71):
-   x=i*2.6+j*2.3
-   y=74+j*2.7-64*math.exp(-((i-40)**2/180+(j-10)**2/62))-32*math.exp(-((i-17)**2/88+(j-15)**2/36))
-   pts.append(f'{x:.1f},{y:.1f}')
-  lines+='<polyline points="'+' '.join(pts)+'"/>'
- return '<svg class="mesh" viewBox="0 0 240 150" stroke="currentColor" stroke-width=".85" aria-hidden="true" fill="none">'+lines+'</svg>'
-import json, subprocess
+from urllib.parse import quote, unquote, urljoin
+from collections import Counter
+import re, hashlib, json, subprocess
 from datetime import datetime
 from zoneinfo import ZoneInfo
-published=json.loads(P('_tools/published.json').read_text())
+from markdown_it import MarkdownIt
+
+ASSET_VER = '4'
+md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough'])
+
+PROJECTS = [
+    {
+        'id': 'christmas-tree',
+        'href': './christmas-tree/',
+        'title': '3D 圣诞树',
+        'desc': '光环、极光与冰镜粒子交织的 Three.js 交互式节日三维场景。',
+        'badge': 'Three.js · 3D 场景',
+        'meta': '实时光效与粒子轨道',
+        'span': 'wide',
+        'art': '''<div class="work-stage stage-tree" aria-hidden="true">
+<svg viewBox="0 0 360 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="gt-bg" cx="50%" cy="46%" r="58%"><stop offset="0%" stop-color="#38bdf8" stop-opacity=".28"/><stop offset="55%" stop-color="#818cf8" stop-opacity=".10"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
+<linearGradient id="gt-cone" x1="180" y1="26" x2="180" y2="128" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#7dd3fc" stop-opacity=".42"/><stop offset="100%" stop-color="#38bdf8" stop-opacity=".05"/></linearGradient>
+<linearGradient id="gt-ring" x1="100" y1="70" x2="260" y2="108" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fde68a" stop-opacity=".95"/><stop offset="50%" stop-color="#38bdf8" stop-opacity=".95"/><stop offset="100%" stop-color="#a5b4fc" stop-opacity=".8"/></linearGradient>
+</defs>
+<rect width="360" height="156" fill="url(#gt-bg)"/>
+<ellipse cx="180" cy="134" rx="92" ry="11" fill="#38bdf8" fill-opacity=".12"/>
+<path d="M180 30 L126 124 Q180 138 234 124 Z" fill="url(#gt-cone)" stroke="#7dd3fc" stroke-opacity=".35" stroke-width="1"/>
+<g class="tree-rings" stroke="url(#gt-ring)" stroke-linecap="round">
+<ellipse cx="180" cy="112" rx="66" ry="13" transform="rotate(-7 180 112)" stroke-width="1.5" stroke-dasharray="18 6 4 6"/>
+<ellipse cx="180" cy="86" rx="48" ry="10" transform="rotate(-7 180 86)" stroke-width="1.5" stroke-dasharray="14 5 3 5"/>
+<ellipse cx="180" cy="62" rx="30" ry="7" transform="rotate(-7 180 62)" stroke-width="1.4"/>
+</g>
+<path class="tree-star" d="M180 14 L183.4 23.2 L192.6 26.6 L183.4 30 L180 39.2 L176.6 30 L167.4 26.6 L176.6 23.2 Z" fill="#fde68a"/>
+<g class="tree-sparks" fill="#e0f2fe">
+<circle cx="94" cy="48" r="1.8" opacity=".8"/><circle cx="118" cy="30" r="1.2" opacity=".55"/>
+<circle cx="256" cy="42" r="2" opacity=".85"/><circle cx="274" cy="76" r="1.5" opacity=".6"/>
+<circle cx="84" cy="96" r="1.4" opacity=".5"/><circle cx="242" cy="116" r="1.8" opacity=".7"/>
+<circle cx="156" cy="94" r="1.6" fill="#fde68a"/><circle cx="204" cy="74" r="1.6" fill="#fde68a"/>
+</g></svg></div>'''
+    },
+    {
+        'id': 'lab',
+        'href': './lab/',
+        'title': 'Three.js 实验室',
+        'desc': '5 个可交互三维渲染场景与镜头控制实验合集。',
+        'badge': 'WebGL · 5 个示例',
+        'meta': 'Three.js r143 交互实验',
+        'span': 'narrow',
+        'art': '''<div class="work-stage stage-lab" aria-hidden="true">
+<svg viewBox="0 0 280 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="gl-bg" cx="52%" cy="48%" r="55%"><stop offset="0%" stop-color="#818cf8" stop-opacity=".28"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="280" height="156" fill="url(#gl-bg)"/>
+<g stroke="currentColor" stroke-opacity=".14" stroke-width="1">
+<path d="M24 128 L140 94 L256 128 M56 140 L140 112 L224 140 M140 94 L140 152"/>
+<path d="M74 114 L206 114 M48 124 L232 124"/>
+</g>
+<g class="lab-cube">
+<polygon points="140,24 192,52 192,108 140,136 88,108 88,52" fill="#818cf8" fill-opacity=".08" stroke="#a5b4fc" stroke-width="1.5" stroke-linejoin="round"/>
+<polyline points="88,52 140,80 192,52" stroke="#a5b4fc" stroke-width="1.5" stroke-linejoin="round"/>
+<line x1="140" y1="80" x2="140" y2="136" stroke="#a5b4fc" stroke-width="1.5"/>
+<polygon points="140,48 168,64 168,96 140,112 112,96 112,64" fill="#38bdf8" fill-opacity=".2" stroke="#38bdf8" stroke-width="1.4" stroke-linejoin="round"/>
+<polyline points="112,64 140,80 168,64" stroke="#7dd3fc" stroke-width="1.3"/>
+<g fill="#38bdf8"><circle cx="140" cy="24" r="3"/><circle cx="192" cy="52" r="2.6"/><circle cx="88" cy="52" r="2.6"/><circle cx="140" cy="80" r="3.2" fill="#e0f2fe"/></g>
+</g></svg></div>'''
+    },
+    {
+        'id': 'english-journal',
+        'href': './english-journal/',
+        'title': '英语手账',
+        'desc': '回看每日英语课程、阅读练习进度与脱敏批改反馈。',
+        'badge': '每日复盘 · 学习看板',
+        'meta': '最近 7 日练习追踪',
+        'span': 'narrow',
+        'art': '''<div class="work-stage stage-journal" aria-hidden="true">
+<svg viewBox="0 0 280 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="gj-bg" cx="48%" cy="48%" r="58%"><stop offset="0%" stop-color="#34d399" stop-opacity=".22"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="280" height="156" fill="url(#gj-bg)"/>
+<g class="journal-card">
+<rect x="44" y="22" width="192" height="112" rx="12" fill="currentColor" fill-opacity=".05" stroke="currentColor" stroke-opacity=".18"/>
+<rect x="60" y="38" width="54" height="7" rx="3.5" fill="#34d399" fill-opacity=".85"/>
+<rect x="60" y="53" width="108" height="5" rx="2.5" fill="currentColor" fill-opacity=".22"/>
+<g transform="translate(60 72)">
+<rect width="16" height="16" rx="4" fill="#34d399" fill-opacity=".25" stroke="#34d399"/>
+<path d="M4.5 8.2 L7 10.7 L11.8 5.6" stroke="#6ee7b7" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="5" width="96" height="6" rx="3" fill="currentColor" fill-opacity=".26"/>
+</g>
+<g transform="translate(60 98)">
+<rect width="16" height="16" rx="4" fill="#38bdf8" fill-opacity=".2" stroke="#38bdf8"/>
+<path d="M4.5 8.2 L7 10.7 L11.8 5.6" stroke="#7dd3fc" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="24" y="5" width="76" height="6" rx="3" fill="currentColor" fill-opacity=".2"/>
+</g>
+<circle cx="204" cy="48" r="14" stroke="currentColor" stroke-opacity=".16" stroke-width="3"/>
+<path d="M204 34 A14 14 0 1 1 191.5 54" stroke="#34d399" stroke-width="3" stroke-linecap="round"/>
+</g></svg></div>'''
+    },
+    {
+        'id': 'english-writing',
+        'href': './english-writing/',
+        'title': '英语二写作复习册',
+        'desc': '36 篇双语范文、固定搭配、高分替换表达，支持交互式默写。',
+        'badge': '双语范文 · 36 篇',
+        'meta': '固定搭配与默写训练',
+        'span': 'wide',
+        'art': '''<div class="work-stage stage-writing" aria-hidden="true">
+<svg viewBox="0 0 360 156" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="gw-bg" cx="54%" cy="50%" r="58%"><stop offset="0%" stop-color="#f59e0b" stop-opacity=".20"/><stop offset="55%" stop-color="#38bdf8" stop-opacity=".10"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
+</defs>
+<rect width="360" height="156" fill="url(#gw-bg)"/>
+<g class="writing-sheet">
+<rect x="42" y="22" width="132" height="112" rx="10" fill="currentColor" fill-opacity=".045" stroke="currentColor" stroke-opacity=".18"/>
+<rect x="186" y="22" width="132" height="112" rx="10" fill="currentColor" fill-opacity=".045" stroke="currentColor" stroke-opacity=".18"/>
+<rect x="56" y="38" width="44" height="6" rx="3" fill="#38bdf8" fill-opacity=".8"/>
+<rect x="56" y="54" width="102" height="5" rx="2.5" fill="currentColor" fill-opacity=".24"/>
+<rect x="56" y="68" width="66" height="9" rx="3" fill="#38bdf8" fill-opacity=".22" stroke="#38bdf8" stroke-opacity=".45"/>
+<rect x="128" y="70" width="30" height="5" rx="2.5" fill="currentColor" fill-opacity=".18"/>
+<rect x="56" y="88" width="94" height="5" rx="2.5" fill="currentColor" fill-opacity=".2"/>
+<rect x="56" y="102" width="74" height="9" rx="3" fill="#fbbf24" fill-opacity=".22" stroke="#fbbf24" stroke-opacity=".45"/>
+<rect x="200" y="38" width="44" height="6" rx="3" fill="#fbbf24" fill-opacity=".85"/>
+<rect x="200" y="54" width="100" height="5" rx="2.5" fill="currentColor" fill-opacity=".22"/>
+<rect x="200" y="70" width="84" height="5" rx="2.5" fill="currentColor" fill-opacity=".22"/>
+<rect x="200" y="86" width="102" height="5" rx="2.5" fill="currentColor" fill-opacity=".18"/>
+<rect class="writing-mask" x="200" y="102" width="86" height="9" rx="3" fill="#38bdf8" fill-opacity=".26" stroke="#38bdf8" stroke-opacity=".5" stroke-dasharray="3 2"/>
+</g></svg></div>'''
+    },
+]
+
+
+def slug(path):
+    return hashlib.sha256(str(path).encode()).hexdigest()[:12] + '.html'
+
+
+THEME_INIT = (
+    "<script>"
+    "(function(){try{var t=localStorage.getItem('alanwhy-theme');"
+    "document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';"
+    "}catch(e){document.documentElement.dataset.theme='dark';}})();"
+    "</script>"
+)
+
+THEME_BIND = (
+    "<script>"
+    "(function(){var b=document.getElementById('theme-toggle');if(!b)return;"
+    "function sync(){var d=document.documentElement.dataset.theme!=='light';"
+    "b.setAttribute('aria-pressed',String(!d));"
+    "b.setAttribute('title',d?'切换浅色主题':'切换深色主题');}"
+    "b.addEventListener('click',function(){"
+    "var next=document.documentElement.dataset.theme==='light'?'dark':'light';"
+    "document.documentElement.dataset.theme=next;"
+    "try{localStorage.setItem('alanwhy-theme',next);}catch(e){}"
+    "sync();window.dispatchEvent(new CustomEvent('alanwhy:theme',{detail:next}));"
+    "});sync();})();"
+    "</script>"
+)
+
+
+def page(title, body, p='./', page_class=''):
+    cls = f' class="{page_class}"' if page_class else ''
+    return f'''<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{title} · alanwhy</title>{THEME_INIT}<link rel="stylesheet" href="{p}notes.css?v={ASSET_VER}">
+<script>if(/^#(?:review$|set-\d{{4}}-|body-bank-)/.test(location.hash))location.replace('{p}english-writing/'+location.hash)</script></head>
+<body id="top"{cls}>
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="{p}"><span class="brand-dot" aria-hidden="true"></span><b>~/</b>alanwhy</a>
+<nav aria-label="主导航">
+<a href="{p}#projects">项目</a>
+<a href="{p}#notes">文章</a>
+<a href="https://github.com/alanwhy" target="_blank" rel="noopener">GitHub<svg class="ext-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+<button type="button" id="theme-toggle" class="icon-btn" aria-label="切换明暗主题">
+<svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
+</button>
+</nav></div></header>
+<main class="wrap">{body}</main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<a href="{p}">© Alan Wu · 前端与 WebGIS 手记</a>
+<a class="back-top" href="#top">回到顶部 ↑</a>
+</div></footer>{THEME_BIND}</body></html>'''
+
+
+published = json.loads(P('_tools/published.json').read_text())
+
+
 def publication(f):
- key=str(f.relative_to(src))
- raw=f.read_text(encoding='utf-8-sig')
- front=re.match(r'^---\n(.*?)\n---',raw,re.S)
- explicit=re.search(r'(?m)^(?:published_at|date):\s*["\x27]?(\d{4}-\d\d-\d\d)',front[1]) if front else None
- prefix=re.match(r'(\d{4}-\d\d-\d\d)',f.stem)
- if explicit or prefix:
-  return (explicit or prefix)[1], '文章日期'
- if key in published:
-  return published[key], '原博客首次提交'
- stamp=subprocess.check_output(['git','log','--follow','--format=%at','--',str(f)],text=True).splitlines()
- if not stamp:raise ValueError(f'请给新文章 {key} 加上 YYYY-MM-DD 日期前缀或 date 字段')
- return datetime.fromtimestamp(int(stamp[-1]),ZoneInfo('Asia/Shanghai')).isoformat(),'首次提交'
-src=P('_notes')
-out=P('notes')
+    key = str(f.relative_to(src))
+    raw = f.read_text(encoding='utf-8-sig')
+    front = re.match(r'^---\n(.*?)\n---', raw, re.S)
+    explicit = re.search(r'(?m)^(?:published_at|date):\s*["\x27]?(\d{4}-\d\d-\d\d)', front[1]) if front else None
+    prefix = re.match(r'(\d{4}-\d\d-\d\d)', f.stem)
+    if explicit or prefix:
+        return (explicit or prefix)[1], '文章日期'
+    if key in published:
+        return published[key], '原博客首次提交'
+    stamp = subprocess.check_output(['git', 'log', '--follow', '--format=%at', '--', str(f)], text=True).splitlines()
+    if not stamp:
+        raise ValueError(f'请给新文章 {key} 加上 YYYY-MM-DD 日期前缀或 date 字段')
+    return datetime.fromtimestamp(int(stamp[-1]), ZoneInfo('Asia/Shanghai')).isoformat(), '首次提交'
+
+
+src = P('_notes')
+out = P('notes')
 out.mkdir(exist_ok=True)
-rows=[]
-topics=set()
-empty=[]
-files=sorted(src.rglob('*.md'))
-dates={f:publication(f) for f in files}
+rows = []
+topic_counts = Counter()
+empty = []
+files = sorted(src.rglob('*.md'))
+dates = {f: publication(f) for f in files}
 files.sort(key=lambda f: dates[f][0], reverse=True)
+
 for f in files:
- stamp,source=dates[f]
- date=f'<time datetime="{stamp}" title="{source} · {stamp[:10]}">{stamp[:10]}</time>'
- path=f.relative_to(src)
- cat=path.parts[0] if len(path.parts)>1 else ('Three.js' if 'three-' in path.name else '其他')
- cat=esc({'GIS':'WebGIS','macos的各类问题':'macOS','git':'Git','linux':'Linux'}.get(cat,cat))
- body=re.sub(r'^\s*<!--.*?-->', '',f.read_text(encoding='utf-8-sig'),flags=re.S).strip()
- body=re.sub(r'^---\n.*?\n---\s*','',body,flags=re.S)
- h=re.match(r'^#\s+([^\n]+)',body)
- title=h[1].strip() if h else re.sub(r'^\d{4}-\d\d-\d\d-?','',f.stem).replace('-',' ')
- title=esc(title.replace(chr(96),'').replace('**',''))
- if h:body=body[h.end():].strip()
- if not body:
-  empty.append(str(path))
-  continue
- tokens=md.parse(body)
- for token in tokens:
-  if token.type in ('heading_open','heading_close'):token.tag='h'+str(min(6,int(token.tag[1])+1))
-  for t in token.children or []:
-   if t.type not in ('image','link_open'):continue
-   key='src' if t.type=='image' else 'href'
-   v=t.attrGet(key)
-   if key=='src':t.attrSet('loading','lazy');t.attrSet('referrerpolicy','no-referrer')
-   if v:
-    v=re.sub(r'^https?://(?:raw.githubusercontent.com/alanwhy/blog/(?:main|master)|github.com/alanwhy/blog/(?:raw|blob)/(?:main|master))/img/', '/img/',v)
-   if not v or re.match(r'^(?:[a-zA-Z]+:|//|#)',v):continue
-   target=urljoin('/doc/'+quote(str(path)),v)
-   dest=P(unquote(target.split('#')[0]).removeprefix('/doc/'))
-   if target.startswith('/img/') and P(unquote(target[1:])).is_file():v='..'+target
-   elif (src/dest).is_file() and dest.suffix=='.md':v=slug(dest)
-   elif (P('media')/dest).is_file():v='../media/'+quote(str(dest))
-   else:v='https://'+('raw.githubusercontent.com/alanwhy/blog/main' if key=='src' else 'github.com/alanwhy/blog/blob/main')+target
-   t.attrSet(key,v)
- html=md.renderer.render(tokens,md.options,{})
- name=slug(path)
- article=f'<article><div class="meta"><a href="../#notes">← 文章</a> / {cat} · {date}</div><h1>{title}</h1>{html}<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/{quote(str(path))}">Markdown 原文 ↗</a></article>'
- (out/name).write_text(page(title,article,'../'))
- topics.add(cat)
- rows.append(f'<a class="row" href="./notes/{name}"><span>{title}</span> {date} <span class="tag">{cat}</span></a>')
-items='\n'.join(rows)
-options=''.join(f'<option>{c}</option>' for c in sorted(topics))
-home=f'''<section class="intro"><h1>Alan Wu<i></i></h1><p>前端开发者 / WebGIS · 记录地图渲染与前端工程实践。</p>{mesh()}</section>
-<section id="projects" aria-labelledby="project-title">
-<h2 id="project-title">项目<span class="count">04</span></h2>
-<div class="works">
-<a class="work" href="./christmas-tree/">
-<svg class="symbol" viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 9 9 37q15 6 30 0Z" fill="currentColor" fill-opacity=".06" stroke="none"/><path d="M24 37v6m-5 0h10M20 17l-9 16m17-16 9 16" stroke="var(--fg)"/><ellipse cx="24" cy="35" rx="18" ry="4" transform="rotate(-9 24 35)"/><ellipse cx="24" cy="26" rx="13" ry="3" transform="rotate(-9 24 26)"/><ellipse cx="24" cy="18" rx="8" ry="2.3" transform="rotate(-9 24 18)"/><path d="m24 2 1.5 4.5L30 8l-4.5 1.5L24 14l-1.5-4.5L18 8l4.5-1.5Z" fill="currentColor" stroke="none"/><path d="M8 18h.4M39 11h.4M42 23h.4" stroke-width="2.6"/></svg>
-<svg class="open" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
-<strong>3D 圣诞树</strong><span>光环与粒子的节日场景</span></a>
-<a class="work" href="./lab/">
-<svg class="symbol" viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m24 5 17 9.5v19L24 43 7 33.5v-19Z" stroke="var(--fg)"/><path d="m7 14.5 17 9.6 17-9.6M24 24v19" stroke="var(--fg)"/><path d="m24 14 9 5v10l-9 5-9-5V19Z" fill="currentColor" fill-opacity=".13"/><path d="m15 19 9 5 9-5m-9 5v10M24 5v9M7 33.5l8-4.5m18 0 8 4.5" stroke-dasharray="2 3"/></svg>
-<svg class="open" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
-<strong>Three.js 实验室</strong><span>5 个三维场景示例</span></a>
-<a class="work" href="./english-journal/">
-<svg class="symbol" viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 39V9a3 3 0 0 1 3-3h23v31H14a3 3 0 0 0 0 6h23m-2-6v6" stroke="var(--fg)"/><path d="M17 6v31" stroke="var(--fg)"/><path d="M25 6v12l4-3 4 3V6" fill="currentColor" fill-opacity=".13"/><path d="m22 27 3 3 7-7"/></svg>
-<svg class="open" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
-<strong>英语手账</strong><span>回看每日练习与错题</span></a>
-<a class="work" href="./english-writing/">
-<svg class="symbol" viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M29 7H8v35h28V28M14 15h8m-8 6h4m-4 14h15" stroke="var(--fg)"/><path d="m20 30 2-8L38 6q2-2 4 0l2 2q2 2 0 4L28 28Z" fill="currentColor" fill-opacity=".1"/><path d="m22 22 6 6m6-18 6 6"/></svg>
-<svg class="open" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
-<strong>英语二写作复习册</strong><span>36 篇双语范文，支持默写</span></a>
-</div></section>
-<section id="notes"><div class="bar"><h2>文章<span class="count" aria-live="polite">{len(rows)}</span></h2>
-<label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" aria-label="搜索文章标题或主题" placeholder="搜索文章"><kbd>/</kbd></label>
-<select aria-label="筛选主题"><option value="">全部主题</option>{options}</select></div>
+    stamp, source = dates[f]
+    date = f'<time datetime="{stamp}" title="{source} · {stamp[:10]}">{stamp[:10]}</time>'
+    path = f.relative_to(src)
+    cat = path.parts[0] if len(path.parts) > 1 else ('Three.js' if 'three-' in path.name else '其他')
+    cat = esc({'GIS': 'WebGIS', 'macos的各类问题': 'macOS', 'git': 'Git', 'linux': 'Linux'}.get(cat, cat))
+    body = re.sub(r'^\s*<!--.*?-->', '', f.read_text(encoding='utf-8-sig'), flags=re.S).strip()
+    body = re.sub(r'^---\n.*?\n---\s*', '', body, flags=re.S)
+    h = re.match(r'^#\s+([^\n]+)', body)
+    title = h[1].strip() if h else re.sub(r'^\d{4}-\d\d-\d\d-?', '', f.stem).replace('-', ' ')
+    title = esc(title.replace(chr(96), '').replace('**', ''))
+    if h:
+        body = body[h.end():].strip()
+    if not body:
+        empty.append(str(path))
+        continue
+    tokens = md.parse(body)
+    for token in tokens:
+        if token.type in ('heading_open', 'heading_close'):
+            token.tag = 'h' + str(min(6, int(token.tag[1]) + 1))
+        for t in token.children or []:
+            if t.type not in ('image', 'link_open'):
+                continue
+            key = 'src' if t.type == 'image' else 'href'
+            v = t.attrGet(key)
+            if key == 'src':
+                t.attrSet('loading', 'lazy')
+                t.attrSet('referrerpolicy', 'no-referrer')
+            if v:
+                v = re.sub(
+                    r'^https?://(?:raw.githubusercontent.com/alanwhy/blog/(?:main|master)|github.com/alanwhy/blog/(?:raw|blob)/(?:main|master))/img/',
+                    '/img/',
+                    v,
+                )
+            if not v or re.match(r'^(?:[a-zA-Z]+:|//|#)', v):
+                continue
+            target = urljoin('/doc/' + quote(str(path)), v)
+            dest = P(unquote(target.split('#')[0]).removeprefix('/doc/'))
+            if target.startswith('/img/') and P(unquote(target[1:])).is_file():
+                v = '..' + target
+            elif (src / dest).is_file() and dest.suffix == '.md':
+                v = slug(dest)
+            elif (P('media') / dest).is_file():
+                v = '../media/' + quote(str(dest))
+            else:
+                v = 'https://' + ('raw.githubusercontent.com/alanwhy/blog/main' if key == 'src' else 'github.com/alanwhy/blog/blob/main') + target
+            t.attrSet(key, v)
+    html = md.renderer.render(tokens, md.options, {})
+    name = slug(path)
+    article = (
+        f'<article class="post"><div class="meta">'
+        f'<a class="back-link" href="../#notes">← 返回文章列表</a>'
+        f'<span class="meta-sep">/</span><span class="tag">{cat}</span>'
+        f'<span class="meta-sep">·</span>{date}</div>'
+        f'<h1>{title}</h1>{html}'
+        f'<div class="post-foot"><a href="../#notes">← 返回首页</a>'
+        f'<a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/{quote(str(path))}" target="_blank" rel="noopener">Markdown 原文 ↗</a></div></article>'
+    )
+    (out / name).write_text(page(title, article, '../', 'page-article'))
+    topic_counts[cat] += 1
+    rows.append(
+        f'<a class="row" data-topic="{cat}" href="./notes/{name}">'
+        f'{date}<span class="row-title">{title}</span>'
+        f'<span class="tag">{cat}</span>'
+        f'<svg class="row-arrow" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3.5 10.5 8 6 12.5"/></svg></a>'
+    )
+
+items = '\n'.join(rows)
+sorted_topics = sorted(topic_counts.items(), key=lambda kv: (-kv[1], kv[0]))
+
+# Quick-filter chips: All + top 8 topics by count + WebGIS/Three.js guaranteed visible
+quick_names = [k for k, _ in sorted_topics[:7]]
+for featured_topic in ('WebGIS', 'SuperMap', 'Three.js'):
+    if featured_topic in topic_counts and featured_topic not in quick_names:
+        quick_names.append(featured_topic)
+
+quick_chips = ['<button type="button" class="chip active" data-topic="">全部<span class="chip-n">' + str(len(rows)) + '</span></button>']
+for name in quick_names:
+    quick_chips.append(
+        f'<button type="button" class="chip" data-topic="{name}">{name}<span class="chip-n">{topic_counts[name]}</span></button>'
+    )
+
+popover_items = [
+    f'<button type="button" class="topic-opt active" role="option" aria-selected="true" data-topic="">'
+    f'<span class="topic-opt-name">全部主题</span><span class="topic-opt-count">{len(rows)}</span></button>'
+]
+for name, cnt in sorted_topics:
+    popover_items.append(
+        f'<button type="button" class="topic-opt" role="option" aria-selected="false" data-topic="{name}">'
+        f'<span class="topic-opt-name">{name}</span><span class="topic-opt-count">{cnt}</span></button>'
+    )
+
+project_cards = []
+for proj in PROJECTS:
+    project_cards.append(f'''<a class="work work-{proj['span']}" href="{proj['href']}" data-project="{proj['id']}">
+<div class="work-glow" aria-hidden="true"></div>
+{proj['art']}
+<div class="work-body">
+<div class="work-top"><span class="work-badge">{proj['badge']}</span><span class="work-open" aria-hidden="true"><svg viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3.5 12.5 12.5 3.5M4.5 3.5h8v8"/></svg></span></div>
+<h3>{proj['title']}</h3>
+<p>{proj['desc']}</p>
+<div class="work-meta">{proj['meta']}</div>
+</div></a>''')
+
+project_count_str = f'{len(PROJECTS):02d}'
+
+home = f'''<section class="hero" aria-label="个人简介">
+<canvas id="terrain-canvas" class="terrain-canvas" aria-hidden="true"></canvas>
+<div class="hero-scrim" aria-hidden="true"></div>
+<div class="hero-content">
+<div class="hero-main">
+<h1>Alan Wu<span class="cursor-bar" aria-hidden="true"></span></h1>
+<p class="hero-lead">前端与 WebGIS 工程师，专注地图渲染、WebGL 三维交互与前端工程实践。</p>
+<div class="hero-actions">
+<a class="btn-primary" href="#projects">探索在线项目</a>
+<button type="button" class="btn-ghost" id="jump-search">检索技术手记<kbd>/</kbd></button>
+</div>
+</div>
+<div class="hero-telemetry">
+<div class="stat-card"><strong>{project_count_str}</strong><span>在线项目</span></div>
+<div class="stat-card"><strong>{len(rows)}</strong><span>技术手记</span></div>
+<div class="stat-card"><strong>{len(topic_counts)}</strong><span>专题分类</span></div>
+<div class="coord-readout" id="coord-readout" aria-hidden="true">DEM · ELEV 142.0m</div>
+</div>
+</div>
+</section>
+
+<section id="projects" class="section" aria-labelledby="project-title">
+<div class="section-head">
+<div class="section-title-group">
+<h2 id="project-title">项目</h2>
+<span class="section-count" id="projects-count">{project_count_str}</span>
+</div>
+<p class="section-sub">三维渲染实验与日常学习工具</p>
+</div>
+<div class="works" id="works-grid">
+{''.join(project_cards)}
+</div>
+</section>
+
+<section id="notes" class="section" aria-labelledby="notes-title">
+<div class="section-head">
+<div class="section-title-group">
+<h2 id="notes-title">文章</h2>
+<span class="section-count" id="notes-count" aria-live="polite">{len(rows)}</span>
+<span class="filter-status" id="filter-status" hidden></span>
+</div>
+<button type="button" class="reset-inline" id="reset-inline" hidden>清空筛选</button>
+</div>
+
+<div class="control-deck">
+<div class="command-bar">
+<label class="search-field" for="search-input">
+<svg class="search-ico" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+<input id="search-input" type="search" autocomplete="off" spellcheck="false" aria-label="搜索文章标题或主题" placeholder="搜索文章标题、关键词或主题（支持空格多词）">
+<button type="button" class="clear-btn" id="search-clear" aria-label="清空搜索" hidden><svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 4l8 8M12 4l-8 8"/></svg></button>
+<kbd class="shortcut-hint" aria-hidden="true">/</kbd>
+</label>
+
+<div class="topic-dropdown" id="topic-dropdown">
+<button type="button" class="topic-trigger" id="topic-trigger" aria-haspopup="listbox" aria-expanded="false" aria-controls="topic-popover">
+<svg class="filter-ico" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M2 3.5h12M4.2 8h7.6M6.5 12.5h3"/></svg>
+<span class="topic-trigger-label" id="topic-trigger-label">全部主题</span>
+<span class="topic-trigger-count" id="topic-trigger-count">{len(rows)}</span>
+<svg class="chevron-ico" viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4 6 4 4 4-4"/></svg>
+</button>
+<div class="topic-popover" id="topic-popover" role="listbox" aria-label="筛选主题" hidden>
+<div class="popover-head">
+<input type="search" id="topic-filter-input" class="popover-search" placeholder="快速查找主题…" aria-label="快速查找主题" autocomplete="off">
+</div>
+<div class="topic-grid" id="topic-grid">
+{''.join(popover_items)}
+</div>
+</div>
+</div>
+</div>
+
+<div class="chip-rail" id="chip-rail" role="group" aria-label="常用主题快捷筛选">
+{''.join(quick_chips)}
+</div>
+</div>
+
+<div class="archive-list" id="archive-list">
 {items}
-<p id="empty" hidden>没有匹配的文章，按 Esc 清空筛选。</p><button hidden></button></section><script src="./notes.js"></script>'''
-assert len(set(re.findall(r'href="./notes/(.*?)"',items)))==len(rows)
-assert all(P(d,'index.html').exists() for d in ['english-journal','english-writing'])
-P('index.html').write_text(page('前端与 WebGIS 手记',home))
-print(len(rows),len(topics),empty)
+</div>
+
+<div id="empty" class="empty-state" hidden>
+<p class="empty-title" id="empty-title">没有匹配的文章</p>
+<p class="empty-sub">换个关键词试试，或重置当前的主题与搜索筛选。</p>
+<button type="button" class="btn-ghost" id="empty-reset">清空全部筛选</button>
+</div>
+
+<div class="more-wrap">
+<button type="button" class="more-btn" id="more-btn" hidden></button>
+</div>
+</section>
+<script src="./notes.js?v={ASSET_VER}"></script>'''
+
+assert len(set(re.findall(r'href="./notes/(.*?)"', items))) == len(rows)
+assert all(P(d, 'index.html').exists() for d in ['english-journal', 'english-writing'])
+P('index.html').write_text(page('前端与 WebGIS 手记', home, './', 'page-home'))
+print(f'Built {len(rows)} notes across {len(topic_counts)} topics and {len(PROJECTS)} projects. Empty: {empty}')

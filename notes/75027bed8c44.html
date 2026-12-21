@@ -1,8 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>前端100问 Q73 介绍下 BFC IFC GFC 和 FFC · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
+<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端100问 Q73 介绍下 BFC IFC GFC 和 FFC · alanwhy</title><script>(function(){try{var t=localStorage.getItem('alanwhy-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();</script><link rel="stylesheet" href="../notes.css?v=4">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / 前端100问 · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>前端100问 Q73 介绍下 BFC IFC GFC 和 FFC</h1><h4>写在前面</h4>
+<body id="top" class="page-article">
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="../"><span class="brand-dot" aria-hidden="true"></span><b>~/</b>alanwhy</a>
+<nav aria-label="主导航">
+<a href="../#projects">项目</a>
+<a href="../#notes">文章</a>
+<a href="https://github.com/alanwhy" target="_blank" rel="noopener">GitHub<svg class="ext-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+<button type="button" id="theme-toggle" class="icon-btn" aria-label="切换明暗主题">
+<svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
+</button>
+</nav></div></header>
+<main class="wrap"><article class="post"><div class="meta"><a class="back-link" href="../#notes">← 返回文章列表</a><span class="meta-sep">/</span><span class="tag">前端100问</span><span class="meta-sep">·</span><time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>前端100问 Q73 介绍下 BFC IFC GFC 和 FFC</h1><h4>写在前面</h4>
 <blockquote>
 <p>此系列来源于开源项目：<a href="https://github.com/yygmind/blog/issues/43">前端 100 问：能搞懂 80%的请把简历给我</a>
 为了备战 2021 春招
@@ -24,4 +36,8 @@ IFC 中时=是不可能有块级元素的，当插入块级元素时（如 p 中
 <p>当为一个元素设置 display 值为 grid 的时候，此元素将会获得一个独立的渲染区域，我们可以通过在网格容器（grid container）上定义网格定义行（grid definition rows）和网格定义列（grid definition columns）属性各在网格项目（grid item）上定义网格行（grid row）和网格列（grid columns）为每一个网格项目（grid item）定义位置和空间。那么 GFC 有什么用呢，和 table 又有什么区别呢？首先同样是一个二维的表格，但 GridLayout 会有更加丰富的属性来控制行列，控制对齐以及更为精细的渲染语义和控制。</p>
 <h6>FFC（Flex formatting contexts）:自适应格式上下文</h6>
 <p>display 值为 flex 或者 inline-flex 的元素将会生成自适应容器（flex container），可惜这个牛逼的属性只有谷歌和火狐支持，不过在移动端也足够了，至少 safari 和 chrome 还是 OK 的，毕竟这俩在移动端才是王道。Flex Box 由伸缩容器和伸缩项目组成。通过设置元素的 display 属性为 flex 或 inline-flex 可以得到一个伸缩容器。设置为 flex 的容器被渲染为一个块级元素，而设置为 inline-flex 的容器则渲染为一个行内元素。伸缩容器中的每一个子元素都是一个伸缩项目。伸缩项目可以是任意数量的。伸缩容器外和伸缩项目内的一切元素都不受影响。简单地说，Flexbox 定义了伸缩容器内伸缩项目该如何布局。</p>
-<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q73-%E4%BB%8B%E7%BB%8D%E4%B8%8B-BFC-IFC-GFC-%E5%92%8C-FFC.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+<div class="post-foot"><a href="../#notes">← 返回首页</a><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%89%8D%E7%AB%AF100%E9%97%AE/%E5%89%8D%E7%AB%AF100%E9%97%AE-Q73-%E4%BB%8B%E7%BB%8D%E4%B8%8B-BFC-IFC-GFC-%E5%92%8C-FFC.md" target="_blank" rel="noopener">Markdown 原文 ↗</a></div></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<a href="../">© Alan Wu · 前端与 WebGIS 手记</a>
+<a class="back-top" href="#top">回到顶部 ↑</a>
+</div></footer><script>(function(){var b=document.getElementById('theme-toggle');if(!b)return;function sync(){var d=document.documentElement.dataset.theme!=='light';b.setAttribute('aria-pressed',String(!d));b.setAttribute('title',d?'切换浅色主题':'切换深色主题');}b.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('alanwhy-theme',next);}catch(e){}sync();window.dispatchEvent(new CustomEvent('alanwhy:theme',{detail:next}));});sync();})();</script></body></html>

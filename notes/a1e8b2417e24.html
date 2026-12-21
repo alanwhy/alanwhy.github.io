@@ -1,8 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>前端基于 husky 通过 eslint 检测提交代码 · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
+<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>前端基于 husky 通过 eslint 检测提交代码 · alanwhy</title><script>(function(){try{var t=localStorage.getItem('alanwhy-theme');document.documentElement.dataset.theme=(t==='light'||t==='dark')?t:'dark';}catch(e){document.documentElement.dataset.theme='dark';}})();</script><link rel="stylesheet" href="../notes.css?v=4">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
-<body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
-<main><article><div class="meta"><a href="../#notes">← 文章</a> / 开发工具 · <time datetime="2022-10-10T15:48:39+08:00" title="原博客首次提交 · 2022-10-10">2022-10-10</time></div><h1>前端基于 husky 通过 eslint 检测提交代码</h1><h4>配置代码风格</h4>
+<body id="top" class="page-article">
+<div class="bg-grid" aria-hidden="true"></div>
+<header class="site-header"><div class="wrap header-inner">
+<a class="brand" href="../"><span class="brand-dot" aria-hidden="true"></span><b>~/</b>alanwhy</a>
+<nav aria-label="主导航">
+<a href="../#projects">项目</a>
+<a href="../#notes">文章</a>
+<a href="https://github.com/alanwhy" target="_blank" rel="noopener">GitHub<svg class="ext-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
+<button type="button" id="theme-toggle" class="icon-btn" aria-label="切换明暗主题">
+<svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+<svg class="ico-moon" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.5 14.5A8.5 8.5 0 1 1 9.5 3.5a6.8 6.8 0 0 0 11 11Z"/></svg>
+</button>
+</nav></div></header>
+<main class="wrap"><article class="post"><div class="meta"><a class="back-link" href="../#notes">← 返回文章列表</a><span class="meta-sep">/</span><span class="tag">开发工具</span><span class="meta-sep">·</span><time datetime="2022-10-10T15:48:39+08:00" title="原博客首次提交 · 2022-10-10">2022-10-10</time></div><h1>前端基于 husky 通过 eslint 检测提交代码</h1><h4>配置代码风格</h4>
 <p><code>eslint</code> 配置代码风格、质量的校验，<code>prettier</code> 用于代码格式的校验，<code>lint-staged</code> 过滤文件</p>
 <p>首先明确一下，<code>Lint-staged</code> 仅仅是文件过滤器，不会帮你格式化任何东西，所以没有代码规则配置文件，需要自己配置一下，如：<code>.eslintrc</code>、<code>.stylelintrc</code> 等，然后在 <code>package.json</code> 中引入。</p>
 <p><code>eslint</code> 和 <code>prettier</code> 两者配合使用，即 使用 <code>prettier</code> 做格式化， <code>eslint</code> 做代码校验。</p>
@@ -68,4 +80,8 @@ pnpm dlx husky-init # pnpm
 <p>当我 <code>git commit</code> 时，它会自动检测到不符合规范的代码，如果无法自主修复 则会抛出错误文件给您！</p>
 <p>在此之前，配置好 <code>eslint</code> 和 <code>prettier</code> 是有必要的~</p>
 <p>原文：<a href="https://juejin.cn/post/7137158040565841951">前端基于 husky 通过 eslint 检测提交代码</a></p>
-<hr><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/%E5%89%8D%E7%AB%AF%E5%9F%BA%E4%BA%8Ehusky%E9%80%9A%E8%BF%87eslint%E6%A3%80%E6%B5%8B%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81.md">Markdown 原文 ↗</a></article></main><footer><a href="../">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>
+<div class="post-foot"><a href="../#notes">← 返回首页</a><a href="https://github.com/alanwhy/alanwhy.github.io/blob/main/_notes/%E5%BC%80%E5%8F%91%E5%B7%A5%E5%85%B7/%E5%89%8D%E7%AB%AF%E5%9F%BA%E4%BA%8Ehusky%E9%80%9A%E8%BF%87eslint%E6%A3%80%E6%B5%8B%E6%8F%90%E4%BA%A4%E4%BB%A3%E7%A0%81.md" target="_blank" rel="noopener">Markdown 原文 ↗</a></div></article></main>
+<footer class="site-footer"><div class="wrap footer-inner">
+<a href="../">© Alan Wu · 前端与 WebGIS 手记</a>
+<a class="back-top" href="#top">回到顶部 ↑</a>
+</div></footer><script>(function(){var b=document.getElementById('theme-toggle');if(!b)return;function sync(){var d=document.documentElement.dataset.theme!=='light';b.setAttribute('aria-pressed',String(!d));b.setAttribute('title',d?'切换浅色主题':'切换深色主题');}b.addEventListener('click',function(){var next=document.documentElement.dataset.theme==='light'?'dark':'light';document.documentElement.dataset.theme=next;try{localStorage.setItem('alanwhy-theme',next);}catch(e){}sync();window.dispatchEvent(new CustomEvent('alanwhy:theme',{detail:next}));});sync();})();</script></body></html>
