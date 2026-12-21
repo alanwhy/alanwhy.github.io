@@ -1,0 +1,30 @@
+name: Build notes
+on:
+  push:
+    branches: [main]
+    paths: ['_notes/**', '_tools/**', '.github/workflows/build-notes.yml']
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          if ! test -d _notes; then
+            git fetch origin ed295d0bd8b036a06d2396432dcde5b66ab1ca0d
+            git checkout FETCH_HEAD -- _notes
+            if git cat-file -e FETCH_HEAD:media; then git checkout FETCH_HEAD -- media; fi
+          fi
+          python3 -m pip install markdown-it-py==3.0.0
+          python3 _tools/build.py
+          node --check notes.js
+          test "$(grep -c 'class="row"' index.html)" -gt 240
+          touch .nojekyll
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add _notes .nojekyll notes index.html
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -qm "Render $(grep -c 'class="row"' index.html) technical notes"
+          git push origin HEAD:refs/heads/render-${GITHUB_SHA}
