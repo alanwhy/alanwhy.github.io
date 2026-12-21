@@ -7,7 +7,7 @@ md=MarkdownIt('commonmark',{'html':False}).enable(['table','strikethrough'])
 def slug(path):return hashlib.sha256(str(path).encode()).hexdigest()[:12]+'.html'
 def page(title,body,p='./'):
  return f'''<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · alanwhy</title><link rel="stylesheet" href="{p}notes.css?v=2">
+<title>{title} · alanwhy</title><link rel="stylesheet" href="{p}notes.css?v=3">
 <script>if(/^#(?:review$|set-\d{{4}}-|body-bank-)/.test(location.hash))location.replace('{p}english-writing/'+location.hash)</script></head>
 <body id="top"><header><a class="brand" href="{p}"><b>~/</b>alanwhy</a><nav><a href="{p}#projects">项目</a><a href="{p}#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
 <main>{body}</main><footer><a href="{p}">© Alan Wu</a><a href="#top">回到顶部 ↑</a></footer></body></html>'''
@@ -89,7 +89,26 @@ for f in files:
 items='\n'.join(rows)
 options=''.join(f'<option>{c}</option>' for c in sorted(topics))
 home=f'''<section class="intro"><h1>Alan Wu<i></i></h1><p>前端开发者 / WebGIS · 记录地图渲染与前端工程实践。</p>{mesh()}</section>
-<section id="projects"><h2>项目</h2><div class="links"><a href="./christmas-tree/">3D 圣诞树</a><a href="./lab/">Three.js 实验室</a><a href="./english-journal/">英语手账</a><a href="./english-writing/">英语二写作复习册</a></div></section>
+<section id="projects" aria-labelledby="project-title">
+<h2 id="project-title">项目<span class="count">04</span></h2>
+<div class="works">
+<a class="work" href="./christmas-tree/">
+<svg class="symbol" viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M24 9 9 37q15 6 30 0Z" fill="currentColor" fill-opacity=".06" stroke="none"/><path d="M24 37v6m-5 0h10M20 17l-9 16m17-16 9 16" stroke="var(--fg)"/><ellipse cx="24" cy="35" rx="18" ry="4" transform="rotate(-9 24 35)"/><ellipse cx="24" cy="26" rx="13" ry="3" transform="rotate(-9 24 26)"/><ellipse cx="24" cy="18" rx="8" ry="2.3" transform="rotate(-9 24 18)"/><path d="m24 2 1.5 4.5L30 8l-4.5 1.5L24 14l-1.5-4.5L18 8l4.5-1.5Z" fill="currentColor" stroke="none"/><path d="M8 18h.4M39 11h.4M42 23h.4" stroke-width="2.6"/></svg>
+<svg class="open" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
+<strong>3D 圣诞树</strong><span>光环与粒子的节日场景</span></a>
+<a class="work" href="./lab/">
+<svg class="symbol" viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="m24 5 17 9.5v19L24 43 7 33.5v-19Z" stroke="var(--fg)"/><path d="m7 14.5 17 9.6 17-9.6M24 24v19" stroke="var(--fg)"/><path d="m24 14 9 5v10l-9 5-9-5V19Z" fill="currentColor" fill-opacity=".13"/><path d="m15 19 9 5 9-5m-9 5v10M24 5v9M7 33.5l8-4.5m18 0 8 4.5" stroke-dasharray="2 3"/></svg>
+<svg class="open" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
+<strong>Three.js 实验室</strong><span>5 个三维场景示例</span></a>
+<a class="work" href="./english-journal/">
+<svg class="symbol" viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M11 39V9a3 3 0 0 1 3-3h23v31H14a3 3 0 0 0 0 6h23m-2-6v6" stroke="var(--fg)"/><path d="M17 6v31" stroke="var(--fg)"/><path d="M25 6v12l4-3 4 3V6" fill="currentColor" fill-opacity=".13"/><path d="m22 27 3 3 7-7"/></svg>
+<svg class="open" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
+<strong>英语手账</strong><span>回看每日练习与错题</span></a>
+<a class="work" href="./english-writing/">
+<svg class="symbol" viewBox="0 0 48 48" width="42" height="42" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M29 7H8v35h28V28M14 15h8m-8 6h4m-4 14h15" stroke="var(--fg)"/><path d="m20 30 2-8L38 6q2-2 4 0l2 2q2 2 0 4L28 28Z" fill="currentColor" fill-opacity=".1"/><path d="m22 22 6 6m6-18 6 6"/></svg>
+<svg class="open" viewBox="0 0 16 16" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 13 13 3M3 3h10v10"/></svg>
+<strong>英语二写作复习册</strong><span>36 篇双语范文，支持默写</span></a>
+</div></section>
 <section id="notes"><div class="bar"><h2>文章<span class="count" aria-live="polite">{len(rows)}</span></h2>
 <label class="search"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10" cy="10" r="7"/><path d="M15 15L21 21"/></svg><input type="search" aria-label="搜索文章标题或主题" placeholder="搜索文章"><kbd>/</kbd></label>
 <select aria-label="筛选主题"><option value="">全部主题</option>{options}</select></div>
