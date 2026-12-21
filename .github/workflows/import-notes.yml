@@ -1,0 +1,43 @@
+name: Import public Markdown archive
+on:
+  push:
+    paths: ['.github/workflows/import-notes.yml']
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Copy only published documents and raster images to a review branch
+        run: |
+          set -eu
+          test ! -e _notes
+          git clone --quiet --no-checkout https://github.com/alanwhy/blog.git "$RUNNER_TEMP/source"
+          cd "$RUNNER_TEMP/source"
+          git checkout -q f5e3fae3d275a7ac8ae3afda8469c07b4a23c752 -- doc
+          python3 - <<'PY'
+          import pathlib,shutil,os,re
+          root=pathlib.Path(os.environ['GITHUB_WORKSPACE'])
+          for f in pathlib.Path('doc').rglob('*'):
+              if not f.is_file() or f.is_symlink() or f.resolve().is_relative_to(pathlib.Path.cwd()) is False: continue
+              if any(s.lower() in ('draft','drafts','草稿','private') or s.startswith('.') for s in f.parts): continue
+              ext=f.suffix.lower()
+              if ext=='.md':
+                  body=f.read_text(encoding='utf-8-sig')
+                  if re.search(r'(?im)^(draft:\s*true|published:\s*false)',body[:512]): continue
+                  out=root/'_notes'/f.relative_to('doc')
+              elif ext in ('.jpg','.jpeg','.png','.gif','.webp'): out=root/'media'/f.relative_to('doc')
+              else: continue
+              out.parent.mkdir(parents=True,exist_ok=True)
+              shutil.copyfile(f,out)
+          PY
+          cd "$GITHUB_WORKSPACE"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add _notes
+          if test -d media; then git add media; fi
+          git commit -qm 'Import published Markdown from alanwhy/blog at f5e3fae3'
+          git push origin HEAD:refs/heads/import-blog-20261221
