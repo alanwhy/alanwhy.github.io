@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>异步解决方案 Promise与Await · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
+<title>异步解决方案 Promise与Await · alanwhy</title><link rel="stylesheet" href="../notes.css?v=3">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
 <body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
 <main><article><div class="meta"><a href="../#notes">← 文章</a> / web进阶知识 · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>异步解决方案 Promise与Await</h1><p>异步编程模式在前端开发过程中，显得越来越重要。从最开始的<code>XHR</code>到封装后的<code>Ajax</code>都在试图解决异步编程过程中的问题。随着 ES6 新标准的到来，处理异步数据流又有了新的方案。我们都知道，在传统的<code>ajax</code>请求中，当异步请求之间的数据存在依赖关系的时候，就可能产生很难看的多层回调，俗称'回调地狱'（callback hell），这却让人望而生畏，<code>Promise</code>的出现让我们告别回调函数，写出更优雅的异步代码。在实践过程中，却发现<code>Promise</code>并不完美，<code>Async</code>/<code>Await</code>是近年来 JavaScript 添加的最革命性的的特性之一，<code>Async</code>/<code>Await</code>提供了一种使得异步代码看起来像同步代码的替代方法。接下来我们介绍这两种处理异步编程的方案。 ###一、Promise 的原理与基本语法</p>

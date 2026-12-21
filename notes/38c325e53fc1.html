@@ -1,5 +1,5 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Vue 实现数据双向绑定的原理：Object.defineProperty（） · alanwhy</title><link rel="stylesheet" href="../notes.css?v=2">
+<title>Vue 实现数据双向绑定的原理：Object.defineProperty（） · alanwhy</title><link rel="stylesheet" href="../notes.css?v=3">
 <script>if(/^#(?:review$|set-\d{4}-|body-bank-)/.test(location.hash))location.replace('../english-writing/'+location.hash)</script></head>
 <body id="top"><header><a class="brand" href="../"><b>~/</b>alanwhy</a><nav><a href="../#projects">项目</a><a href="../#notes">文章</a><a href="https://github.com/alanwhy">GitHub ↗</a></nav></header>
 <main><article><div class="meta"><a href="../#notes">← 文章</a> / Vue · <time datetime="2022-07-06T09:25:19+08:00" title="原博客首次提交 · 2022-07-06">2022-07-06</time></div><h1>Vue 实现数据双向绑定的原理：Object.defineProperty（）</h1><p>vue 实现数据双向绑定主要是：采用<strong>数据劫持</strong>结合<strong>发布者-订阅者模式</strong>的方式，通过<code>Object.defineProperty（）</code>来劫持各个属性的<code>setter</code>，<code>getter</code>，在数据变动时发布消息给订阅者，触发相应监听回调。当把一个普通 Javascript 对象传给 Vue 实例来作为它的<code>data</code>选项时，Vue 将遍历它的属性，用 <code>Object.defineProperty</code> 将它们转为 <code>getter</code>/<code>setter</code>。用户看不到 <code>getter</code>/<code>setter</code>，但是在内部它们让 Vue 追踪依赖，在属性被访问和修改时通知变化。</p>
