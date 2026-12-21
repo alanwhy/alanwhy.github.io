@@ -16,7 +16,38 @@
       "选做：用英文写一句检查后的进度：「地图现在可以打开了。」"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "A",
+        "feedback": "Sure, I can check it now. 是答应同事并说明现在就能检查。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "I usually spend ten minutes to check the map before the demo.",
+        "feedback": "spend + 时间 + 动词-ing；只需把 to check 换成 checking。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "I want to check the map now, because the meeting starts soon.",
+        "feedback": "want to check 和 because 后的完整小句均正确；这里通常不加逗号。"
+      },
+      {
+        "n": 4,
+        "result": "错",
+        "answer": "the map is open now.",
+        "feedback": "The map is open now. 表示「地图现在是打开的」；题目要说「现在可以打开地图了」，可用 You can open the map now."
+      }
+    ],
+    "referenceAnswers": [
+      "A. Sure, I can check it now.（当然，我现在就能检查。）",
+      "I usually spend ten minutes checking the map before the demo.（我通常在演示前花十分钟检查地图。）",
+      "I want to check the map now because the meeting starts soon.（我想现在检查地图，因为会议快开始了。）",
+      "You can open the map now.（现在可以打开地图了。）"
+    ]
   },
   {
     "id": "20261221-13",
