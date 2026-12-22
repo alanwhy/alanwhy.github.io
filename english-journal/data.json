@@ -82,8 +82,67 @@
       "同义改写题｜第①段的 once in a while 最接近哪个意思？\nA. as soon as possible　B. from time to time　C. for a short time\n选完可以顺手写一个支持你判断的原文短语。",
       "推断题｜根据第②段，哪个人可能不太适合通过这种服务借工具？\nA. 能提前安排、用完当天就归还的人。\nB. 还没决定今后是否会经常用到工具的人。\nC. 今天就必须用上工具、又不能等的人。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "get to",
+        "feedback": "get to。We need to get to the library before it closes.（我们得在图书馆关门前到那儿。）get to + 地点＝到达某地。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "to",
+        "feedback": "to borrow。I want to borrow a book.（我想借一本书。）want 后接 to + 动词原形，空格要填完整的 to borrow。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "to read 改成 reading",
+        "feedback": "把 to read 改成 reading。I spend ten minutes reading the news every morning.（我每天早上花十分钟看新闻。）spend + 时间 + 动词-ing。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。I took an umbrella because it was raining.（我带了伞，因为当时在下雨。）it was raining 有主语和谓语；the rain all day 没有谓语。"
+      },
+      {
+        "n": 5,
+        "result": "错",
+        "answer": "to",
+        "feedback": "with。They replaced the old lock with a new one.（他们用一把新锁换掉了旧锁。）replace A with B＝用 B 替换 A。"
+      },
+      {
+        "n": 6,
+        "result": "错",
+        "answer": "B",
+        "feedback": "A。第①段说机器用完可能就放在柜子里（sit in a closet），说明不是常用物品。它没有比较借来的和买来的工具哪种更好。"
+      },
+      {
+        "n": 7,
+        "result": "错",
+        "answer": "不知道",
+        "feedback": "B。once in a while＝from time to time，都是「偶尔」。原句说有时才需要，不是尽快要（as soon as possible），也不是只用很短一会儿（for a short time）。"
+      },
+      {
+        "n": 8,
+        "result": "错",
+        "answer": "A",
+        "feedback": "C。第②段说设备数量有限，别人逾期归还时还可能要等。今天非用不可、又不能等的人更不适合。A 正好符合文中的 plan ahead 和 return items on time。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "get to。We need to get to the library before it closes.（我们得在图书馆关门前到那儿。）get to + 地点＝到达某地。",
+      "to borrow。I want to borrow a book.（我想借一本书。）want 后接 to + 动词原形，空格要填完整的 to borrow。",
+      "把 to read 改成 reading。I spend ten minutes reading the news every morning.（我每天早上花十分钟看新闻。）spend + 时间 + 动词-ing。",
+      "A。I took an umbrella because it was raining.（我带了伞，因为当时在下雨。）it was raining 有主语和谓语；the rain all day 没有谓语。",
+      "with。They replaced the old lock with a new one.（他们用一把新锁换掉了旧锁。）replace A with B＝用 B 替换 A。",
+      "A。第①段说机器用完可能就放在柜子里（sit in a closet），说明不是常用物品。它没有比较借来的和买来的工具哪种更好。",
+      "B。once in a while＝from time to time，都是「偶尔」。原句说有时才需要，不是尽快要（as soon as possible），也不是只用很短一会儿（for a short time）。",
+      "C。第②段说设备数量有限，别人逾期归还时还可能要等。今天非用不可、又不能等的人更不适合。A 正好符合文中的 plan ahead 和 return items on time。"
+    ]
   },
   {
     "id": "20261221-17",
