@@ -102,8 +102,39 @@
       "主旨题：哪个标题最适合全文？\nA. How to Repair a Broken Lamp at Home\nB. When Buying New Is Better Than Repairing\nC. Why Repair Tools Are Hard to Find\nD. What Visitors Gain at a Repair Café",
       "选做｜写句子：用 spend 写「我每周花二十分钟读英语文章。」提示：read English articles＝读英语文章。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "错",
+        "answer": "D",
+        "feedback": "alongside 提供「在旁边／一起」的信息，动词 work 表示动手，不是 watch。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "C",
+        "feedback": "推断正确：没把物品修好，也可能收获经验或信心。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "D",
+        "feedback": "主旨正确：两段都在讲访客的收获，台灯只是例子。"
+      },
+      {
+        "n": 4,
+        "result": "错",
+        "answer": "I spend 20 minutes reading English articles.",
+        "feedback": "spend + 时间 + reading 已写对；漏译「每周」，句末加 every week。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "B。work alongside them＝和他们一起动手。alongside 在这里是「与……一起」，核心动词是 work（动手做）；D 的「观察」应是 watch。",
+      "C。关键是 may be more willing to try a simple fix at home（可能更愿意在家试着做简单维修）。这里 take away 不只指带走实物，也指学到经验、获得信心；D 把「观察也能有收获」误读为「只有自己做成才有收获」。",
+      "D。What Visitors Gain at a Repair Café＝访客在维修咖啡馆能收获什么。第①段说共同动手、学到方法，第②段说即使修不好也可能有收获。A 只抓住了台灯这个例子，不是全文主旨。",
+      "I spend 20 minutes reading English articles every week.（我每周花二十分钟读英语文章。）spend + 时间 + 动词-ing；every week 表示「每周」。"
+    ]
   },
   {
     "id": "20261221-15",
