@@ -36,8 +36,32 @@
       "观点题｜根据第②段，作者会更赞成哪种做法？\nA. Always choose the lowest price per item.\nB. Avoid special offers even when you need the food.\nC. Choose the amount you are likely to use.\nD. Buy a larger bag when the price goes up.\n可选：写一处你据以判断的原文短语。",
       "长句拆解｜把第②段最后一句拆成两部分：先写 if 引出的主要条件，再写主句（不必抄 even if 后的内容）。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "错",
+        "answer": "A",
+        "feedback": "B。The money spent on food that is not used.（花在未被食用的食物上的钱。）原文冒号解释 another cost：food that goes uneaten（没被吃掉的食物）；A 单价更高是第②段的另一种选择，并不是第①段指的浪费。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "B",
+        "feedback": "C。Choose the amount you are likely to use.（选择你可能用得完的数量。）第②段说如果来不及吃完，量少的那袋可能更好；B 即便需要也不买促销商品，把原文的有条件建议扩大成一概避免。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "they are unlikely to finish the food in time.a smaller bag may be the better choice.",
+        "feedback": "条件：If they are unlikely to finish the food in time.（如果他们不太可能及时把食物吃完。）主句：a smaller bag may be the better choice.（买较小的一袋可能更好。）你已准确找到条件内容和主句，只需写条件时把 if 带上；完整原句：If they are unlikely to finish the food in time, a smaller bag may be the better choice, even if each orange costs more.（如果他们不太可能及时吃完，买较小的一袋可能更好，即使每个橙子的价格更高。）"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "B。The money spent on food that is not used.（花在未被食用的食物上的钱。）原文冒号解释 another cost：food that goes uneaten（没被吃掉的食物）；A 单价更高是第②段的另一种选择，并不是第①段指的浪费。",
+      "C。Choose the amount you are likely to use.（选择你可能用得完的数量。）第②段说如果来不及吃完，量少的那袋可能更好；B 即便需要也不买促销商品，把原文的有条件建议扩大成一概避免。",
+      "条件：If they are unlikely to finish the food in time.（如果他们不太可能及时把食物吃完。）主句：a smaller bag may be the better choice.（买较小的一袋可能更好。）你已准确找到条件内容和主句，只需写条件时把 if 带上；完整原句：If they are unlikely to finish the food in time, a smaller bag may be the better choice, even if each orange costs more.（如果他们不太可能及时吃完，买较小的一袋可能更好，即使每个橙子的价格更高。）"
+    ]
   },
   {
     "id": "20261222-13",
