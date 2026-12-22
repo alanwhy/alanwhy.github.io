@@ -35,7 +35,31 @@
       "主旨题｜最后两句话想说明什么？\nA. Routes to the same place usually take the same time.\nB. The longer route is the best choice for everyone.\nC. A route's distance alone is not enough to judge it.\nD. A map cannot tell you which route is shorter.\n可选：抄一处支持你选择的原文短语。"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。The contour lines across the shorter path.（横穿较短路线的那些等高线。）前一句直接提到 several contour lines lie close together across it；it 指较短路线，Those lines 接着指这些等高线。D 是后一段信息，不能作为此处指代。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "C（其实不太会，没看懂）",
+        "feedback": "选项正确，但用户明确说没看懂，作为未掌握词义记录，后续换语境复测。C。Good enough to justify the extra effort.（好处足以让额外付出的努力值得。）原文 extra distance may be worth it＝多走这段路可能值得。选项 justify 在此表示使额外付出显得合理/值得，而不是证明某人正确。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。A route's distance alone is not enough to judge it.（仅凭路线的长度不足以评价它。）对应 distance is only one thing to consider，距离只是考虑因素之一。B 的 best choice for everyone 把因情况而异说成适用于所有人。"
+      }
+    ],
+    "referenceAnswers": [
+      "B。The contour lines across the shorter path.（横穿较短路线的那些等高线。）前一句直接提到 several contour lines lie close together across it；it 指较短路线，Those lines 接着指这些等高线。D 是后一段信息，不能作为此处指代。",
+      "C。Good enough to justify the extra effort.（好处足以让额外付出的努力值得。）原文 extra distance may be worth it＝多走这段路可能值得。选项 justify 在此表示使额外付出显得合理/值得，而不是证明某人正确。",
+      "C。A route's distance alone is not enough to judge it.（仅凭路线的长度不足以评价它。）对应 distance is only one thing to consider，距离只是考虑因素之一。B 的 best choice for everyone 把因情况而异说成适用于所有人。"
+    ]
   },
   {
     "id": "20261222-11",
