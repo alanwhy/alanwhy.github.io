@@ -54,7 +54,7 @@ details{border-top:1px solid var(--line)}
 summary{list-style:none;padding:20px 8px;gap:20px}
 summary::-webkit-details-marker{display:none}
 summary:after{content:'';width:8px;height:8px;border-right:2px solid #8386a2;border-bottom:2px solid #8386a2;transform:rotate(45deg);margin:0 6px 4px;flex:none}
-details[open] summary:after{transform:rotate(225deg)}
+details[open]>summary:after{transform:rotate(225deg)}
 time{min-width:88px}time b{display:block;color:var(--ink);font-size:16px}
 .name{flex:1;min-width:0;overflow-wrap:anywhere}
 .name b{font-size:17px}
@@ -83,7 +83,15 @@ header>div{flex-wrap:wrap;gap:4px;padding:14px 0}nav{width:100%;gap:4px}nav butt
 summary{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:16px 0}.name{grid-row:2;grid-column:1/-1}time b{display:inline;margin-right:7px;font-size:14px}summary:after{display:none}.name b{font-size:16px}.name b:after{content:' ＋';color:var(--blue)}details[open] .name b:after{content:' −'}
 .content p{padding:14px}.content{font-size:16px}#week i{height:60px;width:20px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
-.source{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;color:var(--sub);font-size:14px}.source b{margin-right:auto;color:#5144cf}.source a{color:#4439a7}.source button{font-size:14px}.source #msg{width:100%;color:#9b3212}.source #msg:empty{display:none}button[hidden]{display:none!important}</style></head>
+.source{display:flex;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:18px;color:var(--sub);font-size:14px}.source b{margin-right:auto;color:#5144cf}.source a{color:#4439a7}.source button{font-size:14px}.source #msg{width:100%;color:#9b3212}.source #msg:empty{display:none}button[hidden]{display:none!important}
+.answer-toggle{border:1px solid var(--line);border-radius:10px;margin:10px 0;background:#fff;white-space:normal}
+.answer-toggle>summary{display:flex;justify-content:space-between;align-items:center;gap:8px;min-height:44px;padding:10px 14px;font-size:14px;font-weight:600;color:var(--blue)}
+.answer-toggle>summary:after{display:block;margin:0 3px 3px}
+.answer-toggle>summary .hide-answer,.answer-toggle[open]>summary .show-answer,.answer-toggle:not([open])>.answer-panel{display:none}
+.answer-toggle[open]>summary .hide-answer{display:inline}
+.answer-panel{padding:0 12px 8px}
+.answer-panel aside small{font-weight:600}
+</style></head>
 <body>
 <header><div><a href="../" aria-label="返回项目主页" style="color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px">←&nbsp; 主页</a><div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" fill="#5144cf" rx="11"/><path fill="#fff" d="M7 9q6-1 10 3v16q-4-4-10-3Z"/><path fill="#c4c2ff" d="M29 9q-6-1-10 3v16q4-4 10-3Z"/></svg>English Journal</div><nav><button id="home" class="active">学习概览</button><button id="all">近七天课程</button><button id="review">错题复习</button></nav><time id="now"></time></div></header>
 <main><div class="source"><b id="mode" aria-live="polite">正在读取学习记录…</b><button id="reload">刷新记录</button><span role="alert" id="msg"></span></div>
@@ -165,8 +173,14 @@ function referenceAnswer(d,i){
  const answer=Array.isArray(d.referenceAnswers)?d.referenceAnswers[i]:null;
  return typeof answer==='string'&&answer.trim()?'<aside><small>参考答案</small>\n'+esc(answer)+'</aside>':'';
 }
+function solution(d,i){
+ const attempts=d.attempts.filter(a=>a.n===i+1).map(a=>'<aside class="'+(a.result==='错'?'wrong':'')+'"><small>'+'第 '+a.n+' 题'+'　'+esc(a.result)+'</small>\n'+esc(a.answer)+'\n'+esc(a.feedback)+'</aside>').join('');
+ const answer=referenceAnswer(d,i);
+ if(!attempts&&!answer)return '';
+ return '<details class="answer-toggle"><summary><span class="show-answer">查看作答与答案</span><span class="hide-answer">收起作答与答案</span></summary><div class="answer-panel">'+attempts+answer+'</div></details>';
+}
 function body(d,only){
-return (d.skip?'<aside>跳过记录 · '+esc(d.skip)+'</aside>':'')+'<p>'+esc(d.material)+'</p><ol>'+d.questions.map((x,i)=>only&&!d.errors.includes(i+1)?'':'<li value="'+(i+1)+'">'+esc(x)+d.attempts.filter(a=>a.n===i+1).map(a=>'<aside class="'+(a.result==='错'?'wrong':'')+'"><small>'+'第 '+a.n+' 题'+'　'+esc(a.result)+'</small>\n'+esc(a.answer)+'\n'+esc(a.feedback)+'</aside>').join('')+referenceAnswer(d,i)+'</li>').join('')+'</ol>';
+ return (d.skip?'<aside>跳过记录 · '+esc(d.skip)+'</aside>':'')+'<p>'+esc(d.material)+'</p><ol>'+d.questions.map((x,i)=>only&&!d.errors.includes(i+1)?'':'<li value="'+(i+1)+'">'+esc(x)+solution(d,i)+'</li>').join('')+'</ol>';
 }
 function render(){
 const f=$('filter').value,q=$('query').value.trim().toLowerCase(),day=$('day').value.replaceAll('-',''),only=f==='待纠错';
