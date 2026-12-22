@@ -58,7 +58,38 @@
       "词性判断｜The town opened a second clinic to address the long waits at the first one.\n这里的 address 是「地址」「演讲」还是「着手处理」？用中文说说为什么开第二家诊所。"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。The new bus service reaches several villages that had no public transport before.（新的公交服务覆盖了几个以前没有公共交通的村庄。）reach＝覆盖到；reach＋地点，不用 to。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。You can get the guide in either language.（可以获得任意一种语言版本的指南。）both English and Spanish 说两种版本都提供，用户选一种就行；A 错在 have to know both languages。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "第一个是一期，第二个是议题",
+        "feedback": "第一个 issue＝（杂志的）一期；第二个 issue＝问题、议题。The latest issue of the school magazine looks at an issue many students face: a lack of sleep.（校刊的最新一期关注许多学生面临的一个问题：睡眠不足。）the latest issue of a magazine 对应期刊期数，students face 对应面对的问题。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "着手处理。因为等待时间太长",
+        "feedback": "着手处理。The town opened a second clinic to address the long waits at the first one.（为了缓解第一家诊所等待时间过长的问题，该镇开了第二家诊所。）to address 表目的；the first one 指第一家诊所。"
+      }
+    ],
+    "referenceAnswers": [
+      "A。The new bus service reaches several villages that had no public transport before.（新的公交服务覆盖了几个以前没有公共交通的村庄。）reach＝覆盖到；reach＋地点，不用 to。",
+      "B。You can get the guide in either language.（可以获得任意一种语言版本的指南。）both English and Spanish 说两种版本都提供，用户选一种就行；A 错在 have to know both languages。",
+      "第一个 issue＝（杂志的）一期；第二个 issue＝问题、议题。The latest issue of the school magazine looks at an issue many students face: a lack of sleep.（校刊的最新一期关注许多学生面临的一个问题：睡眠不足。）the latest issue of a magazine 对应期刊期数，students face 对应面对的问题。",
+      "着手处理。The town opened a second clinic to address the long waits at the first one.（为了缓解第一家诊所等待时间过长的问题，该镇开了第二家诊所。）to address 表目的；the first one 指第一家诊所。"
+    ]
   },
   {
     "id": "20261222-07",
