@@ -1,5 +1,24 @@
 [
   {
+    "id": "20261222-13",
+    "title": "地图上更短的路 · Reading a Map",
+    "tags": [
+      "应试阅读",
+      "英文选项",
+      "指代复测",
+      "词义",
+      "主旨"
+    ],
+    "material": "这一组保持短文难度不变，开始用英文选项。重点练指代和原文定位。约 10 分钟；忙时只做第 1 题。读不懂时可以在答案旁标「卡原文」或「卡选项」。\n\ncontour line（名）：等高线。a contour map＝等高线地图。\nlookout（名）：观景点。We stopped at a lookout.（我们在观景点停下。）\nsteep（形）：陡峭的。a steep hill＝一座陡峭的小山。The road is too steep for the bus.（这条路太陡了，公交车上不去。）\n\n① Two paths lead to the same lookout. One is shorter on the map, but several contour lines lie close together across it. Those lines join points at the same height, and the tight spacing means the ground rises quickly. The longer path crosses lines that are farther apart.\n\n② For someone who wants to avoid a steep climb, the extra distance may be worth it. This does not mean that the longer path is always the better choice. It means that distance is only one thing to consider when comparing routes.\n\n参考 USGS 公开地形图资料，自编短文与题目（非真题）。 https://www.usgs.gov/faqs/what-a-topographic-map",
+    "questions": [
+      "指代题｜第①段的 Those lines 指什么？\nA. The marks for both paths.\nB. The contour lines across the shorter path.\nC. The boundary lines around the lookout.\nD. The contour lines across the longer path.",
+      "词义题｜第②段的 worth it 在这里更接近哪个意思？\nA. Unlikely to happen.\nB. Easy to forget.\nC. Good enough to justify the extra effort.\nD. Too difficult to finish.",
+      "主旨题｜最后两句话想说明什么？\nA. Routes to the same place usually take the same time.\nB. The longer route is the best choice for everyone.\nC. A route's distance alone is not enough to judge it.\nD. A map cannot tell you which route is shorter.\n可选：抄一处支持你选择的原文短语。"
+    ],
+    "skipped": false,
+    "attempts": []
+  },
+  {
     "id": "20261222-11",
     "title": "别把 account 都译成「账号」 · 熟词生义",
     "tags": [
