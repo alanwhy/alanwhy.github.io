@@ -37,7 +37,38 @@
       "选做｜把这句改对，只改一处：We spent twenty minutes to compare the two routes.（我们花了二十分钟比较两条路线。）"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "错",
+        "answer": "A",
+        "feedback": "B。Nearly a third of the visitors arrived after 5 p.m. The late train may account for this.（近三分之一的访客在下午五点以后才到。火车晚点可能是造成这一情况的原因。）this 指前一句所说的现象；account for this＝解释这种现象的原因。A 只适用于后接比例等数量的语境。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "A",
+        "feedback": "C。Slightly more than half of all trips in the city are made by public transport.（城市中略多于一半的出行通过公共交通完成。）just over half＝slightly more than half；A has risen by about half＝增加了大约一半，原文没有比较前后变化；B just under half＝略少于一半。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。More villages now have access to the route, but not on Sundays.（现在更多村庄可以使用这条公交线路，但周日除外。）reaches more villages＝more villages have access to the route，but 保留了周日不可用的限制。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "to compare 改成 comparing",
+        "feedback": "We spent twenty minutes comparing the two routes.（我们花了二十分钟比较这两条路线。）spent 是 spend 的过去式，仍是 spend/spent + 时间 + 动词-ing。"
+      }
+    ],
+    "referenceAnswers": [
+      "B。Nearly a third of the visitors arrived after 5 p.m. The late train may account for this.（近三分之一的访客在下午五点以后才到。火车晚点可能是造成这一情况的原因。）this 指前一句所说的现象；account for this＝解释这种现象的原因。A 只适用于后接比例等数量的语境。",
+      "C。Slightly more than half of all trips in the city are made by public transport.（城市中略多于一半的出行通过公共交通完成。）just over half＝slightly more than half；A has risen by about half＝增加了大约一半，原文没有比较前后变化；B just under half＝略少于一半。",
+      "A。More villages now have access to the route, but not on Sundays.（现在更多村庄可以使用这条公交线路，但周日除外。）reaches more villages＝more villages have access to the route，but 保留了周日不可用的限制。",
+      "We spent twenty minutes comparing the two routes.（我们花了二十分钟比较这两条路线。）spent 是 spend 的过去式，仍是 spend/spent + 时间 + 动词-ing。"
+    ]
   },
   {
     "id": "20261222-09",
