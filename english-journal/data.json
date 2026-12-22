@@ -58,8 +58,39 @@
       "指代题｜第②段的 the total 指什么？\nA. 在公交站等车的总人数\nB. 新种的树木总数\nC. 没有树荫的街道总数\nD. 城市调查过的地点总数",
       "主旨题｜作者最想说什么？\nA. 不只要数种了多少树，还要看树荫能不能覆盖到需要的人。\nB. 衡量种树成效，数清树木总量就足够了。\nC. 已经有树荫的公园都应该停止种树。\nD. 城市应优先在气温最高的地方种树。\n愿意的话，附一处原文依据：段号加几个关键词就够。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "with",
+        "feedback": "with。The shop replaced the broken screen with a new one.（商店把坏屏幕换成了新屏幕。）replace A with B＝用 B 替换 A。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "helping",
+        "feedback": "to help。She is willing to help on Saturday.（她愿意周六来帮忙。）be willing to do＝愿意做某事，不能直接接 -ing。"
+      },
+      {
+        "n": 3,
+        "result": "错",
+        "answer": "C",
+        "feedback": "B。前一句 Counting the trees is one way to measure progress. 直接告诉你数的是树，the total 指新种的树木总数。C 无中生有，文中没有统计无树荫街道的数量。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。前一句说数树是一项衡量，最后一句用 however 补充：whether the new shade reaches people who need it（新增树荫有没有覆盖需要它的人）。B 误把一项衡量当成全部。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "with。The shop replaced the broken screen with a new one.（商店把坏屏幕换成了新屏幕。）replace A with B＝用 B 替换 A。",
+      "to help。She is willing to help on Saturday.（她愿意周六来帮忙。）be willing to do＝愿意做某事，不能直接接 -ing。",
+      "B。前一句 Counting the trees is one way to measure progress. 直接告诉你数的是树，the total 指新种的树木总数。C 无中生有，文中没有统计无树荫街道的数量。",
+      "A。前一句说数树是一项衡量，最后一句用 however 补充：whether the new shade reaches people who need it（新增树荫有没有覆盖需要它的人）。B 误把一项衡量当成全部。"
+    ]
   },
   {
     "id": "20261221-19",
