@@ -532,6 +532,24 @@ button {
   transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
 }
 
+.work-featured {
+  grid-column: span 12;
+  display: grid;
+  grid-template-columns: minmax(0, 1.32fr) minmax(0, 1fr);
+}
+
+.work-featured .work-stage {
+  height: 100%;
+  min-height: 192px;
+  border-bottom: 0;
+  border-right: 1px solid var(--border);
+}
+
+.work-featured .work-body {
+  justify-content: center;
+  padding: 24px 26px;
+}
+
 .work-wide {
   grid-column: span 7;
 }
@@ -605,10 +623,22 @@ button {
 }
 
 /* Subtle bespoke scene hover motion */
-.tree-rings, .tree-star, .lab-cube, .journal-card, .writing-sheet, .writing-mask {
+.incursion-earth-left, .incursion-earth-right, .incursion-shock, .tree-rings, .tree-star, .lab-cube, .journal-card, .writing-sheet, .writing-mask {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
   transform-box: fill-box;
   transform-origin: center;
+}
+
+.work:hover .incursion-earth-left {
+  transform: translateX(7px);
+}
+
+.work:hover .incursion-earth-right {
+  transform: translateX(-7px);
+}
+
+.work:hover .incursion-shock {
+  transform: scale(1.1);
 }
 
 .work:hover .tree-rings {
@@ -1386,6 +1416,23 @@ article.post blockquote {
 
   .coord-readout {
     text-align: left;
+  }
+
+  .work-featured {
+    grid-column: span 12;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .work-featured .work-stage {
+    height: 164px;
+    min-height: 0;
+    border-right: 0;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .work-featured .work-body {
+    padding: 18px 20px 20px;
   }
 
   .work-wide,

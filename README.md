@@ -20,6 +20,7 @@ python3 -m http.server 8000
 
 ## 项目
 
+- [复联5：多元宇宙地球对撞](https://alanwhy.github.io/avengers5-earth-collision/) · 独立仓库部署。
 - [3D 圣诞树](https://alanwhy.github.io/christmas-tree/) · 独立仓库部署。
 - [Three.js 实验室](./lab/) · 五个 r143 示例，依赖和授权文件在 lab 下。
 - [英语手账](./english-journal/) · 直接展示已公开的课程、练习进度与脱敏批改记录。

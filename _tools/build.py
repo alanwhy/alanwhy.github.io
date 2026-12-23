@@ -7,10 +7,55 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from markdown_it import MarkdownIt
 
-ASSET_VER = '4'
+ASSET_VER = '5'
 md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough'])
 
 PROJECTS = [
+    {
+        'id': 'avengers5-earth-collision',
+        'href': './avengers5-earth-collision/',
+        'title': '复联5：多元宇宙地球对撞',
+        'desc': '基于自定义 GLSL 地壳裂变着色器、极薄瑞利大气散射与程序化 IMAX 声场的双地球对撞至彻底解体湮灭演示。',
+        'badge': 'Three.js · GLSL 着色器',
+        'meta': '四大导演机位与行星粉碎模拟',
+        'span': 'featured',
+        'art': '''<div class="work-stage stage-incursion" aria-hidden="true">
+<svg viewBox="0 0 520 184" fill="none" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<radialGradient id="gi-bg" cx="50%" cy="50%" r="56%"><stop offset="0%" stop-color="#f97316" stop-opacity=".22"/><stop offset="45%" stop-color="#ef4444" stop-opacity=".09"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
+<radialGradient id="gi-e1" cx="62%" cy="44%" r="56%"><stop offset="0%" stop-color="#38bdf8" stop-opacity=".42"/><stop offset="68%" stop-color="#0f294a" stop-opacity=".85"/><stop offset="100%" stop-color="#060d1a" stop-opacity=".96"/></radialGradient>
+<radialGradient id="gi-e2" cx="38%" cy="52%" r="56%"><stop offset="0%" stop-color="#fb923c" stop-opacity=".40"/><stop offset="66%" stop-color="#3b1520" stop-opacity=".88"/><stop offset="100%" stop-color="#090812" stop-opacity=".96"/></radialGradient>
+<linearGradient id="gi-ring" x1="260" y1="22" x2="260" y2="162" gradientUnits="userSpaceOnUse"><stop offset="0%" stop-color="#fde68a" stop-opacity=".9"/><stop offset="50%" stop-color="#fb923c" stop-opacity=".95"/><stop offset="100%" stop-color="#ef4444" stop-opacity=".75"/></linearGradient>
+</defs>
+<rect width="520" height="184" fill="url(#gi-bg)"/>
+<g fill="#e2e8f0">
+<circle cx="48" cy="36" r="1.1" opacity=".55"/><circle cx="92" cy="24" r=".9" opacity=".4"/><circle cx="64" cy="142" r="1.2" opacity=".5"/>
+<circle cx="452" cy="34" r="1.2" opacity=".6"/><circle cx="484" cy="82" r=".9" opacity=".4"/><circle cx="436" cy="148" r="1.1" opacity=".5"/>
+<circle cx="204" cy="24" r="1" opacity=".45"/><circle cx="318" cy="160" r="1" opacity=".45"/>
+</g>
+<g class="incursion-earth-left">
+<circle cx="176" cy="94" r="60" fill="url(#gi-e1)" stroke="#38bdf8" stroke-opacity=".55" stroke-width="1.3"/>
+<path d="M148 56 Q168 64 164 82 Q158 98 176 112 Q162 126 142 118 Q130 96 148 56 Z" fill="#38bdf8" fill-opacity=".18"/>
+<path d="M214 66 L225 78 L234 76 M208 94 L224 92 L236 96 M212 118 L226 110" stroke="#fb923c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M222 76 L235 84 M220 94 L236 93" stroke="#fef08a" stroke-width="1.1" stroke-linecap="round"/>
+</g>
+<g class="incursion-earth-right">
+<circle cx="344" cy="90" r="58" fill="url(#gi-e2)" stroke="#fb923c" stroke-opacity=".55" stroke-width="1.3"/>
+<path d="M356 50 Q338 64 348 84 Q362 102 344 122 Q370 124 380 98 Q382 68 356 50 Z" fill="#f97316" fill-opacity=".16"/>
+<path d="M306 66 L293 76 L286 75 M310 92 L294 90 L286 92 M306 116 L292 108" stroke="#fb923c" stroke-width="1.5" stroke-linecap="round"/>
+<path d="M298 76 L287 82 M298 91 L286 92" stroke="#fef08a" stroke-width="1.1" stroke-linecap="round"/>
+</g>
+<g class="incursion-shock">
+<ellipse cx="260" cy="92" rx="16" ry="64" transform="rotate(8 260 92)" stroke="url(#gi-ring)" stroke-width="1.6" stroke-dasharray="16 5 4 5"/>
+<ellipse cx="260" cy="92" rx="8" ry="42" transform="rotate(8 260 92)" stroke="#fef08a" stroke-opacity=".8" stroke-width="1.2"/>
+<circle cx="260" cy="92" r="5.5" fill="#fff7ed"/>
+<circle cx="260" cy="92" r="13" fill="#fb923c" fill-opacity=".28"/>
+<g fill="#fde68a">
+<polygon points="246,56 250,53 249,59"/><polygon points="274,126 278,123 276,129"/>
+<circle cx="252" cy="74" r="1.6"/><circle cx="269" cy="108" r="1.5"/><circle cx="244" cy="114" r="1.3"/><circle cx="276" cy="68" r="1.4"/>
+</g>
+</g></svg></div>'''
+    },
     {
         'id': 'christmas-tree',
         'href': './christmas-tree/',
