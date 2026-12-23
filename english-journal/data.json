@@ -787,7 +787,38 @@
       "同义改写｜The needs of older people deserve more attention in the design of public spaces.\nA. Older people should pay more attention to public spaces.\nB. Older people should design more public spaces.\nC. Public spaces are mainly designed for older people.\nD. Greater care should be taken to meet older people’s needs when designing public spaces.",
       "翻译｜Although the report is short, it provides reliable information about the problem.\n试着译成自然中文。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。① Online sales account for 40% of the store’s income.（线上销售占店铺收入的40%。）② A lack of workers may account for the slow service.（人手不足可能是服务缓慢的原因。）前者部分→整体比例，后者原因→结果。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "A",
+        "feedback": "C。Drivers became more confused about where to go.（司机更搞不清该往哪里走了。）were meant to＝原本旨在；but＋opposite effect＝结果反而相反。A 是原本的目的，不是实际结果；B 是没有变化；D 无原文依据。"
+      },
+      {
+        "n": 3,
+        "result": "错",
+        "answer": "C",
+        "feedback": "D。Greater care should be taken to meet older people’s needs when designing public spaces.（设计公共空间时，应更加重视老年人的需求。）主语 The needs of older people（老年人的需求），deserve more attention＝值得更多关注。C mainly＝主要，偷换成公共空间主要为老年人设计；A、B 将老年人变成行动者。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "尽管报告很短，它提供了这个问题的可靠的信息",
+        "feedback": "Although the report is short, it provides reliable information about the problem.（虽然报告很短，但它提供了关于这个问题的可靠信息。）although＝虽然；reliable＝可靠的；information about＝关于……的信息。你的翻译意思准确。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "B。① Online sales account for 40% of the store’s income.（线上销售占店铺收入的40%。）② A lack of workers may account for the slow service.（人手不足可能是服务缓慢的原因。）前者部分→整体比例，后者原因→结果。",
+      "C。Drivers became more confused about where to go.（司机更搞不清该往哪里走了。）were meant to＝原本旨在；but＋opposite effect＝结果反而相反。A 是原本的目的，不是实际结果；B 是没有变化；D 无原文依据。",
+      "D。Greater care should be taken to meet older people’s needs when designing public spaces.（设计公共空间时，应更加重视老年人的需求。）主语 The needs of older people（老年人的需求），deserve more attention＝值得更多关注。C mainly＝主要，偷换成公共空间主要为老年人设计；A、B 将老年人变成行动者。",
+      "Although the report is short, it provides reliable information about the problem.（虽然报告很短，但它提供了关于这个问题的可靠信息。）although＝虽然；reliable＝可靠的；information about＝关于……的信息。你的翻译意思准确。"
+    ]
   }
 ]
