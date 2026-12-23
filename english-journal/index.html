@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>English Journal · 英语手账</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'"><title>English Journal · 英语手账</title>
+<link rel="stylesheet" href="vendor/tom-select/tom-select.default.min.css">
 <style>
 *{box-sizing:border-box}
 :root{--ink:#20243e;--sub:#626881;--blue:#5144cf;--line:#e6e7f1}
@@ -91,7 +92,9 @@ summary{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:16px 0}
 .answer-toggle[open]>summary .hide-answer{display:inline}
 .answer-panel{padding:0 12px 8px}
 .answer-panel aside small{font-weight:600}
-</style></head>
+</style>
+<link rel="stylesheet" href="journal-ui.css">
+</head>
 <body>
 <header><div><a href="../" aria-label="返回项目主页" style="color:inherit;text-decoration:none;display:flex;align-items:center;min-height:44px">←&nbsp; 主页</a><div class="brand"><svg aria-hidden="true" width="36" height="36" viewBox="0 0 36 36"><rect width="36" height="36" fill="#5144cf" rx="11"/><path fill="#fff" d="M7 9q6-1 10 3v16q-4-4-10-3Z"/><path fill="#c4c2ff" d="M29 9q-6-1-10 3v16q4-4 10-3Z"/></svg>English Journal</div><nav><button id="home" class="active">学习概览</button><button id="all">近七天课程</button><button id="review">错题复习</button></nav><time id="now"></time></div></header>
 <main><div class="source"><b id="mode" aria-live="polite">正在读取学习记录…</b><button id="reload">刷新记录</button><span role="alert" id="msg"></span></div>
@@ -120,9 +123,17 @@ summary{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:16px 0}
 <article><div class="row"><h2>近七天练习</h2><small id="total"></small></div><div id="week"></div></article></div>
 <div class="stats" id="stats"></div></div>
 <section class="archive"><div class="row"><h2 id="heading">学习记录</h2><small id="count" aria-live="polite"></small></div>
-<div class="tools"><input type="search" id="query" aria-label="搜索课程、题目或词块" placeholder="搜索课程、题目或词块"><input aria-label="选择日期" id="day" type="date"><select id="filter" aria-label="学习状态"><option>全部状态</option><option>待作答</option><option>部分完成</option><option>已完成</option><option>已跳过</option><option>未提交</option><option>待纠错</option></select><button id="reset">重置</button></div>
+<div class="tools" role="search" aria-label="筛选学习记录">
+<div class="field search-field"><label for="query">关键词</label><input type="search" id="query" placeholder="搜索课程、题目或词块"></div>
+<div class="field"><label for="day">课程日期</label><select id="day"><option value="">全部日期</option></select></div>
+<div class="field" id="status-field"><label for="filter">学习状态</label><select id="filter"><option>全部状态</option><option>待作答</option><option>部分完成</option><option>已完成</option><option>已跳过</option><option>未提交</option><option>待纠错</option></select></div>
+<button id="reset" type="button">重置筛选</button></div>
 <div id="list"></div><button hidden id="more">查看更多</button></section>
 </div><footer>按北京时间统计今天及前六天，早期课程自动归档 · 正确率仅统计已批改的首答，跳过或未提交不扣分。</footer></main>
+<script src="vendor/tom-select/tom-select.base.min.js"></script>
+<script src="vendor/floating-ui/floating-ui.core.umd.min.js"></script>
+<script src="vendor/floating-ui/floating-ui.dom.umd.min.js"></script>
+<script src="journal-filters.js"></script>
 <script>
 const el=id=>document.getElementById(id);
 function summarize(d){
@@ -153,7 +164,7 @@ const esc=s=>String(s??'').replaceAll('&','&amp;').replaceAll('<','&lt;').replac
 const date=i=>new Date(Date.now()+28800000-i*86400000).toISOString().slice(0,10),key=i=>date(i).replaceAll('-','');
 const today=key(0),start=key(6);
 const data=source.filter(d=>d.id.slice(0,8)>=start&&d.id.slice(0,8)<=today);
-$('day').min=date(6);$('day').max=date(0);
+
 const sum=k=>data.reduce((s,d)=>s+d[k],0);
 $('now').textContent=date(0).replaceAll('-',' / ');
 for(const d of data)if(d.status==='待作答'&&d.id.slice(0,8)<today)d.status='未提交';
@@ -169,6 +180,7 @@ const counts=days.map(i=>data.filter(d=>d.id.startsWith(key(i))).reduce((s,d)=>s
 $('total').textContent='共答 '+counts.reduce((a,b)=>a+b,0)+' 题';
 $('week').innerHTML=days.map((i,j)=>'<button data-day="'+date(i)+'" aria-label="'+date(i)+' 已答 '+counts[j]+' 题，筛选当天课程"><b>'+counts[j]+'</b><i><span style="height:'+100*counts[j]/Math.max(1,...counts)+'%"></span></i>'+(i?date(i).slice(5).replace('-','/'):'今天')+'</button>').join('');
 let limit=20,view='home',selected=[];
+const filters=createJournalFilters(date,()=>{limit=20;render()});
 function referenceAnswer(d,i){
  const answer=Array.isArray(d.referenceAnswers)?d.referenceAnswers[i]:null;
  return typeof answer==='string'&&answer.trim()?'<aside><small>参考答案</small>\n'+esc(answer)+'</aside>':'';
@@ -185,20 +197,21 @@ function body(d,only){
 function render(){
 const f=$('filter').value,q=$('query').value.trim().toLowerCase(),day=$('day').value.replaceAll('-',''),only=f==='待纠错';
 selected=data.filter(d=>d.id.startsWith(day)&&(f==='全部状态'||d.status===f||only&&d.errors.length)&&(!q||[d.title,...d.questions,...d.tags,d.material].join(' ').toLowerCase().includes(q)));
-$('count').textContent=selected.length+' 节课';
+const filtered=!!(q||day||f!=='全部状态');
+$('count').textContent=selected.length+' / '+data.length+' 节课';
+$('reset').disabled=!q&&!day&&f===(view==='review'?'待纠错':'全部状态');
 $('more').hidden=selected.length<=limit;
-$('list').innerHTML=selected.slice(0,limit).map(d=>'<details id="lesson'+d.id+'"><summary><time><b>'+d.id.slice(4,6)+' / '+d.id.slice(6,8)+'</b>'+d.id.slice(0,4)+' · '+d.id.slice(-2)+':00</time><div class="name"><b>'+esc(d.title)+'</b><div class="tagrow">'+d.tags.map(t=>'<small>'+esc(t)+'</small>').join('')+'</div></div><small>'+(only?d.errors.length+' 道错题':d.done+' / '+d.questions.length+' 题')+'</small><em data-s="'+esc(d.status)+'">'+esc(d.status)+'</em></summary><div class="content">'+body(d,only)+'</div></details>').join('')||'<div class="empty">'+(only&&!errors?'暂无待纠错题目':'没有符合条件的课程')+'</div>';
+$('list').innerHTML=selected.slice(0,limit).map(d=>'<details id="lesson'+d.id+'"><summary><time><b>'+d.id.slice(4,6)+' / '+d.id.slice(6,8)+'</b>'+d.id.slice(0,4)+' · '+d.id.slice(-2)+':00</time><div class="name"><b>'+esc(d.title)+'</b><div class="tagrow">'+d.tags.map(t=>'<small>'+esc(t)+'</small>').join('')+'</div></div><small>'+(only?d.errors.length+' 道错题':d.done+' / '+d.questions.length+' 题')+'</small><em data-s="'+esc(d.status)+'">'+esc(d.status)+'</em></summary><div class="content">'+body(d,only)+'</div></details>').join('')||'<div class="empty"><p>'+(only&&!errors?'暂无待纠错题目':'没有符合条件的课程')+'</p><small>'+(filtered?'试试调整关键词、日期，或重置筛选。':'近七天的学习记录会显示在这里。')+'</small></div>';
 }
 function show(id,day=''){
 view=id;limit=20;
 for(const name of ['home','all','review']){$(name).className=name===id?'active':'';$(name).setAttribute('aria-pressed',String(name===id))}
 $('overview').hidden=id!=='home';
 $('heading').textContent={home:'学习记录',all:'近七天课程',review:'错题复习'}[id];
-$('filter').value=id==='review'?'待纠错':'全部状态';$('filter').hidden=id==='review';
-$('query').value='';$('day').value=day;render()
+filters.reset(id,day);render()
 }
 for(const id of ['home','all','review'])$(id).onclick=()=>show(id);
-for(const id of ['query','day','filter'])$(id).oninput=()=>{limit=20;render()};
+$('query').oninput=()=>{limit=20;render()};
 $('reset').onclick=()=>show(view);
 $('more').onclick=()=>{limit+=20;render()};
 $('week').onclick=e=>{const btn=e.target.closest('button');if(btn)show('all',btn.dataset.day)};

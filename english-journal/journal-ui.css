@@ -1,0 +1,53 @@
+/* Shared presentation overrides for the public journal and offline template. */
+.archive{overflow:visible}
+.tools{display:grid;grid-template-columns:minmax(180px,1fr) 190px 160px auto;align-items:end;gap:12px;margin:22px 0}
+.field{display:flex;flex-direction:column;gap:7px;min-width:0}
+.field>label{font-size:13px;font-weight:600;color:var(--sub)}
+.field>input,.field>select{width:100%;min-width:0;height:46px;font-size:15px}
+.tools #reset{height:46px;border:1px solid var(--line);padding:0 16px;white-space:nowrap}
+.tools #reset:disabled{color:var(--sub);cursor:default;opacity:.6;background:#f8f9fc}
+.tools.review-tools{grid-template-columns:minmax(180px,1fr) 190px auto}
+.ts-wrapper{min-width:0;font:inherit}
+.ts-wrapper.single .ts-control{display:flex;align-items:center;min-height:46px;padding:10px 36px 10px 13px;border:1px solid var(--line);border-radius:10px;box-shadow:none;background:white;color:var(--ink);font:inherit;transition:border-color .18s,box-shadow .18s}
+.ts-control .item{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* Retain Tom Select's focusable input for keyboard/AT, without a search row or mobile keyboard. */
+.ts-control>input{position:absolute!important;opacity:0!important;pointer-events:none!important;width:1px!important;min-width:0!important;height:1px!important;min-height:0!important;padding:0!important}
+.ts-wrapper.single .ts-control:after{right:14px;border-top-color:var(--sub)}
+.ts-wrapper.single.dropdown-active .ts-control:after{border-bottom-color:var(--blue)}
+.ts-wrapper .ts-control:hover{border-color:#aaa2e7}
+.ts-wrapper.focus .ts-control{border-color:var(--blue);box-shadow:0 0 0 3px #5144cf22;outline:none}
+.ts-dropdown{z-index:30;margin:6px 0 0;padding:5px;background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 28px #20243e1c;color:var(--ink);font:inherit;overflow:hidden}
+.ts-dropdown .option{display:flex;align-items:center;min-height:44px;padding:10px;border-radius:7px;line-height:1.5}
+.ts-dropdown .active{background:#efedff;color:#4035ab}
+.ts-dropdown .selected{font-weight:650;color:var(--blue);background:#f5f4ff}
+.ts-dropdown-content{max-height:352px;overscroll-behavior:contain;scrollbar-width:thin}
+.ts-hidden-accessible{min-height:0!important;padding:0!important;border:0!important}
+.empty{padding:36px 12px}
+.empty p{font-weight:600;color:var(--ink)}
+.empty small{display:block;margin-top:6px}
+summary>em,summary>small{white-space:nowrap}
+#list>details>summary{border-radius:10px}
+#list>details[open]>summary{background:#f7f6ff}
+details[open]>summary:after{transform:rotate(225deg)}
+.hero h1,.hero p{position:relative}
+@media(max-width:940px){header>div{flex-wrap:wrap;padding:12px 0;gap:12px}header nav{order:4;width:100%}header nav button{flex:1}}
+@media(max-width:700px){
+  #now{display:none}
+  .tools,.tools.review-tools{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .search-field{grid-column:1/-1}
+  .field>input,.field>select,.ts-wrapper,.ts-dropdown{font-size:16px}
+  .tools #reset{grid-column:1/-1;justify-self:end;min-width:100px}
+  .tools.review-tools #reset{grid-column:2;justify-self:stretch}
+  .ts-wrapper.single .ts-control{padding-left:10px;padding-right:30px}
+  .ts-wrapper.single .ts-control:after{right:11px}
+  .archive>.row{align-items:baseline;gap:8px}
+  #count{font-size:12px;text-align:right}
+  .hero{padding:24px 22px}
+  .hero:after{background:linear-gradient(90deg,#efeffff5 6%,#efefffcc 46%,#efefff22 100%)}
+  .hero h1,.hero p{max-width:85%}
+  #list>details>summary{position:relative;padding-right:22px;grid-template-columns:minmax(0,1fr) auto auto}
+  #list>details>summary:after{display:block;position:absolute;right:1px;top:24px;margin:0;width:7px;height:7px}
+  #list .name b:after{content:none}
+  #list>details[open] .name b:after{content:none}
+}
+@media(prefers-reduced-motion:reduce){.ts-wrapper .ts-control{transition:none}}
