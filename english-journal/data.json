@@ -17,8 +17,46 @@
       "阅读·定位｜第②段说睡觉时，大脑还会做什么？\nA. Stop using information from the day.\nB. Keep working on some recent information.\nC. Learn words that a person has never seen.\nD. Forget most details from the lesson.",
       "阅读·主旨｜作者最后想强调什么？\nA. More hours of study guarantee better results.\nB. New words are best learned immediately before bed.\nC. Sleep matters only before we start studying.\nD. How we arrange study and rest matters too.\n可选：附原文中支持你选择的几个词。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。The lower price may make waiting worthwhile.（较低的价格可能值得多等一会儿。）justify the wait＝让等待变得值得；你这次在新语境中选对。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "A",
+        "feedback": "B。Poor weather may account for the small number of visitors.（天气不好可能是访客人数少的原因。）这里前面是原因，后面是现象；不是说天气占了访客的某个比例。"
+      },
+      {
+        "n": 3,
+        "result": "错",
+        "answer": "B",
+        "feedback": "C。Going to bed an hour later.（晚一小时睡觉。）this choice 指前一句 staying awake for an extra hour（多保持清醒一小时）。B Reviewing earlier lessons＝复习以前的课程，原文没有这么说。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。Keep working on some recent information.（继续处理不久前获得的一些信息。）对应原文 continues to process some of the information it received during the day。"
+      },
+      {
+        "n": 5,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D。How we arrange study and rest matters too.（如何安排学习和休息也很重要。）原文最后一句说明安排学习时间的方式和学习时长同样值得关注。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "A。The lower price may make waiting worthwhile.（较低的价格可能值得多等一会儿。）justify the wait＝让等待变得值得；你这次在新语境中选对。",
+      "B。Poor weather may account for the small number of visitors.（天气不好可能是访客人数少的原因。）这里前面是原因，后面是现象；不是说天气占了访客的某个比例。",
+      "C。Going to bed an hour later.（晚一小时睡觉。）this choice 指前一句 staying awake for an extra hour（多保持清醒一小时）。B Reviewing earlier lessons＝复习以前的课程，原文没有这么说。",
+      "B。Keep working on some recent information.（继续处理不久前获得的一些信息。）对应原文 continues to process some of the information it received during the day。",
+      "D。How we arrange study and rest matters too.（如何安排学习和休息也很重要。）原文最后一句说明安排学习时间的方式和学习时长同样值得关注。"
+    ]
   },
   {
     "id": "20261222-15",
