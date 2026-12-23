@@ -1,5 +1,27 @@
 [
   {
+    "id": "20261223-11",
+    "title": "读准数字和词义 · Words in Context",
+    "tags": [
+      "熟词生义",
+      "生词复测",
+      "account for",
+      "opposite effect",
+      "material",
+      "receive",
+      "deserve"
+    ],
+    "material": "上午第二组，以复习为主，不额外加生词量。用不同语境检验 account for 和你早上标出的词。约 10 分钟，忙时只做第 1 题。\n\n读同义改写时，先圈出关系词（because / but 等）和关键名词，再比较选项，而不要只因为两个句子有同一个单词就选它。\n\n例句及题目自编。",
+    "questions": [
+      "语境辨义｜A broken ticket machine may account for the long queue outside the station.\n哪项意思最接近？\nA. The machine counts people in the queue.\nB. The long queue makes the machine break.\nC. The broken machine may explain why people are waiting.",
+      "同义改写｜The new rule was meant to save time, but it had the opposite effect.\nA. It actually took people longer to finish their work.\nB. It helped people finish their work sooner.\nC. It made no difference to how long the work took.",
+      "词义复测｜She read the material she received before the meeting.\n这句话里的 material 和 received 分别怎么理解？试着用中文说说整句话。",
+      "词义复测｜The safety of young children deserves more attention.\nA. Young children pay more attention to safety.\nB. More care should be given to children's safety.\nC. Children should take care of themselves."
+    ],
+    "attempts": [],
+    "skipped": false
+  },
+  {
     "id": "20261223-07",
     "title": "学习不只是花时间 · Sleep and Learning",
     "tags": [
