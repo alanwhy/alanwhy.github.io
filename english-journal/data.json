@@ -15,8 +15,32 @@
       "推断题｜第①段的第二个人为什么能更自由地安排时间？\nA. She knows roughly how long she has to wait.\nB. She is able to make the bus move faster.\nC. She no longer needs to catch the bus.\nD. She has booked a seat in advance.",
       "观点题｜第②段作者最强调什么？\nA. Apps should show as many numbers as possible.\nB. People should never trust an arrival time.\nC. Bus companies should always shorten trips.\nD. The accuracy of the information is important.\n可选：抄一个支持你选择的原文短语。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C. The expected arrival time of the bus.（公交车预计到达的时间。）原文 the bus is ten minutes away；this information 指前文公交车还有十分钟到站的信息，不是咖啡店位置、等车人数或票价。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A. She knows roughly how long she has to wait.（她大致知道自己还要等多久。）原文她知道还有十分钟，便能去买咖啡。车没有变快，也不是不坐车或提前订了座位。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D. The accuracy of the information is important.（信息的准确性很重要。）依据：Those numbers must be reliable.（这些数字必须可靠。）A 只强调数量；B 绝对化，原文只说经常不准才会失去信任；C 偏离信息可靠性。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "C. The expected arrival time of the bus.（公交车预计到达的时间。）原文 the bus is ten minutes away；this information 指前文公交车还有十分钟到站的信息，不是咖啡店位置、等车人数或票价。",
+      "A. She knows roughly how long she has to wait.（她大致知道自己还要等多久。）原文她知道还有十分钟，便能去买咖啡。车没有变快，也不是不坐车或提前订了座位。",
+      "D. The accuracy of the information is important.（信息的准确性很重要。）依据：Those numbers must be reliable.（这些数字必须可靠。）A 只强调数量；B 绝对化，原文只说经常不准才会失去信任；C 偏离信息可靠性。"
+    ]
   },
   {
     "id": "20261223-11",
