@@ -840,7 +840,45 @@
       "阅读·定位｜第②段提到计划前往另一座城市，其用意是什么？\nA. To show why different users may need different information.\nB. To explain why walking is better than driving.\nC. To suggest that all maps should show every main road.\nD. To describe how to plan a long trip.",
       "阅读·主旨｜作者最想表达什么？\nA. Maps should always cover the largest possible area.\nB. A good map must include all the information it has.\nC. Maps are useful only when they are used on a small screen.\nD. A useful map shows information that suits the reader's purpose.\n可选：写出支持你选择的原文短语或段号。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "更慢",
+        "feedback": "更慢。The new menu was meant to make ordering faster, but it had the opposite effect.（新菜单原本是为了让点餐更快，但结果适得其反。）"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "small print 更值得关注，但是我不知道翻译出来是啥意思，小打印？或者应该是小细节？",
+        "feedback": "地图上的小字。The small print on the map deserves more attention.（地图上印得很小的文字值得更多关注。）small print 此处指小字号文字；在合同语境也可指容易被忽视的细则。正确识别被关注对象；词义尚不熟，需复现。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。A 小街道没有名称；B 这些名称可能让地图更难阅读；C 地图无法在大城市使用；D 人们不再走那些街道。原文依据：the map would become difficult to read。"
+      },
+      {
+        "n": 4,
+        "result": "错",
+        "answer": "D",
+        "feedback": "A。A 说明为什么不同用户可能需要不同的信息；B 解释为什么步行比开车更好；C 建议所有地图都显示每条主要道路；D 描述如何规划一段长途旅行。依据：A person walking to a friend's house needs different information. D 将例子的主题误当成举例的目的。"
+      },
+      {
+        "n": 5,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D。A 地图应当总是覆盖尽可能大的区域；B 好地图必须包含它拥有的所有信息；C 地图只有在小屏幕上使用才有用；D 有用的地图展示符合读者目的的信息。依据：The best choice, therefore, depends on what the reader wants to do."
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "更慢。The new menu was meant to make ordering faster, but it had the opposite effect.（新菜单原本是为了让点餐更快，但结果适得其反。）",
+      "地图上的小字。The small print on the map deserves more attention.（地图上印得很小的文字值得更多关注。）small print 此处指小字号文字；在合同语境也可指容易被忽视的细则。",
+      "B。A 小街道没有名称；B 这些名称可能让地图更难阅读；C 地图无法在大城市使用；D 人们不再走那些街道。原文依据：the map would become difficult to read。",
+      "A。A 说明为什么不同用户可能需要不同的信息；B 解释为什么步行比开车更好；C 建议所有地图都显示每条主要道路；D 描述如何规划一段长途旅行。依据：A person walking to a friend's house needs different information. D 将例子的主题误当成举例的目的。",
+      "D。A 地图应当总是覆盖尽可能大的区域；B 好地图必须包含它拥有的所有信息；C 地图只有在小屏幕上使用才有用；D 有用的地图展示符合读者目的的信息。依据：The best choice, therefore, depends on what the reader wants to do."
+    ]
   }
 ]
