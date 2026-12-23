@@ -37,8 +37,39 @@
       "词义复测｜She read the material she received before the meeting.\n这句话里的 material 和 received 分别怎么理解？试着用中文说说整句话。",
       "词义复测｜The safety of young children deserves more attention.\nA. Young children pay more attention to safety.\nB. More care should be given to children's safety.\nC. Children should take care of themselves."
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "错",
+        "answer": "B",
+        "feedback": "C。The broken machine may explain why people are waiting.（机器坏了可能解释了为什么大家在排队。）原因 A broken ticket machine → 结果 the long queue。B 把原因和结果调反（排队让机器坏掉）。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "C",
+        "feedback": "A。It actually took people longer to finish their work.（实际上人们花了更长时间才完成工作。）原本想 save time，结果 opposite effect（效果相反），所以用时变长。C 的 made no difference 指没有影响，不等于相反效果。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "她在读会议前收到的资料",
+        "feedback": "She read the material she received before the meeting.（她读了会议前收到的资料。）material＝资料；received＝收到了。before the meeting 也可理解为在会议前读，语义均合理；你的理解正确。"
+      },
+      {
+        "n": 4,
+        "result": "错",
+        "answer": "A",
+        "feedback": "B。More care should be given to children's safety.（应该更加关注儿童的安全。）主语 The safety of young children（幼儿的安全），deserves＝值得／应得到。A 把 children 变成了关注安全的行动者，原文没有说是谁来关注。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "C。The broken machine may explain why people are waiting.（机器坏了可能解释了为什么大家在排队。）原因 A broken ticket machine → 结果 the long queue。B 把原因和结果调反（排队让机器坏掉）。",
+      "A。It actually took people longer to finish their work.（实际上人们花了更长时间才完成工作。）原本想 save time，结果 opposite effect（效果相反），所以用时变长。C 的 made no difference 指没有影响，不等于相反效果。",
+      "She read the material she received before the meeting.（她读了会议前收到的资料。）material＝资料；received＝收到了。before the meeting 也可理解为在会议前读，语义均合理；你的理解正确。",
+      "B。More care should be given to children's safety.（应该更加关注儿童的安全。）主语 The safety of young children（幼儿的安全），deserves＝值得／应得到。A 把 children 变成了关注安全的行动者，原文没有说是谁来关注。"
+    ]
   },
   {
     "id": "20261223-07",
