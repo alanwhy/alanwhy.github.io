@@ -994,7 +994,38 @@
       "同义改写｜We need a different approach to solving this problem.\nA. We need to discuss a different problem.\nB. We need another way to solve the problem.\nC. We need to wait until the problem disappears.\nD. We need to repeat our earlier solution.",
       "翻译｜The shop keeps damaged products in a separate room.\n请用中文翻译整句话。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "错",
+        "answer": "C",
+        "feedback": "A。The delivery of the new desk is expected on Friday.（新桌子预计周五送到。）A 桌子应该在周五送达；B 桌子将在周五设计；C 桌子必须在周五之前付费；D 桌子将在周五被拆开。delivery＝配送，be expected＝预计。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。Peter is preparing a presentation about air pollution.（彼得正在准备一场关于空气污染的汇报。）presentation＝展示、汇报。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。We need a different approach to solving this problem.（我们需要一种不同的方法来解决这个问题。）A 我们需要讨论另一个问题；B 我们需要另一种方法来解决这个问题；C 我们需要等到问题消失；D 我们需要重复之前的解决方案。"
+      },
+      {
+        "n": 4,
+        "result": "错",
+        "answer": "这商店保持什么不同的商品在不同的房间。damaged 不认识",
+        "feedback": "The shop keeps damaged products in a separate room.（这家商店把损坏的商品存放在一个单独的房间里。）keep A in B＝把 A 存放在 B 中；damaged＝损坏的；separate room＝单独的房间。能识别房间分隔含义，但存放和损坏商品未译出，待复测。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "A。The delivery of the new desk is expected on Friday.（新桌子预计周五送到。）A 桌子应该在周五送达；B 桌子将在周五设计；C 桌子必须在周五之前付费；D 桌子将在周五被拆开。delivery＝配送，be expected＝预计。",
+      "C。Peter is preparing a presentation about air pollution.（彼得正在准备一场关于空气污染的汇报。）presentation＝展示、汇报。",
+      "B。We need a different approach to solving this problem.（我们需要一种不同的方法来解决这个问题。）A 我们需要讨论另一个问题；B 我们需要另一种方法来解决这个问题；C 我们需要等到问题消失；D 我们需要重复之前的解决方案。",
+      "The shop keeps damaged products in a separate room.（这家商店把损坏的商品存放在一个单独的房间里。）keep A in B＝把 A 存放在 B 中；damaged＝损坏的；separate room＝单独的房间。"
+    ]
   }
 ]
