@@ -899,7 +899,38 @@
       "语境辨义｜The offer looks good, but you should read the small print before you pay.\n这里的 small print 最可能是什么？\nA. Pictures of the product.\nB. The price on the front page.\nC. A small copy of a photo.\nD. Details written in very small letters.",
       "词块复测｜Heavy rain may account for the delay in the delivery.\n请用中文说出这句大意，特别注意什么是原因、什么是结果。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。The hotel looks expensive, but it is actually quite cheap.（这家酒店看起来很贵，但其实相当便宜。）A 将来；B 例如；C 事实上；D 一般来说。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。Certain books can only be read inside the library.（某些书只能在图书馆内阅读。）certain＝某些。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D。The offer looks good, but you should read the small print before you pay.（这个优惠看起来很不错，但付款前应该仔细阅读小字条款。）A 产品图片；B 首页上的价格；C 照片的小尺寸副本；D 用很小的字写出的细节。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "大雨可能是什么延期的原因。delivery 不认识。",
+        "feedback": "Heavy rain may account for the delay in the delivery.（大雨可能是配送延误的原因。）原因：heavy rain；结果：delay in the delivery。delivery＝配送、送货，deliver＝运送、交付。 已正确理解因果和延误，配送词义未掌握，待复测。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "C。The hotel looks expensive, but it is actually quite cheap.（这家酒店看起来很贵，但其实相当便宜。）A 将来；B 例如；C 事实上；D 一般来说。",
+      "A。Certain books can only be read inside the library.（某些书只能在图书馆内阅读。）certain＝某些。",
+      "D。The offer looks good, but you should read the small print before you pay.（这个优惠看起来很不错，但付款前应该仔细阅读小字条款。）A 产品图片；B 首页上的价格；C 照片的小尺寸副本；D 用很小的字写出的细节。",
+      "Heavy rain may account for the delay in the delivery.（大雨可能是配送延误的原因。）原因：heavy rain；结果：delay in the delivery。delivery＝配送、送货，deliver＝运送、交付。"
+    ]
   }
 ]
