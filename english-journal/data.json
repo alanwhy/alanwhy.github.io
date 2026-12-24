@@ -949,7 +949,31 @@
       "指代题｜第②段的 This approach 指什么？\nA. Asking all library visitors to remain silent.\nB. Providing different areas for different activities.\nC. Teaching students how to give presentations.\nD. Allowing people to speak anywhere in the building.",
       "推断题｜根据最后一句，什么对这种设计有效发挥作用很重要？\nA. Visitors know the rules for each area.\nB. Visitors have studied in groups before.\nC. Each area has the same number of people.\nD. The library has a large collection of books.\n可选：写出支持你选择的原文短语。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。A 描述学生如何准备展示；B 解释图书馆如何整理书籍；C 说明为什么保持安静的规定可能不适合小组学习；D 建议学生独自学习。原文依据：They cannot easily share their ideas if they are not allowed to speak."
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。A 要求所有读者保持安静；B 为不同活动提供不同区域；C 教学生如何进行展示；D 允许在楼里任何地方说话。This approach 指前文 provide separate areas for quiet work and discussion。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。A 读者知道每个区域的规则；B 读者以前进行过小组学习；C 每个区域人数相同；D 图书馆有大量藏书。原文依据：it works only if visitors know which rules apply to each area."
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "C。A 描述学生如何准备展示；B 解释图书馆如何整理书籍；C 说明为什么保持安静的规定可能不适合小组学习；D 建议学生独自学习。原文依据：They cannot easily share their ideas if they are not allowed to speak.",
+      "B。A 要求所有读者保持安静；B 为不同活动提供不同区域；C 教学生如何进行展示；D 允许在楼里任何地方说话。This approach 指前文 provide separate areas for quiet work and discussion。",
+      "A。A 读者知道每个区域的规则；B 读者以前进行过小组学习；C 每个区域人数相同；D 图书馆有大量藏书。原文依据：it works only if visitors know which rules apply to each area."
+    ]
   }
 ]
