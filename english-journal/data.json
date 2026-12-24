@@ -1047,7 +1047,45 @@
       "阅读·推断｜根据第②段，如何在照亮小路的同时保护夜空？\nA. Add a brighter light above the path.\nB. Adjust the direction of the light.\nC. Remove every lamp beside the path.\nD. Leave the lights on throughout the night.",
       "阅读·主旨｜文章最想表达什么？\nA. People should avoid going outdoors at night.\nB. New lamps are always better than old ones.\nC. Seeing stars is more important than finding a safe path.\nD. Outdoor light should be used where and when it is useful.\n请尽量附上一个原文短语或段号作为依据。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。The shop offers free delivery.（商店提供免费送货服务。）"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "火车 8 点准时到达",
+        "feedback": "The train is expected at eight.（火车预计八点到达。）expected＝预计，不保证准时；on time＝准时。"
+      },
+      {
+        "n": 3,
+        "result": "错",
+        "answer": "B",
+        "feedback": "A。A 说明一些室外光线可能照向不需要的地方；B 解释人们如何找到最近的小路；C 描述灯是怎样制造的；D 建议每条小路都需要更多灯。原文依据：some of its light goes into the sky rather than onto the path。B 是例子背景而非作者的用意。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。A 在小路上方加一盏更亮的灯；B 调整灯光的方向；C 拆除小路旁的所有灯；D 让灯整晚都亮着。依据：Changing the direction of its light can help people see the path while leaving the sky darker."
+      },
+      {
+        "n": 5,
+        "result": "对",
+        "answer": "D The challenge is to use light well, not simply to use more of it.",
+        "feedback": "D。A 人们应该避免夜晚出门；B 新灯总是比旧灯好；C 看星星比找到安全的小路更重要；D 室外灯光应在有用的地方和需要的时间使用。依据：The challenge is to use light well, not simply to use more of it. 用户独立引用了准确的原文主旨句。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "C。The shop offers free delivery.（商店提供免费送货服务。）",
+      "The train is expected at eight.（火车预计八点到达。）expected＝预计，不保证准时；on time＝准时。",
+      "A。A 说明一些室外光线可能照向不需要的地方；B 解释人们如何找到最近的小路；C 描述灯是怎样制造的；D 建议每条小路都需要更多灯。原文依据：some of its light goes into the sky rather than onto the path。B 是例子背景而非作者的用意。",
+      "B。A 在小路上方加一盏更亮的灯；B 调整灯光的方向；C 拆除小路旁的所有灯；D 让灯整晚都亮着。依据：Changing the direction of its light can help people see the path while leaving the sky darker.",
+      "D。A 人们应该避免夜晚出门；B 新灯总是比旧灯好；C 看星星比找到安全的小路更重要；D 室外灯光应在有用的地方和需要的时间使用。依据：The challenge is to use light well, not simply to use more of it."
+    ]
   }
 ]
