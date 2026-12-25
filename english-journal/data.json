@@ -1156,7 +1156,31 @@
       "指代题｜第②段的 those who want to learn more 指哪些人？\nA. Museum workers who write the labels.\nB. Children who want to buy a clock.\nC. People who know nothing about museums.\nD. Visitors who want more information about an object.",
       "推断题｜根据第②段，博物馆应如何对待详细信息？\nA. Keep it available for visitors who want it.\nB. Put it on every short label.\nC. Remove it from all parts of the museum.\nD. Make every visitor read it before leaving."
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。为什么举孩子看旧钟的例子？A 解释旧钟的工作原理；B 说明简单的文字可以帮助部分参观者理解；C 建议儿童独自参观博物馆；D 描述哪些展品最吸引儿童。依据：A few simple sentences could help the child learn something about the clock."
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D。those who want to learn more 指谁？A 撰写展品说明的博物馆工作人员；B 想买钟的孩子；C 对博物馆一无所知的人；D 想进一步了解展品的参观者。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。博物馆应如何处理详细信息？A 保留这些信息供有需要的参观者阅读；B 在每块简短说明牌上都写上这些信息；C 从博物馆所有地方移除这些信息；D 要求每位参观者离开前都阅读。依据：This does not mean that museums should get rid of detailed information."
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "B。为什么举孩子看旧钟的例子？A 解释旧钟的工作原理；B 说明简单的文字可以帮助部分参观者理解；C 建议儿童独自参观博物馆；D 描述哪些展品最吸引儿童。依据：A few simple sentences could help the child learn something about the clock.",
+      "D。those who want to learn more 指谁？A 撰写展品说明的博物馆工作人员；B 想买钟的孩子；C 对博物馆一无所知的人；D 想进一步了解展品的参观者。",
+      "A。博物馆应如何处理详细信息？A 保留这些信息供有需要的参观者阅读；B 在每块简短说明牌上都写上这些信息；C 从博物馆所有地方移除这些信息；D 要求每位参观者离开前都阅读。依据：This does not mean that museums should get rid of detailed information."
+    ]
   }
 ]
