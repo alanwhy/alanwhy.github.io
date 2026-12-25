@@ -1139,5 +1139,24 @@
       "A。① The bus is expected at nine.（公交车预计九点到达。）② The bus arrived on time.（公交车准时到达了。）",
       "Two boxes were damaged during the trip.（两个箱子在旅途中都损坏了。）"
     ]
+  },
+  {
+    "id": "20261225-14",
+    "title": "博物馆的文字写给谁看？ · A Label for Everyone",
+    "tags": [
+      "应试阅读",
+      "举例目的",
+      "指代",
+      "推断",
+      "英文选项"
+    ],
+    "material": "下午短篇阅读，约 10 分钟，忙时只做第 1 题。保持原来的文章难度，第 1 题尽量附一句原文中的几个词或段号，检验举例目的。label：此处指展品旁的文字说明。\n\n① A museum may have many things to say about an object, but its visitors may have very different levels of knowledge. For example, a child looking at an old clock might not understand a long explanation full of special words. A few simple sentences could help the child learn something about the clock before moving on.\n\n② This does not mean that museums should get rid of detailed information. A short label can give visitors the basic facts, while a longer text available nearby can serve those who want to learn more. In this way, visitors can choose how much they want to read.\n\n参考史密森学会《展览开发指南》中关于展品说明文字的建议，短文与题目为自编，非真题。https://exhibits.si.edu/wp-content/uploads/2020/03/Guide-to-Exhibit-Development-Updated-with-Accessibility-Page-2-25-20.pdf#page=13",
+    "questions": [
+      "举例目的｜作者为什么举孩子看旧钟的例子？\nA. To explain how an old clock works.\nB. To show that simple words can help some visitors understand.\nC. To suggest that children should visit museums alone.\nD. To describe which objects attract most children.\n请尽量附一小段原文或段号作为依据。",
+      "指代题｜第②段的 those who want to learn more 指哪些人？\nA. Museum workers who write the labels.\nB. Children who want to buy a clock.\nC. People who know nothing about museums.\nD. Visitors who want more information about an object.",
+      "推断题｜根据第②段，博物馆应如何对待详细信息？\nA. Keep it available for visitors who want it.\nB. Put it on every short label.\nC. Remove it from all parts of the museum.\nD. Make every visitor read it before leaving."
+    ],
+    "attempts": [],
+    "skipped": false
   }
 ]
