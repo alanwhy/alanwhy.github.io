@@ -20,11 +20,10 @@ python3 -m http.server 8000
 
 ## 项目
 
-- [木间 · 三维住宅设计](./mujian/) · Blender 模型、Three.js 交互看房和写实效果图。
-- [复联5：多元宇宙地球对撞](https://alanwhy.github.io/avengers5-earth-collision/) · 独立仓库部署。
-- [3D 圣诞树](https://alanwhy.github.io/christmas-tree/) · 独立仓库部署。
-- [Three.js 实验室](./lab/) · 五个 r143 示例，依赖和授权文件在 lab 下。
+- [木间 · 三维住宅设计](https://alanwhy.github.io/mujian/) · 独立仓库部署（[alanwhy/mujian](https://github.com/alanwhy/mujian)）。
+- [复联5：多元宇宙地球对撞](https://alanwhy.github.io/avengers5-earth-collision/) · 独立仓库部署（[alanwhy/avengers5-earth-collision](https://github.com/alanwhy/avengers5-earth-collision)）。
+- [3D 圣诞树](https://alanwhy.github.io/christmas-tree/) · 独立仓库部署（[alanwhy/christmas-tree](https://github.com/alanwhy/christmas-tree)）。
 - [英语手账](./english-journal/) · 直接展示已公开的课程、练习进度与脱敏批改记录。
-- [英语二写作复习册](./english-writing/) · 双语题目、范文和常用搭配。
+- [英语二写作复习册](https://alanwhy.github.io/english-writing/) · 独立仓库部署（[alanwhy/english-writing](https://github.com/alanwhy/english-writing)）。
 
-新项目使用独立子目录，项目页通过 ../ 返回。
+新项目优先使用独立公开仓库并开启 GitHub Pages（自动挂载到 `https://alanwhy.github.io/<repo>/`），项目页通过 `../` 返回主页。

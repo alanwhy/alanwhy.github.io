@@ -558,6 +558,10 @@ button {
   grid-column: span 5;
 }
 
+.work-third {
+  grid-column: span 4;
+}
+
 /* Mouse-following spotlight border halo */
 .work::before {
   content: "";
@@ -623,7 +627,7 @@ button {
 }
 
 /* Subtle bespoke scene hover motion */
-.incursion-earth-left, .incursion-earth-right, .incursion-shock, .tree-rings, .tree-star, .lab-cube, .journal-card, .writing-sheet, .writing-mask {
+.incursion-earth-left, .incursion-earth-right, .incursion-shock, .tree-rings, .tree-star, .journal-card, .writing-sheet, .writing-mask {
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
   transform-box: fill-box;
   transform-origin: center;
@@ -647,10 +651,6 @@ button {
 
 .work:hover .tree-star {
   transform: scale(1.18) rotate(18deg);
-}
-
-.work:hover .lab-cube {
-  transform: translateY(-5px) scale(1.04);
 }
 
 .work:hover .journal-card {
@@ -1436,8 +1436,13 @@ article.post blockquote {
   }
 
   .work-wide,
-  .work-narrow {
+  .work-narrow,
+  .work-third {
     grid-column: span 6;
+  }
+
+  .work-third:nth-last-child(3) {
+    grid-column: span 12;
   }
 }
 
@@ -1502,7 +1507,9 @@ article.post blockquote {
   }
 
   .work-wide,
-  .work-narrow {
+  .work-narrow,
+  .work-third,
+  .work-third:nth-last-child(3) {
     grid-column: span 12;
   }
 

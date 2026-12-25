@@ -7,7 +7,7 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from markdown_it import MarkdownIt
 
-ASSET_VER = '5'
+ASSET_VER = '6'
 md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough'])
 
 PROJECTS = [
@@ -75,7 +75,7 @@ PROJECTS = [
         'desc': '光环、极光与冰镜粒子交织的 Three.js 交互式节日三维场景。',
         'badge': 'Three.js · 3D 场景',
         'meta': '实时光效与粒子轨道',
-        'span': 'wide',
+        'span': 'third',
         'art': '''<div class="work-stage stage-tree" aria-hidden="true">
 <svg viewBox="0 0 360 156" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -100,40 +100,13 @@ PROJECTS = [
 </g></svg></div>'''
     },
     {
-        'id': 'lab',
-        'href': './lab/',
-        'title': 'Three.js 实验室',
-        'desc': '5 个可交互三维渲染场景与镜头控制实验合集。',
-        'badge': 'WebGL · 5 个示例',
-        'meta': 'Three.js r143 交互实验',
-        'span': 'narrow',
-        'art': '''<div class="work-stage stage-lab" aria-hidden="true">
-<svg viewBox="0 0 280 156" fill="none" xmlns="http://www.w3.org/2000/svg">
-<defs>
-<radialGradient id="gl-bg" cx="52%" cy="48%" r="55%"><stop offset="0%" stop-color="#818cf8" stop-opacity=".28"/><stop offset="100%" stop-color="#080b12" stop-opacity="0"/></radialGradient>
-</defs>
-<rect width="280" height="156" fill="url(#gl-bg)"/>
-<g stroke="currentColor" stroke-opacity=".14" stroke-width="1">
-<path d="M24 128 L140 94 L256 128 M56 140 L140 112 L224 140 M140 94 L140 152"/>
-<path d="M74 114 L206 114 M48 124 L232 124"/>
-</g>
-<g class="lab-cube">
-<polygon points="140,24 192,52 192,108 140,136 88,108 88,52" fill="#818cf8" fill-opacity=".08" stroke="#a5b4fc" stroke-width="1.5" stroke-linejoin="round"/>
-<polyline points="88,52 140,80 192,52" stroke="#a5b4fc" stroke-width="1.5" stroke-linejoin="round"/>
-<line x1="140" y1="80" x2="140" y2="136" stroke="#a5b4fc" stroke-width="1.5"/>
-<polygon points="140,48 168,64 168,96 140,112 112,96 112,64" fill="#38bdf8" fill-opacity=".2" stroke="#38bdf8" stroke-width="1.4" stroke-linejoin="round"/>
-<polyline points="112,64 140,80 168,64" stroke="#7dd3fc" stroke-width="1.3"/>
-<g fill="#38bdf8"><circle cx="140" cy="24" r="3"/><circle cx="192" cy="52" r="2.6"/><circle cx="88" cy="52" r="2.6"/><circle cx="140" cy="80" r="3.2" fill="#e0f2fe"/></g>
-</g></svg></div>'''
-    },
-    {
         'id': 'english-journal',
         'href': './english-journal/',
         'title': '英语手账',
         'desc': '回看每日英语课程、阅读练习进度与脱敏批改反馈。',
         'badge': '每日复盘 · 学习看板',
         'meta': '最近 7 日练习追踪',
-        'span': 'narrow',
+        'span': 'third',
         'art': '''<div class="work-stage stage-journal" aria-hidden="true">
 <svg viewBox="0 0 280 156" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -165,7 +138,7 @@ PROJECTS = [
         'desc': '36 篇双语范文、固定搭配、高分替换表达，支持交互式默写。',
         'badge': '双语范文 · 36 篇',
         'meta': '固定搭配与默写训练',
-        'span': 'wide',
+        'span': 'third',
         'art': '''<div class="work-stage stage-writing" aria-hidden="true">
 <svg viewBox="0 0 360 156" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -472,6 +445,6 @@ home = f'''<section class="hero" aria-label="个人简介">
 <script src="./notes.js?v={ASSET_VER}"></script>'''
 
 assert len(set(re.findall(r'href="./notes/(.*?)"', items))) == len(rows)
-assert all(P(d, 'index.html').exists() for d in ['english-journal', 'english-writing'])
+assert P('english-journal', 'index.html').exists()
 P('index.html').write_text(page('前端与 WebGIS 手记', home, './', 'page-home'))
 print(f'Built {len(rows)} notes across {len(topic_counts)} topics and {len(PROJECTS)} projects. Empty: {empty}')
