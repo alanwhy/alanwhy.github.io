@@ -20,6 +20,7 @@ python3 -m http.server 8000
 
 ## 项目
 
+- [木间 · 三维住宅设计](./mujian/) · Blender 模型、Three.js 交互看房和写实效果图。
 - [复联5：多元宇宙地球对撞](https://alanwhy.github.io/avengers5-earth-collision/) · 独立仓库部署。
 - [3D 圣诞树](https://alanwhy.github.io/christmas-tree/) · 独立仓库部署。
 - [Three.js 实验室](./lab/) · 五个 r143 示例，依赖和授权文件在 lab 下。
