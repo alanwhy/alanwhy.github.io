@@ -1106,7 +1106,38 @@
       "词义辨析｜① The bus is expected at nine. ② The bus arrived on time.\n哪一句表示对到达时间的预计，而非已经发生的准时到达？\nA. ①\nB. ②\nC. 两句都是预计\nD. 两句都是已经准时到达",
       "翻译｜Two boxes were damaged during the trip.\n请用中文翻译整句。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。What is the purpose of this meeting?（这次会议的目的是什么？）"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D。It is getting darker outside.（外面越来越暗了。）A 外面越来越暖和了；B 外面越来越安静了；C 外面越来越亮了；D 外面光线更少了。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。① The bus is expected at nine.（公交车预计九点到达。）② The bus arrived on time.（公交车准时到达了。）"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "两个箱子在旅途中都损坏了",
+        "feedback": "Two boxes were damaged during the trip.（两个箱子在旅途中都损坏了。）"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "B。What is the purpose of this meeting?（这次会议的目的是什么？）",
+      "D。It is getting darker outside.（外面越来越暗了。）A 外面越来越暖和了；B 外面越来越安静了；C 外面越来越亮了；D 外面光线更少了。",
+      "A。① The bus is expected at nine.（公交车预计九点到达。）② The bus arrived on time.（公交车准时到达了。）",
+      "Two boxes were damaged during the trip.（两个箱子在旅途中都损坏了。）"
+    ]
   }
 ]
