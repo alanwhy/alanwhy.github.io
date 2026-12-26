@@ -1222,5 +1222,25 @@
     ],
     "attempts": [],
     "skipped": false
+  },
+  {
+    "id": "20261226-16",
+    "title": "看清词义与句子关系 · Weekend Recall",
+    "tags": [
+      "周末复测",
+      "expected",
+      "deserve attention",
+      "account for",
+      "available"
+    ],
+    "material": "周末下午闭卷复测，约 10–15 分钟。今天用不同情境复习之前的词义与句子关系，不增加新词。忙时 5 分钟版只做第 1、2 题。先独立答题，猜的可以标「猜」。\n\n例句及题目自编，非真题。",
+    "questions": [
+      "翻译｜The temperature is expected to fall tonight.\n请用中文翻译整句。",
+      "同义改写｜The safety of children deserves more attention when parks are designed.\nWhich sentence means the same thing?\nA. Children should pay more attention when they design parks.\nB. Parks should be designed only for children.\nC. People should give more attention to children's safety when designing parks.\nD. Children should spend more time in parks.",
+      "语境辨义｜① Small shops account for 40% of the stores in this area. ② The road works may account for the slow traffic.\n请选择两句中 account for 的意思，按顺序排列。\nA. 解释原因；占比例\nB. 占比例；解释原因\nC. 解释原因；解释原因\nD. 占比例；占比例",
+      "词义复测｜A detailed guide is available at the entrance.\nWhat does this sentence mean?\nA. Visitors can take or read a detailed guide at the entrance.\nB. Visitors need to write their own guide at the entrance.\nC. The detailed guide is no longer at the entrance.\nD. The entrance is closed while a new guide is being written."
+    ],
+    "attempts": [],
+    "skipped": false
   }
 ]
