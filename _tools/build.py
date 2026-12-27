@@ -7,7 +7,8 @@ from datetime import datetime
 from zoneinfo import ZoneInfo
 from markdown_it import MarkdownIt
 
-ASSET_VER = '6'
+ARTICLE_ASSET_VER = '6'
+HOME_ASSET_VER = '7'
 md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough'])
 
 PROJECTS = [
@@ -193,9 +194,10 @@ THEME_BIND = (
 
 
 def page(title, body, p='./', page_class=''):
+    version = HOME_ASSET_VER if page_class == 'page-home' else ARTICLE_ASSET_VER
     cls = f' class="{page_class}"' if page_class else ''
     return f'''<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{title} · alanwhy</title>{THEME_INIT}<link rel="stylesheet" href="{p}notes.css?v={ASSET_VER}">
+<title>{title} · alanwhy</title>{THEME_INIT}<link rel="stylesheet" href="{p}notes.css?v={version}">
 <script>if(/^#(?:review$|set-\d{{4}}-|body-bank-)/.test(location.hash))location.replace('{p}english-writing/'+location.hash)</script></head>
 <body id="top"{cls}>
 <div class="bg-grid" aria-hidden="true"></div>
@@ -386,6 +388,12 @@ home = f'''<section class="hero" aria-label="个人简介">
 </div>
 </section>
 
+<div class="pixel-trail" aria-hidden="true" hidden>
+<canvas></canvas>
+<img src="./media/globe.svg" width="100" height="100" alt="" draggable="false">
+</div>
+<script defer src="./pixel-trail.js?v={HOME_ASSET_VER}"></script>
+
 <section id="notes" class="section" aria-labelledby="notes-title">
 <div class="section-head">
 <div class="section-title-group">
@@ -442,7 +450,7 @@ home = f'''<section class="hero" aria-label="个人简介">
 <button type="button" class="more-btn" id="more-btn" hidden></button>
 </div>
 </section>
-<script src="./notes.js?v={ASSET_VER}"></script>'''
+<script src="./notes.js?v={HOME_ASSET_VER}"></script>'''
 
 assert len(set(re.findall(r'href="./notes/(.*?)"', items))) == len(rows)
 assert P('english-journal', 'index.html').exists()
