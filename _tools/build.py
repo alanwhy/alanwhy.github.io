@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from markdown_it import MarkdownIt
 
 ARTICLE_ASSET_VER = '6'
-HOME_ASSET_VER = '8'
+HOME_ASSET_VER = '9'
 md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough'])
 
 PROJECTS = [

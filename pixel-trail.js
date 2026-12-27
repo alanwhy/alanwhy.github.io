@@ -10,7 +10,7 @@
   const colors = ['#0c963c', '#20e75a', '#cb97fe', '#ff9cde', '#90d7ff', '#13c749'];
   const duration = 3600;
   const trail = [];
-  let width, height, columns, rows, radius, endX, endY;
+  let width, height, size, columns, rows, radius, endX, endY;
   let elapsed = 0;
   let frame = 0;
   let lastTime = 0;
@@ -29,29 +29,19 @@
 
   // Interpolate fast pointer jumps so the trail remains continuous.
   function trace(fromX, fromY) {
-    const steps = Math.max(1, Math.ceil(Math.hypot(
-      (x - fromX) / width * columns, (y - fromY) / height * rows
-    )));
+    const steps = Math.max(1, Math.ceil(Math.hypot(x - fromX, y - fromY) / size));
     for (let i = 1; i <= steps; i++) {
       stamp(fromX + (x - fromX) * i / steps, fromY + (y - fromY) * i / steps);
     }
   }
 
   function stamp(px, py) {
-    const col = Math.floor(px / width * columns);
-    const row = Math.floor(py / height * rows);
+    const col = Math.floor(px / size);
+    const row = Math.floor(py / size);
     if (col < 0 || col >= columns || row < 0 || row >= rows) return;
     if (trail[0]?.col === col && trail[0].row === row) return;
     trail.unshift({ col, row });
     if (trail.length > Math.ceil(Math.hypot(columns, rows) * 0.65)) trail.pop();
-  }
-
-  function tile(col, row) {
-    const left = Math.round(col * width / columns);
-    const top = Math.round(row * height / rows);
-    const w = Math.round((col + 1) * width / columns) - left;
-    const h = Math.round((row + 1) * height / rows) - top;
-    return [left, top, w, h];
   }
 
   // The neutral tiles only change on resize or theme switch.
@@ -64,7 +54,7 @@
         const seed = Math.floor(101 * Math.abs(Math.sin(col * 12.9898 + row * 78.233) * 43758.5453 % 1));
         if (seed >= 37) continue;
         grid.globalAlpha = 0.025 + seed / 230;
-        grid.fillRect(...tile(col, row));
+        grid.fillRect(col * size, row * size, size, size);
       }
     }
   }
@@ -81,17 +71,18 @@
         if (Math.abs(r - row) === 2 && seed % 3 !== 0) continue;
         if ((seed + r) % 3 === 1) continue;
         painted.add(key);
-        const [left, top, w, h] = tile(col, r);
+        const left = col * size;
+        const top = r * size;
         const tint = (col * 7 + r * 5 + Math.floor(seed / 4)) % 8;
         if (tint >= colors.length) {
-          const wash = ctx.createLinearGradient(left, top, left + w * 0.4, top + h);
+          const wash = ctx.createLinearGradient(left, top, left + size * 0.4, top + size);
           wash.addColorStop(0, tint === 6 ? '#edaebe' : '#ccb7ff');
           wash.addColorStop(1, tint === 6 ? '#a4ec96' : '#ffb8ce');
           ctx.fillStyle = wash;
         } else {
           ctx.fillStyle = colors[tint];
         }
-        ctx.fillRect(left, top, w, h);
+        ctx.fillRect(left, top, size, size);
       }
     });
     globe.style.transform = `translate(${x - radius}px, ${y - radius}px) rotate(${tilt}rad) scaleX(${direction})`;
@@ -136,8 +127,10 @@
     width = background.clientWidth;
     height = background.clientHeight;
     radius = globe.clientWidth / 2;
-    columns = Math.max(12, Math.round(width / 40));
-    rows = Math.max(8, Math.round(height / (width < 600 ? 16 : 21)));
+    // Clip the last row and column at the viewport edge instead of stretching tiles.
+    size = width < 600 ? 10 : 12;
+    columns = Math.ceil(width / size);
+    rows = Math.ceil(height / size);
     // The tiles are pixel-aligned, so CSS resolution suffices even on Retina.
     for (const layer of [grid, ctx]) {
       layer.canvas.width = width;
