@@ -972,8 +972,32 @@
       "What does “this approach” in Paragraph 1 refer to?\nA. Buying objects for every home in a neighborhood.\nB. Keeping camping equipment at home.\nC. Borrowing useful objects rather than buying them.\nD. Selling things that people no longer use.",
       "What is the main idea of the passage?（文章主旨是什么？）\nA. All libraries should stop lending books.\nB. People should buy more tools for their neighbors.\nC. Sharing things costs more than owning them.\nD. Sharing useful objects can benefit people, but it requires responsibility."
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "错",
+        "answer": "D",
+        "feedback": "A。关于只需要用一个下午电钻的人，可以推断出什么？A 对那个人来说，购买电钻可能没必要；B 他日常工作需要电钻；C 他应该学习修理每一种工具；D 借电钻总是比购买花费更多时间。依据：For someone who needs a drill for only one afternoon, this approach may save both money and space at home. 原文说节省钱和空间，没有比较借和买花费的时间，D 无依据且 always 过度绝对。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。第①段的 this approach 指什么？A 为社区的每户家庭购买物品；B 在家存放露营装备；C 借用有用的物品而非购买；D 卖掉人们不再使用的物品。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D。文章主旨是什么？A 所有图书馆应该停止借书；B 人们应该为邻居购买更多工具；C 共享物品比拥有它们花费更多；D 共享实用物品能让人受益，但也需要承担责任。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "A。关于只需要用一个下午电钻的人，可以推断出什么？A 对那个人来说，购买电钻可能没必要；B 他日常工作需要电钻；C 他应该学习修理每一种工具；D 借电钻总是比购买花费更多时间。依据：For someone who needs a drill for only one afternoon, this approach may save both money and space at home. 原文说节省钱和空间，没有比较借和买花费的时间，D 无依据且 always 过度绝对。",
+      "C。第①段的 this approach 指什么？A 为社区的每户家庭购买物品；B 在家存放露营装备；C 借用有用的物品而非购买；D 卖掉人们不再使用的物品。",
+      "D。文章主旨是什么？A 所有图书馆应该停止借书；B 人们应该为邻居购买更多工具；C 共享物品比拥有它们花费更多；D 共享实用物品能让人受益，但也需要承担责任。"
+    ]
   },
   {
     "id": "20261227-16",
