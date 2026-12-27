@@ -877,8 +877,32 @@
       "What does “These small steps” in Paragraph 2 refer to?\nA. Emptying containers and checking what can be recycled locally.\nB. Collecting more paper and buying more bottles.\nC. Building a new recycling center near people's homes.\nD. Asking people to stop using all kinds of containers.",
       "What is the main idea of the passage?（文章主旨是什么？）\nA. Recycling is more expensive than most people expect.\nB. All materials can be recycled in the same way.\nC. The amount of recycled material is the only thing that matters.\nD. Preparing materials carefully can make recycling more effective."
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "C。 If the juice comes out of the bottle, it may damage some of the paper around it.",
+        "feedback": "C。作者为什么提到仍装有果汁的瓶子？A 解释为什么人们应该多喝果汁；B 说明瓶子是如何用旧纸制成的；C 说明一件物品可能降低其他材料的质量；D 建议增大回收箱。依据：If the juice comes out of the bottle, it may damage some of the paper around it."
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。第②段的 These small steps 指什么？A 清空容器并检查当地可以回收什么；B 收集更多纸张并购买更多瓶子；C 在居民家附近建造新的回收中心；D 要求人们停止使用所有容器。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D。文章主旨是什么？A 回收比大多数人预想的更昂贵；B 所有材料都能以同样的方式回收；C 回收材料的数量是唯一重要的因素；D 仔细准备待回收材料可以提高回收效果。依据：These small steps can help more of the collected material become useful again."
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "C。作者为什么提到仍装有果汁的瓶子？A 解释为什么人们应该多喝果汁；B 说明瓶子是如何用旧纸制成的；C 说明一件物品可能降低其他材料的质量；D 建议增大回收箱。依据：If the juice comes out of the bottle, it may damage some of the paper around it.",
+      "A。第②段的 These small steps 指什么？A 清空容器并检查当地可以回收什么；B 收集更多纸张并购买更多瓶子；C 在居民家附近建造新的回收中心；D 要求人们停止使用所有容器。",
+      "D。文章主旨是什么？A 回收比大多数人预想的更昂贵；B 所有材料都能以同样的方式回收；C 回收材料的数量是唯一重要的因素；D 仔细准备待回收材料可以提高回收效果。依据：These small steps can help more of the collected material become useful again."
+    ]
   },
   {
     "id": "20261226-16",
