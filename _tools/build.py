@@ -14,14 +14,14 @@ md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough']
 PROJECTS = [
     {
         'id': 'mujian',
-        'href': './mujian/?v=5',
+        'href': './mujian/?v=6',
         'title': '木间 · 三维住宅设计',
-        'desc': '从原始户型走进三口之家的原木小家。切换室内效果图与三维视角，看看三人沙发、窗下洗菜池和开放式双人电竞房。',
+        'desc': '从原始户型走进三口之家的原木小家。体验落地窗前的日光和傍晚的暖光，拉上双层窗帘，试试电动晾衣架。',
         'badge': 'Blender · Three.js',
-        'meta': '16 个室内视角 · 全屋交互漫游',
+        'meta': '18 个室内视角 · 全屋交互漫游',
         'span': 'featured',
         'art': '''<div class="work-stage stage-mujian" aria-hidden="true">
-<img src="./mujian/images/sofa.jpg?v=5" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%">
+<img src="./mujian/images/evening.jpg?v=6" alt="" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 54%">
 </div>''',
     },
     {
