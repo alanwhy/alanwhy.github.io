@@ -217,10 +217,14 @@ $('more').onclick=()=>{limit+=20;render()};
 $('week').onclick=e=>{const btn=e.target.closest('button');if(btn)show('all',btn.dataset.day)};
 $('go').onclick=()=>{show('all');limit=Math.max(20,selected.indexOf(current)+1);render();const row=$('lesson'+current.id);row.open=true;row.querySelector('summary').focus();row.scrollIntoView({block:'start'})};
 show('home');
-const anchor=location.hash.slice(1);
-if(/^lesson\d{8}-\d{2}$/.test(anchor)){
- const row=$(anchor);
- if(row){row.open=true;requestAnimationFrame(()=>row.scrollIntoView({block:'start'}));}
+const match=/^(?:lesson)?(\d{8}-\d{2})$/.exec(location.hash.slice(1));
+if(match){
+ const index=selected.findIndex(d=>d.id===match[1]);
+ if(index>=0){
+  if(index>=limit){limit=index+1;render();}
+  const row=$('lesson'+match[1]);
+  if(row){row.open=true;requestAnimationFrame(()=>row.scrollIntoView({block:'start'}));}
+ }
 }
 return data.length;
 }
