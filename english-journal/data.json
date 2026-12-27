@@ -1262,5 +1262,25 @@
     ],
     "attempts": [],
     "skipped": false
+  },
+  {
+    "id": "20261227-16",
+    "title": "借入与借出 · Weekend Word Review",
+    "tags": [
+      "周末复测",
+      "borrow/lend",
+      "return",
+      "certain",
+      "be willing to"
+    ],
+    "material": "周末下午闭卷复测，约 10 分钟。复习今早的词和之前的固定句式，不增加新词。忙时 5 分钟版只做第 1、2 题；不查词，猜的选项可以标「猜」。\n\n例句及题目自编，非真题。",
+    "questions": [
+      "词义辨析｜Tom needs a pen. Amy has an extra pen and gives it to Tom for a short time.\nWhich sentence is correct?\nA. Amy borrows a pen from Tom.\nB. Tom lends a pen to Amy.\nC. Amy lends a pen to Tom.\nD. Tom returns a pen to Amy.",
+      "翻译｜Please return the books to the library before Friday.\n请用中文翻译整句。",
+      "熟词生义｜Certain roads will be closed during the event.\nWhat does “certain” mean here?\nA. Some.\nB. All.\nC. Safe.\nD. Unknown.",
+      "固定搭配｜Many people are willing ___ (share) their tools with neighbors.\n请填入 share 的正确形式（需要时加介词或不定式标记）。"
+    ],
+    "attempts": [],
+    "skipped": false
   }
 ]
