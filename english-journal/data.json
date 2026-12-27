@@ -826,8 +826,39 @@
       "同义改写｜The new signs were meant to help visitors find their way, but they had the opposite effect.\nWhat happened?\nA. Visitors found it easier to get around.\nB. Visitors had more trouble finding their way.\nC. Visitors spent less time looking at the signs.\nD. Visitors did not notice any change.",
       "句型复测｜I spent fifteen minutes ___ (check) the bus schedule this morning.\n请填入 check 的正确形式。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。Delivery normally takes two days.（配送通常需要两天。）A 顾客有两天时间付款；B 商店只营业两天；C 商品通常在两天内送达顾客；D 顾客可以使用商品两天。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "图书馆准备了老报纸在 xxx 房间。separate 不认识",
+        "feedback": "The library keeps old newspapers in a separate room.（图书馆把旧报纸存放在一个单独的房间里。）keep A in B＝把 A 存放在 B 里；separate /ˈsepərət/（形容词）＝单独的、分开的。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。The new signs were meant to help visitors find their way, but they had the opposite effect.（新标识原本是为了帮参观者找到路，但实际效果恰恰相反。）A 参观者更容易找到路；B 参观者更难找到路；C 参观者看标识的时间更短；D 参观者没有注意到任何变化。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "checking",
+        "feedback": "I spent fifteen minutes checking the bus schedule this morning.（我今天早上花了十五分钟查看公交时刻表。）spend + 时间 + doing sth.。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "C。Delivery normally takes two days.（配送通常需要两天。）A 顾客有两天时间付款；B 商店只营业两天；C 商品通常在两天内送达顾客；D 顾客可以使用商品两天。",
+      "The library keeps old newspapers in a separate room.（图书馆把旧报纸存放在一个单独的房间里。）keep A in B＝把 A 存放在 B 里；separate /ˈsepərət/（形容词）＝单独的、分开的。",
+      "B。The new signs were meant to help visitors find their way, but they had the opposite effect.（新标识原本是为了帮参观者找到路，但实际效果恰恰相反。）A 参观者更容易找到路；B 参观者更难找到路；C 参观者看标识的时间更短；D 参观者没有注意到任何变化。",
+      "I spent fifteen minutes checking the bus schedule this morning.（我今天早上花了十五分钟查看公交时刻表。）spend + 时间 + doing sth.。"
+    ]
   },
   {
     "id": "20261226-09",
