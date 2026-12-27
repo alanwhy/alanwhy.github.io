@@ -248,7 +248,7 @@ button {
   margin-top: 26px;
   border-radius: var(--radius-lg);
   border: 1px solid var(--border);
-  background: var(--bg-elev);
+  background: color-mix(in srgb, var(--bg-elev) 42%, transparent);
   overflow: hidden;
   box-shadow: var(--shadow-lg);
   min-height: 286px;
@@ -268,6 +268,7 @@ button {
 }
 
 .terrain-canvas {
+  opacity: 0.75;
   position: absolute;
   inset: 0;
   width: 100%;
@@ -438,27 +439,32 @@ button {
    Sections
    ========================================================================== */
 
-/* Project / notes divider */
+/* Keep the full-screen artwork behind the header and page content. */
 .pixel-trail {
-  position: relative;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
   overflow: hidden;
-  margin-top: 52px;
-  height: clamp(136px, 16vw, 170px);
-  border-block: 1px solid var(--border);
+  pointer-events: none;
   user-select: none;
 }
 
 .pixel-trail canvas {
-  display: block;
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
+}
+
+.pixel-path {
+  opacity: 0.74;
 }
 
 .pixel-trail img {
   position: absolute;
   top: 0;
   left: 0;
-  width: clamp(76px, 10vw, 100px);
+  width: clamp(72px, 8vw, 116px);
   height: auto;
   pointer-events: none;
   transform: translate(-110%, 0);
@@ -481,6 +487,7 @@ button {
 }
 
 .section-head {
+  text-shadow: 0 1px 2px var(--bg), 0 0 4px var(--bg), 0 0 8px var(--bg);
   display: flex;
   align-items: baseline;
   justify-content: space-between;

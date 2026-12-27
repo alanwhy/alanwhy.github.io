@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from markdown_it import MarkdownIt
 
 ARTICLE_ASSET_VER = '6'
-HOME_ASSET_VER = '7'
+HOME_ASSET_VER = '8'
 md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough'])
 
 PROJECTS = [
@@ -194,13 +194,19 @@ THEME_BIND = (
 
 
 def page(title, body, p='./', page_class=''):
-    version = HOME_ASSET_VER if page_class == 'page-home' else ARTICLE_ASSET_VER
+    is_home = page_class == 'page-home'
+    version = HOME_ASSET_VER if is_home else ARTICLE_ASSET_VER
+    background = f'''<div class="pixel-trail" aria-hidden="true">
+<canvas class="pixel-grid"></canvas><canvas class="pixel-path"></canvas>
+<img src="./media/globe.svg" width="100" height="100" alt="" draggable="false">
+</div>
+<script defer src="./pixel-trail.js?v={HOME_ASSET_VER}"></script>''' if is_home else '<div class="bg-grid" aria-hidden="true"></div>'
     cls = f' class="{page_class}"' if page_class else ''
     return f'''<!doctype html><html lang="zh-CN" data-theme="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title} · alanwhy</title>{THEME_INIT}<link rel="stylesheet" href="{p}notes.css?v={version}">
 <script>if(/^#(?:review$|set-\d{{4}}-|body-bank-)/.test(location.hash))location.replace('{p}english-writing/'+location.hash)</script></head>
 <body id="top"{cls}>
-<div class="bg-grid" aria-hidden="true"></div>
+{background}
 <header class="site-header"><div class="wrap header-inner">
 <a class="brand" href="{p}"><span class="brand-dot" aria-hidden="true"></span><b>~/</b>alanwhy</a>
 <nav aria-label="主导航">
@@ -387,12 +393,6 @@ home = f'''<section class="hero" aria-label="个人简介">
 {''.join(project_cards)}
 </div>
 </section>
-
-<div class="pixel-trail" aria-hidden="true" hidden>
-<canvas></canvas>
-<img src="./media/globe.svg" width="100" height="100" alt="" draggable="false">
-</div>
-<script defer src="./pixel-trail.js?v={HOME_ASSET_VER}"></script>
 
 <section id="notes" class="section" aria-labelledby="notes-title">
 <div class="section-head">

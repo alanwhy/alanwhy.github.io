@@ -1,18 +1,16 @@
 (() => {
-  const strip = document.querySelector('.pixel-trail');
-  if (!strip) return;
-  const canvas = strip.querySelector('canvas');
-  const globe = strip.querySelector('img');
-  const ctx = canvas.getContext('2d');
-  if (!ctx) return;
+  const background = document.querySelector('.pixel-trail');
+  if (!background) return;
+  const grid = background.querySelector('.pixel-grid').getContext('2d');
+  const ctx = background.querySelector('.pixel-path').getContext('2d');
+  const globe = background.querySelector('img');
+  if (!ctx || !grid) return;
 
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const colors = ['#0c963c', '#20e75a', '#cb97fe', '#ff9cde', '#90d7ff', '#13c749'];
-  const rows = 8;
-  const duration = 3200;
+  const duration = 3600;
   const trail = [];
-  let width, height, columns, radius;
-  let visible = false;
+  let width, height, columns, rows, radius, endX, endY;
   let elapsed = 0;
   let frame = 0;
   let lastTime = 0;
@@ -21,11 +19,12 @@
   let tilt = 0;
   let x, y;
 
-  // Keep the same wave and resting point at different screen widths.
+  // Sweep across the viewport, then settle in the margin beside the content.
   function flight(progress) {
-    const u = 0.75 * (1 - (1 - progress) ** 1.45);
-    return [u * width - radius * (1 - progress) ** 2,
-            height * (0.5 - 0.24 * Math.sin(u * 9 - 0.25))];
+    const u = 1 - (1 - progress) ** 1.45;
+    const amplitude = Math.min(height * 0.32, width * 0.32);
+    const arc = amplitude * Math.sin(2 * Math.PI * u) * (1 - u) ** 1.6;
+    return [u * (endX + radius) - radius, endY - arc + 25 * Math.sin(5 * Math.PI * u)];
   }
 
   // Interpolate fast pointer jumps so the trail remains continuous.
@@ -41,35 +40,49 @@
   function stamp(px, py) {
     const col = Math.floor(px / width * columns);
     const row = Math.floor(py / height * rows);
-    if (col < 0 || col >= columns) return;
+    if (col < 0 || col >= columns || row < 0 || row >= rows) return;
     if (trail[0]?.col === col && trail[0].row === row) return;
     trail.unshift({ col, row });
-    if (trail.length > Math.ceil(columns * 0.5) + 4) trail.pop();
+    if (trail.length > Math.ceil(Math.hypot(columns, rows) * 0.65)) trail.pop();
+  }
+
+  function tile(col, row) {
+    const left = Math.round(col * width / columns);
+    const top = Math.round(row * height / rows);
+    const w = Math.round((col + 1) * width / columns) - left;
+    const h = Math.round((row + 1) * height / rows) - top;
+    return [left, top, w, h];
+  }
+
+  // The neutral tiles only change on resize or theme switch.
+  function drawGrid() {
+    const light = document.documentElement.dataset.theme === 'light';
+    grid.clearRect(0, 0, width, height);
+    grid.fillStyle = light ? '#98b0a4' : '#829dc5';
+    for (let col = 0; col < columns; col++) {
+      for (let row = 0; row < rows; row++) {
+        const seed = Math.floor(101 * Math.abs(Math.sin(col * 12.9898 + row * 78.233) * 43758.5453 % 1));
+        if (seed >= 37) continue;
+        grid.globalAlpha = 0.025 + seed / 230;
+        grid.fillRect(...tile(col, row));
+      }
+    }
   }
 
   function draw() {
-    const light = document.documentElement.dataset.theme === 'light';
-    const cell = width / columns;
-    const band = height / rows;
     ctx.clearRect(0, 0, width, height);
-    for (let col = 0; col < columns; col++) {
-      for (let row = 0; row < rows; row++) {
-        const left = Math.round(col * cell);
-        const top = Math.round(row * band);
-        const w = Math.round((col + 1) * cell) - left;
-        const h = Math.round((row + 1) * band) - top;
-        // Stable speckles, so the background doesn't flicker as the globe moves.
-        const seed = (col * 73 + row * 47 + col * row * 29) % 101;
-        if (seed < 37) {
-          ctx.fillStyle = light ? '#98b0a4' : '#829dc5';
-          ctx.globalAlpha = 0.035 + seed / 185;
-          ctx.fillRect(left, top, w, h);
-        }
-        const age = trail.findIndex(p => p.col === col &&
-          Math.abs(p.row - row) <= (seed % 3 === 0 ? 2 : 1));
-        if (age < 0 || (seed + row) % 3 === 1) continue;
-        ctx.globalAlpha = Math.min(1, (trail.length - age) / 3);
-        const tint = (col * 7 + row * 5 + Math.floor(seed / 4)) % 8;
+    const painted = new Set();
+    trail.forEach(({col, row}, age) => {
+      ctx.globalAlpha = Math.min(1, (trail.length - age) / 6);
+      for (let r = Math.max(0, row - 2); r <= Math.min(rows - 1, row + 2); r++) {
+        const key = r * columns + col;
+        if (painted.has(key)) continue;
+        const seed = (col * 73 + r * 47 + col * r * 29) % 101;
+        if (Math.abs(r - row) === 2 && seed % 3 !== 0) continue;
+        if ((seed + r) % 3 === 1) continue;
+        painted.add(key);
+        const [left, top, w, h] = tile(col, r);
+        const tint = (col * 7 + r * 5 + Math.floor(seed / 4)) % 8;
         if (tint >= colors.length) {
           const wash = ctx.createLinearGradient(left, top, left + w * 0.4, top + h);
           wash.addColorStop(0, tint === 6 ? '#edaebe' : '#ccb7ff');
@@ -80,8 +93,7 @@
         }
         ctx.fillRect(left, top, w, h);
       }
-    }
-    ctx.globalAlpha = 1;
+    });
     globe.style.transform = `translate(${x - radius}px, ${y - radius}px) rotate(${tilt}rad) scaleX(${direction})`;
   }
 
@@ -112,30 +124,39 @@
   }
 
   function start() {
-    if (!visible || reduced.matches || frame) return;
+    if (reduced.matches || frame) return;
     lastTime = 0;
     frame = requestAnimationFrame(tick);
   }
 
   function reset() {
+    const finished = reduced.matches || elapsed === duration;
     cancelAnimationFrame(frame);
     frame = 0;
-    width = canvas.clientWidth;
-    height = canvas.clientHeight;
+    width = background.clientWidth;
+    height = background.clientHeight;
     radius = globe.clientWidth / 2;
     columns = Math.max(12, Math.round(width / 40));
-    const dpr = Math.min(devicePixelRatio || 1, 2);
-    canvas.width = Math.round(width * dpr);
-    canvas.height = Math.round(height * dpr);
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    rows = Math.max(8, Math.round(height / (width < 600 ? 16 : 21)));
+    // The tiles are pixel-aligned, so CSS resolution suffices even on Retina.
+    for (const layer of [grid, ctx]) {
+      layer.canvas.width = width;
+      layer.canvas.height = height;
+    }
+    drawGrid();
+    const hero = document.querySelector('.hero').getBoundingClientRect();
+    const margin = width - hero.right;
+    const narrow = margin < radius * 1.8;
+    endX = narrow ? width * 0.79 : width - Math.min(margin / 2, width * 0.12);
+    endY = Math.min(hero.bottom + window.scrollY + (narrow ? 26 : 4), height * 0.68);
     direction = 1;
     tilt = 0;
     pointer = null;
     trail.length = 0;
-    elapsed = reduced.matches ? duration : 0;
+    elapsed = finished ? duration : 0;
     // Paint the finished trail immediately for reduced motion.
     [x, y] = flight(0);
-    if (reduced.matches) {
+    if (finished) {
       for (let i = 1; i <= columns * 3; i++) {
         [x, y] = flight(i / (columns * 3));
         stamp(x, y);
@@ -147,32 +168,21 @@
 
   function follow(event) {
     if (reduced.matches) return;
-    const rect = canvas.getBoundingClientRect();
     const inset = radius;
     pointer = {
-      x: Math.max(inset, Math.min(width - inset, event.clientX - rect.left)),
-      y: Math.max(inset, Math.min(height - inset, event.clientY - rect.top)),
+      x: Math.max(inset, Math.min(width - inset, event.clientX)),
+      y: Math.max(inset, Math.min(height - inset, event.clientY)),
     };
     elapsed = duration;
     start();
   }
 
-  strip.addEventListener('pointermove', follow);
-  strip.addEventListener('pointerdown', follow);
+  window.addEventListener('pointermove', follow, { passive: true });
+  window.addEventListener('pointerdown', follow, { passive: true });
   reduced.addEventListener('change', reset);
-  window.addEventListener('alanwhy:theme', draw);
-  strip.hidden = false;
+  window.addEventListener('alanwhy:theme', drawGrid);
   reset();
   new ResizeObserver(() => {
-    if (width !== canvas.clientWidth || height !== canvas.clientHeight) reset();
-  }).observe(canvas);
-  new IntersectionObserver(([entry]) => {
-    visible = entry.isIntersecting;
-    if (visible) {
-      start();
-    } else {
-      cancelAnimationFrame(frame);
-      frame = 0;
-    }
-  }).observe(strip);
+    if (width !== background.clientWidth || height !== background.clientHeight) reset();
+  }).observe(background);
 })();
