@@ -921,8 +921,39 @@
       "语境辨义｜① Small shops account for 40% of the stores in this area. ② The road works may account for the slow traffic.\n请选择两句中 account for 的意思，按顺序排列。\nA. 解释原因；占比例\nB. 占比例；解释原因\nC. 解释原因；解释原因\nD. 占比例；占比例",
       "词义复测｜A detailed guide is available at the entrance.\nWhat does this sentence mean?\nA. Visitors can take or read a detailed guide at the entrance.\nB. Visitors need to write their own guide at the entrance.\nC. The detailed guide is no longer at the entrance.\nD. The entrance is closed while a new guide is being written."
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "错",
+        "answer": "temperature 不认识，好像是温度？xxx 是在整个夜晚被期待的？？",
+        "feedback": "The temperature is expected to fall tonight.（今晚气温预计会下降。）temperature＝温度；be expected to do＝预计会做某事；fall＝下降；tonight＝今晚。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。The safety of children deserves more attention when parks are designed.（设计公园时，儿童的安全值得更多关注。）A 儿童在设计公园时应更加留意；B 公园应只为儿童设计；C 人们设计公园时应更加关注儿童安全；D 儿童应该在公园里待更长时间。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。① Small shops account for 40% of the stores in this area.（小商店占该地区商店总数的40%。）② The road works may account for the slow traffic.（道路施工可能是交通缓慢的原因。）分别是占比例、解释原因。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。A detailed guide is available at the entrance.（入口处提供一份详细的指南。）A 参观者可在入口处领取或阅读详细指南；B 参观者需要在入口处自己编写指南；C 入口处已没有详细指南；D 编写新指南期间入口关闭。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "The temperature is expected to fall tonight.（今晚气温预计会下降。）temperature＝温度；be expected to do＝预计会做某事；fall＝下降；tonight＝今晚。",
+      "C。The safety of children deserves more attention when parks are designed.（设计公园时，儿童的安全值得更多关注。）A 儿童在设计公园时应更加留意；B 公园应只为儿童设计；C 人们设计公园时应更加关注儿童安全；D 儿童应该在公园里待更长时间。",
+      "B。① Small shops account for 40% of the stores in this area.（小商店占该地区商店总数的40%。）② The road works may account for the slow traffic.（道路施工可能是交通缓慢的原因。）分别是占比例、解释原因。",
+      "A。A detailed guide is available at the entrance.（入口处提供一份详细的指南。）A 参观者可在入口处领取或阅读详细指南；B 参观者需要在入口处自己编写指南；C 入口处已没有详细指南；D 编写新指南期间入口关闭。"
+    ]
   },
   {
     "id": "20261227-09",
