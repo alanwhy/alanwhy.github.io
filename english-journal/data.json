@@ -1127,7 +1127,38 @@
       "词义复测｜The two teams work in separate offices.\n请选择最接近的意思。\nA. The two teams share the same office.\nB. The two teams work outside the office.\nC. The two teams are changing their working hours.\nD. The two teams have different offices.",
       "翻译｜We keep the maps in a large box.\n请用中文翻译整句。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "C。expected 还是不太认识",
+        "feedback": "C。The number of visitors is expected to rise next month.（下个月的参观人数预计会上升。）A 上个月参观人数增加了；B 每个人都希望下个月成为参观者；C 下个月可能会有更多参观者；D 参观人数必须保持不变。be expected to do＝预计会做某事。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。The doctor checked the child's temperature.（医生检查了孩子的体温。）"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D。The two teams work in separate offices.（两支团队在各自独立的办公室工作。）A 两支团队共用同一间办公室；B 两支团队在办公室外工作；C 两支团队正在改变工作时间；D 两支团队有不同的办公室。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "我们把地图放到大盒子里？？",
+        "feedback": "We keep the maps in a large box.（我们把地图存放在一个大盒子里。）用户大意正确；keep A in B 强调持续存放，put A in B 强调放入的动作。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "C。The number of visitors is expected to rise next month.（下个月的参观人数预计会上升。）A 上个月参观人数增加了；B 每个人都希望下个月成为参观者；C 下个月可能会有更多参观者；D 参观人数必须保持不变。be expected to do＝预计会做某事。",
+      "A。The doctor checked the child's temperature.（医生检查了孩子的体温。）",
+      "D。The two teams work in separate offices.（两支团队在各自独立的办公室工作。）A 两支团队共用同一间办公室；B 两支团队在办公室外工作；C 两支团队正在改变工作时间；D 两支团队有不同的办公室。",
+      "We keep the maps in a large box.（我们把地图存放在一个大盒子里。）用户大意正确；keep A in B 强调持续存放，put A in B 强调放入的动作。"
+    ]
   }
 ]
