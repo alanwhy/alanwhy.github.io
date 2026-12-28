@@ -1016,8 +1016,39 @@
       "熟词生义｜Certain roads will be closed during the event.\nWhat does “certain” mean here?\nA. Some.\nB. All.\nC. Safe.\nD. Unknown.",
       "固定搭配｜Many people are willing ___ (share) their tools with neighbors.\n请填入 share 的正确形式（需要时加介词或不定式标记）。"
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。Tom needs a pen. Amy has an extra pen and gives it to Tom for a short time.（汤姆需要一支笔。艾米有一支多余的笔，暂时借给了汤姆。）A 艾米向汤姆借笔；B 汤姆把笔借给艾米；C 艾米把笔借给汤姆；D 汤姆把笔还给艾米。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "请在周五前将书还到图书馆",
+        "feedback": "Please return the books to the library before Friday.（请在星期五之前把书归还图书馆。）return A to B＝把 A 归还给 B。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。Certain roads will be closed during the event.（活动期间，某些道路将被封闭。）A 某些；B 所有；C 安全的；D 未知的。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "to share",
+        "feedback": "Many people are willing to share their tools with neighbors.（许多人愿意与邻居分享工具。）be willing to do＝愿意做；share A with B＝与 B 分享 A。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "C。Tom needs a pen. Amy has an extra pen and gives it to Tom for a short time.（汤姆需要一支笔。艾米有一支多余的笔，暂时借给了汤姆。）A 艾米向汤姆借笔；B 汤姆把笔借给艾米；C 艾米把笔借给汤姆；D 汤姆把笔还给艾米。",
+      "Please return the books to the library before Friday.（请在星期五之前把书归还图书馆。）return A to B＝把 A 归还给 B。",
+      "A。Certain roads will be closed during the event.（活动期间，某些道路将被封闭。）A 某些；B 所有；C 安全的；D 未知的。",
+      "Many people are willing to share their tools with neighbors.（许多人愿意与邻居分享工具。）be willing to do＝愿意做；share A with B＝与 B 分享 A。"
+    ]
   },
   {
     "id": "20261228-07",
