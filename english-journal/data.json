@@ -1177,7 +1177,31 @@
       "What does the word “condition” in Paragraph 1 most likely mean?\nA. The place where the object was made.\nB. The reason why the seller bought it.\nC. The amount of money paid for it.\nD. The state that the object is in.",
       "What is the main idea of the passage?\nA. Clear and honest information helps people make better decisions about used things.\nB. People should always buy the cheapest used products online.\nC. Taking better photos is the only way to sell used things.\nD. Used objects should never be sold to people who cannot see them in person."
     ],
-    "attempts": [],
-    "skipped": false
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。根据二手椅子的例子，可以推断出什么？A 大多数二手椅子比新椅子更贵；B 看起来不错的物品仍可能存在隐藏问题；C 照片总能显示椅子是否舒适；D 卖家应避免拍摄二手物品的照片。依据：a used chair may look almost new in a photo, although one of its legs is loose."
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "B",
+        "feedback": "D。第①段的 condition 最可能是什么意思？A 物品的产地；B 卖家购买它的原因；C 为它支付的金额；D 物品所处的状态。原文以外观很新、椅腿却松动的例子说明实际状况；B 问购买原因，原文并未涉及。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。文章主旨是什么？A 清晰、诚实的信息有助于人们对二手物品做出更好的决定；B 人们应该总是在网上买最便宜的二手物品；C 拍更好的照片是卖出二手物品的唯一方式；D 不应把二手物品卖给不能亲眼看到它们的人。"
+      }
+    ],
+    "skipped": false,
+    "referenceAnswers": [
+      "B。根据二手椅子的例子，可以推断出什么？A 大多数二手椅子比新椅子更贵；B 看起来不错的物品仍可能存在隐藏问题；C 照片总能显示椅子是否舒适；D 卖家应避免拍摄二手物品的照片。依据：a used chair may look almost new in a photo, although one of its legs is loose.",
+      "D。第①段的 condition 最可能是什么意思？A 物品的产地；B 卖家购买它的原因；C 为它支付的金额；D 物品所处的状态。原文以外观很新、椅腿却松动的例子说明实际状况；B 问购买原因，原文并未涉及。",
+      "A。文章主旨是什么？A 清晰、诚实的信息有助于人们对二手物品做出更好的决定；B 人们应该总是在网上买最便宜的二手物品；C 拍更好的照片是卖出二手物品的唯一方式；D 不应把二手物品卖给不能亲眼看到它们的人。"
+    ]
   }
 ]
