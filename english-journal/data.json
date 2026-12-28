@@ -1223,6 +1223,37 @@
       "翻译｜Frequent interruptions make it hard to finish a task.\n请用中文翻译整句。"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。The bike has an old appearance, but it is still in good condition.（这辆自行车看起来很旧，但状况仍然很好。）哪项意思最接近？A 自行车看起来很新但不能使用；B 自行车看起来旧，但仍能正常使用；C 自行车很旧，需要更换；D 自行车修理后看起来更好了。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "C",
+        "feedback": "C。A different approach may help the team solve the problem.（换一种方法可能有助于团队解决问题。）approach 在这里是什么意思？A 团队的一名新成员；B 可用于工作的时间；C 处理某件事的方法；D 工作的最终结果。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "A",
+        "feedback": "A。The cover prevents water from getting inside the box.（这个盖子能防止水进入盒子。）盖子的用途是什么？A 防止水进入盒子；B 在盒子里收集水；C 让盒子更容易打开；D 显示盒子里有多少水。prevent A from doing B＝防止 A 做 B。"
+      },
+      {
+        "n": 4,
+        "result": "错",
+        "answer": "流利的什么让完成任务变得困难",
+        "feedback": "Frequent interruptions make it hard to finish a task.（频繁的打断让完成一项任务变得困难。）Frequent interruptions（频繁的干扰）｜make（使）｜it hard（变得困难）｜to finish a task（完成任务）。frequent＝频繁的，不是 fluent（流利的）；interruption＝打断、干扰。make it + 形容词 + to do＝使做某事变得……。"
+      }
+    ],
+    "referenceAnswers": [
+      "B。The bike has an old appearance, but it is still in good condition.（这辆自行车看起来很旧，但状况仍然很好。）哪项意思最接近？A 自行车看起来很新但不能使用；B 自行车看起来旧，但仍能正常使用；C 自行车很旧，需要更换；D 自行车修理后看起来更好了。",
+      "C。A different approach may help the team solve the problem.（换一种方法可能有助于团队解决问题。）approach 在这里是什么意思？A 团队的一名新成员；B 可用于工作的时间；C 处理某件事的方法；D 工作的最终结果。",
+      "A。The cover prevents water from getting inside the box.（这个盖子能防止水进入盒子。）盖子的用途是什么？A 防止水进入盒子；B 在盒子里收集水；C 让盒子更容易打开；D 显示盒子里有多少水。prevent A from doing B＝防止 A 做 B。",
+      "Frequent interruptions make it hard to finish a task.（频繁的打断让完成一项任务变得困难。）Frequent interruptions（频繁的干扰）｜make（使）｜it hard（变得困难）｜to finish a task（完成任务）。frequent＝频繁的，不是 fluent（流利的）；interruption＝打断、干扰。make it + 形容词 + to do＝使做某事变得……。"
+    ]
   }
 ]
