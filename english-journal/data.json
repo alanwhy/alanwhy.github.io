@@ -1040,5 +1040,25 @@
     ],
     "attempts": [],
     "skipped": false
+  },
+  {
+    "id": "20261228-11",
+    "title": "预计、气温和存放 · Words in Context",
+    "tags": [
+      "语境辨义",
+      "expected",
+      "temperature",
+      "separate",
+      "keep"
+    ],
+    "material": "工间小练约 10 分钟。根据你今天早上的补交反馈，单独检查几个容易混的词，不增加新词。忙时只做第 1 题。先不查词，不看刚才的解释；可标「猜」。\n\n例句及题目自编，非真题。",
+    "questions": [
+      "熟词生义｜The number of visitors is expected to rise next month.\n请选择意思最接近的一项。\nA. The number of visitors rose last month.\nB. Everyone hopes to become a visitor next month.\nC. More visitors will probably come next month.\nD. The number of visitors must stay the same.",
+      "生词复测｜The doctor checked the child's temperature.\n医生检查的是什么？\nA. 体温\nB. 年龄\nC. 身高\nD. 体重",
+      "词义复测｜The two teams work in separate offices.\n请选择最接近的意思。\nA. The two teams share the same office.\nB. The two teams work outside the office.\nC. The two teams are changing their working hours.\nD. The two teams have different offices.",
+      "翻译｜We keep the maps in a large box.\n请用中文翻译整句。"
+    ],
+    "attempts": [],
+    "skipped": false
   }
 ]
