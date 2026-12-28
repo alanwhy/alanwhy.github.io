@@ -1,246 +1,5 @@
 [
   {
-    "id": "20261222-07",
-    "title": "树荫该种在哪里？ · Urban Trees",
-    "tags": [
-      "应试阅读",
-      "词汇复测",
-      "指代",
-      "主旨",
-      "长句主干"
-    ],
-    "material": "今天练两步：先读懂每句话，再分清「文章举的例子」和「作者真正要说的事」。约 25 分钟；只有 5 分钟就读短文、做第 4 题。先试第 1、2 题，再往下读。\n\nprovide（动）提供。provide A for B＝为 B 提供 A。The school provides lunch for students.（学校为学生提供午餐。）\nshade（名）阴凉、树荫。in the shade＝在阴凉处。We waited in the shade.（我们在阴凉处等候。）\nbenefit（名）好处；the benefits of＝……的好处。One benefit of walking is better sleep.（散步的一个好处是睡得更好。）\navailable（形）可用的、能获得的；本文指某处能不能享受到这种好处。available to＝可供……使用。The guide is available to everyone.（人人都能看到这份指南。）\nmeasure（动）测量；measure progress＝衡量进展。We use short tests to measure progress.（我们用小测验衡量进步。）\nreach（动）到达；也可指消息或服务覆盖到某人。reach + 人或地点，不加 to。The warning did not reach everyone.（不是每个人都收到了这条警告。）\n\n先拆一个例句：Reading a little every day helps me learn new words.\n主语 Reading a little every day（每天读一点）｜谓语 helps（帮助）｜后面 me learn new words（我学新词）。句首的 -ing 短语可以整体当主语；先找它「做了什么」，别逐词硬翻。\n\n① On a hot day, a city park can feel cooler than a nearby street. Trees provide shade, and water released by their leaves can help cool the air. But this benefit is not always available where it is needed most. A street with many bus stops may have few trees, while a quiet park nearby may already have plenty.\n\n② Suppose a city can plant only a small number of trees this year. Counting the trees is one way to measure progress. Looking at where people wait and walk, however, tells the city something the total cannot: whether the new shade reaches people who need it.\n\n参考美国环境保护署（EPA）关于树木降温的资料。短文和题目为自编，非真题；公交站情境是设例。 https://www.epa.gov/heatislands/benefits-trees-and-vegetation",
-    "questions": [
-      "旧词复测｜填介词：The shop replaced the broken screen ___ a new one.（商店把坏屏幕换成了新屏幕。）",
-      "旧词复测｜用括号里的词补全：She is willing ___ (help) on Saturday.（她愿意周六来帮忙。）",
-      "指代题｜第②段的 the total 指什么？\nA. 在公交站等车的总人数\nB. 新种的树木总数\nC. 没有树荫的街道总数\nD. 城市调查过的地点总数",
-      "主旨题｜作者最想说什么？\nA. 不只要数种了多少树，还要看树荫能不能覆盖到需要的人。\nB. 衡量种树成效，数清树木总量就足够了。\nC. 已经有树荫的公园都应该停止种树。\nD. 城市应优先在气温最高的地方种树。\n愿意的话，附一处原文依据：段号加几个关键词就够。"
-    ],
-    "attempts": [
-      {
-        "n": 1,
-        "result": "对",
-        "answer": "with",
-        "feedback": "with。The shop replaced the broken screen with a new one.（商店把坏屏幕换成了新屏幕。）replace A with B＝用 B 替换 A。"
-      },
-      {
-        "n": 2,
-        "result": "错",
-        "answer": "helping",
-        "feedback": "to help。She is willing to help on Saturday.（她愿意周六来帮忙。）be willing to do＝愿意做某事，不能直接接 -ing。"
-      },
-      {
-        "n": 3,
-        "result": "错",
-        "answer": "C",
-        "feedback": "B。前一句 Counting the trees is one way to measure progress. 直接告诉你数的是树，the total 指新种的树木总数。C 无中生有，文中没有统计无树荫街道的数量。"
-      },
-      {
-        "n": 4,
-        "result": "对",
-        "answer": "A",
-        "feedback": "A。前一句说数树是一项衡量，最后一句用 however 补充：whether the new shade reaches people who need it（新增树荫有没有覆盖需要它的人）。B 误把一项衡量当成全部。"
-      }
-    ],
-    "skipped": false,
-    "referenceAnswers": [
-      "with。The shop replaced the broken screen with a new one.（商店把坏屏幕换成了新屏幕。）replace A with B＝用 B 替换 A。",
-      "to help。She is willing to help on Saturday.（她愿意周六来帮忙。）be willing to do＝愿意做某事，不能直接接 -ing。",
-      "B。前一句 Counting the trees is one way to measure progress. 直接告诉你数的是树，the total 指新种的树木总数。C 无中生有，文中没有统计无树荫街道的数量。",
-      "A。前一句说数树是一项衡量，最后一句用 however 补充：whether the new shade reaches people who need it（新增树荫有没有覆盖需要它的人）。B 误把一项衡量当成全部。"
-    ]
-  },
-  {
-    "id": "20261222-09",
-    "title": "别只记一个中文意思 · 语境辨义",
-    "tags": [
-      "语境辨义",
-      "熟词生义",
-      "reach",
-      "available",
-      "issue",
-      "address"
-    ],
-    "material": "这组练「同一个词，放进不同句子，意思可能变」。约 10 分钟，忙时只做第 3 题。先看划重点的词跟谁搭配，再选，不要只套最熟的中文意思。\n\nissue（名）：可指「问题、议题」，也可指杂志的「一期」。a safety issue＝一个安全问题；the latest issue of a magazine＝某杂志的最新一期。\n\naddress（名）地址；（动）可以是「着手处理」。address a concern＝回应、处理一个担忧。例：The manager addressed our concerns.（经理处理了我们提出的顾虑。）\n\n语境句与题目均为自编。",
-    "questions": [
-      "语境辨义｜The new bus service reaches several villages that had no public transport before.\n这里的 reaches 更接近：A. 覆盖到　B. 从……出发　C. 离开",
-      "同义改写｜The guide is available in both English and Spanish.\n哪句意思最接近？\nA. You have to know both languages to use the guide.\nB. You can get the guide in either language.\nC. The guide helps you learn both languages.",
-      "一词两义｜The latest issue of the school magazine looks at an issue many students face: a lack of sleep.\n按顺序说说两个 issue 分别是什么意思。可顺手写一处提示你判断的英文。",
-      "词性判断｜The town opened a second clinic to address the long waits at the first one.\n这里的 address 是「地址」「演讲」还是「着手处理」？用中文说说为什么开第二家诊所。"
-    ],
-    "skipped": false,
-    "attempts": [
-      {
-        "n": 1,
-        "result": "对",
-        "answer": "A",
-        "feedback": "A。The new bus service reaches several villages that had no public transport before.（新的公交服务覆盖了几个以前没有公共交通的村庄。）reach＝覆盖到；reach＋地点，不用 to。"
-      },
-      {
-        "n": 2,
-        "result": "对",
-        "answer": "B",
-        "feedback": "B。You can get the guide in either language.（可以获得任意一种语言版本的指南。）both English and Spanish 说两种版本都提供，用户选一种就行；A 错在 have to know both languages。"
-      },
-      {
-        "n": 3,
-        "result": "对",
-        "answer": "第一个是一期，第二个是议题",
-        "feedback": "第一个 issue＝（杂志的）一期；第二个 issue＝问题、议题。The latest issue of the school magazine looks at an issue many students face: a lack of sleep.（校刊的最新一期关注许多学生面临的一个问题：睡眠不足。）the latest issue of a magazine 对应期刊期数，students face 对应面对的问题。"
-      },
-      {
-        "n": 4,
-        "result": "对",
-        "answer": "着手处理。因为等待时间太长",
-        "feedback": "着手处理。The town opened a second clinic to address the long waits at the first one.（为了缓解第一家诊所等待时间过长的问题，该镇开了第二家诊所。）to address 表目的；the first one 指第一家诊所。"
-      }
-    ],
-    "referenceAnswers": [
-      "A。The new bus service reaches several villages that had no public transport before.（新的公交服务覆盖了几个以前没有公共交通的村庄。）reach＝覆盖到；reach＋地点，不用 to。",
-      "B。You can get the guide in either language.（可以获得任意一种语言版本的指南。）both English and Spanish 说两种版本都提供，用户选一种就行；A 错在 have to know both languages。",
-      "第一个 issue＝（杂志的）一期；第二个 issue＝问题、议题。The latest issue of the school magazine looks at an issue many students face: a lack of sleep.（校刊的最新一期关注许多学生面临的一个问题：睡眠不足。）the latest issue of a magazine 对应期刊期数，students face 对应面对的问题。",
-      "着手处理。The town opened a second clinic to address the long waits at the first one.（为了缓解第一家诊所等待时间过长的问题，该镇开了第二家诊所。）to address 表目的；the first one 指第一家诊所。"
-    ]
-  },
-  {
-    "id": "20261222-11",
-    "title": "别把 account 都译成「账号」 · 熟词生义",
-    "tags": [
-      "熟词生义",
-      "同义改写",
-      "account for",
-      "reach",
-      "available",
-      "spend time doing"
-    ],
-    "material": "这组练同义改写：换了词，但原句的数字、范围和转折不能变。约 10 分钟，忙时只做第 2 题。\n\naccount for 是动词短语。后面跟比例，常表示「占」：Online orders account for half of our sales.（线上订单占我们销售额的一半。）后面跟一个现象，也可以表示「解释……的原因」：The heavy rain accounts for the delay.（大雨解释了延误的原因。）别逐词译成「账号＋为了」。\n\n例句和题目均为自编。",
-    "questions": [
-      "语境辨义｜Nearly a third of the visitors arrived after 5 p.m. The late train may account for this.\n这里的 account for 是：A. 占一定比例　B. 解释原因　C. 做记录",
-      "同义改写｜Public transport accounts for just over half of all trips in the city.\n哪项没有改掉原意？\nA. The number of trips by public transport has risen by about half.\nB. Just under half of all trips in the city are made by public transport.\nC. Slightly more than half of all trips in the city are made by public transport.\n愿意的话，抄一个帮你排除干扰项的英文短语。",
-      "复测早课词｜The new bus route reaches more villages, but it is not yet available on Sundays.\n哪句最接近原意？\nA. More villages now have access to the route, but not on Sundays.\nB. Only people in the new villages can take the bus on Sundays.\nC. The bus now runs on Sundays but serves fewer villages.",
-      "选做｜把这句改对，只改一处：We spent twenty minutes to compare the two routes.（我们花了二十分钟比较两条路线。）"
-    ],
-    "skipped": false,
-    "attempts": [
-      {
-        "n": 1,
-        "result": "错",
-        "answer": "A",
-        "feedback": "B。Nearly a third of the visitors arrived after 5 p.m. The late train may account for this.（近三分之一的访客在下午五点以后才到。火车晚点可能是造成这一情况的原因。）this 指前一句所说的现象；account for this＝解释这种现象的原因。A 只适用于后接比例等数量的语境。"
-      },
-      {
-        "n": 2,
-        "result": "错",
-        "answer": "A",
-        "feedback": "C。Slightly more than half of all trips in the city are made by public transport.（城市中略多于一半的出行通过公共交通完成。）just over half＝slightly more than half；A has risen by about half＝增加了大约一半，原文没有比较前后变化；B just under half＝略少于一半。"
-      },
-      {
-        "n": 3,
-        "result": "对",
-        "answer": "A",
-        "feedback": "A。More villages now have access to the route, but not on Sundays.（现在更多村庄可以使用这条公交线路，但周日除外。）reaches more villages＝more villages have access to the route，but 保留了周日不可用的限制。"
-      },
-      {
-        "n": 4,
-        "result": "对",
-        "answer": "to compare 改成 comparing",
-        "feedback": "We spent twenty minutes comparing the two routes.（我们花了二十分钟比较这两条路线。）spent 是 spend 的过去式，仍是 spend/spent + 时间 + 动词-ing。"
-      }
-    ],
-    "referenceAnswers": [
-      "B。Nearly a third of the visitors arrived after 5 p.m. The late train may account for this.（近三分之一的访客在下午五点以后才到。火车晚点可能是造成这一情况的原因。）this 指前一句所说的现象；account for this＝解释这种现象的原因。A 只适用于后接比例等数量的语境。",
-      "C。Slightly more than half of all trips in the city are made by public transport.（城市中略多于一半的出行通过公共交通完成。）just over half＝slightly more than half；A has risen by about half＝增加了大约一半，原文没有比较前后变化；B just under half＝略少于一半。",
-      "A。More villages now have access to the route, but not on Sundays.（现在更多村庄可以使用这条公交线路，但周日除外。）reaches more villages＝more villages have access to the route，but 保留了周日不可用的限制。",
-      "We spent twenty minutes comparing the two routes.（我们花了二十分钟比较这两条路线。）spent 是 spend 的过去式，仍是 spend/spent + 时间 + 动词-ing。"
-    ]
-  },
-  {
-    "id": "20261222-13",
-    "title": "地图上更短的路 · Reading a Map",
-    "tags": [
-      "应试阅读",
-      "英文选项",
-      "指代复测",
-      "词义",
-      "主旨"
-    ],
-    "material": "这一组保持短文难度不变，开始用英文选项。重点练指代和原文定位。约 10 分钟；忙时只做第 1 题。读不懂时可以在答案旁标「卡原文」或「卡选项」。\n\ncontour line（名）：等高线。a contour map＝等高线地图。\nlookout（名）：观景点。We stopped at a lookout.（我们在观景点停下。）\nsteep（形）：陡峭的。a steep hill＝一座陡峭的小山。The road is too steep for the bus.（这条路太陡了，公交车上不去。）\n\n① Two paths lead to the same lookout. One is shorter on the map, but several contour lines lie close together across it. Those lines join points at the same height, and the tight spacing means the ground rises quickly. The longer path crosses lines that are farther apart.\n\n② For someone who wants to avoid a steep climb, the extra distance may be worth it. This does not mean that the longer path is always the better choice. It means that distance is only one thing to consider when comparing routes.\n\n参考 USGS 公开地形图资料，自编短文与题目（非真题）。 https://www.usgs.gov/faqs/what-a-topographic-map",
-    "questions": [
-      "指代题｜第①段的 Those lines 指什么？\nA. The marks for both paths.\nB. The contour lines across the shorter path.\nC. The boundary lines around the lookout.\nD. The contour lines across the longer path.",
-      "词义题｜第②段的 worth it 在这里更接近哪个意思？\nA. Unlikely to happen.\nB. Easy to forget.\nC. Good enough to justify the extra effort.\nD. Too difficult to finish.",
-      "主旨题｜最后两句话想说明什么？\nA. Routes to the same place usually take the same time.\nB. The longer route is the best choice for everyone.\nC. A route's distance alone is not enough to judge it.\nD. A map cannot tell you which route is shorter.\n可选：抄一处支持你选择的原文短语。"
-    ],
-    "skipped": false,
-    "attempts": [
-      {
-        "n": 1,
-        "result": "对",
-        "answer": "B",
-        "feedback": "B。The contour lines across the shorter path.（横穿较短路线的那些等高线。）前一句直接提到 several contour lines lie close together across it；it 指较短路线，Those lines 接着指这些等高线。D 是后一段信息，不能作为此处指代。"
-      },
-      {
-        "n": 2,
-        "result": "对",
-        "answer": "C（其实不太会，没看懂）",
-        "feedback": "选项正确，但用户明确说没看懂，作为未掌握词义记录，后续换语境复测。C。Good enough to justify the extra effort.（好处足以让额外付出的努力值得。）原文 extra distance may be worth it＝多走这段路可能值得。选项 justify 在此表示使额外付出显得合理/值得，而不是证明某人正确。"
-      },
-      {
-        "n": 3,
-        "result": "对",
-        "answer": "C",
-        "feedback": "C。A route's distance alone is not enough to judge it.（仅凭路线的长度不足以评价它。）对应 distance is only one thing to consider，距离只是考虑因素之一。B 的 best choice for everyone 把因情况而异说成适用于所有人。"
-      }
-    ],
-    "referenceAnswers": [
-      "B。The contour lines across the shorter path.（横穿较短路线的那些等高线。）前一句直接提到 several contour lines lie close together across it；it 指较短路线，Those lines 接着指这些等高线。D 是后一段信息，不能作为此处指代。",
-      "C。Good enough to justify the extra effort.（好处足以让额外付出的努力值得。）原文 extra distance may be worth it＝多走这段路可能值得。选项 justify 在此表示使额外付出显得合理/值得，而不是证明某人正确。",
-      "C。A route's distance alone is not enough to judge it.（仅凭路线的长度不足以评价它。）对应 distance is only one thing to consider，距离只是考虑因素之一。B 的 best choice for everyone 把因情况而异说成适用于所有人。"
-    ]
-  },
-  {
-    "id": "20261222-15",
-    "title": "便宜就一定省钱吗？ · A Smart Shopping Choice",
-    "tags": [
-      "应试阅读",
-      "英文选项",
-      "推断",
-      "条件与转折",
-      "长句主干"
-    ],
-    "material": "这一组练转折和推断，英文选项不变。先找 but / if 后面说了什么，再看选项有没有把条件说得太绝对。约 10 分钟；忙时只做第 2 题。\n\n① A shop offers two bags of oranges for the price of one. For a large family, this may be a good deal. But for a person who lives alone, it may lead to another cost: food that goes uneaten. A low price is not the same as saving money.\n\n② Before buying more, shoppers can look at what they already have at home. If they are unlikely to finish the food in time, a smaller bag may be the better choice, even if each orange costs more.\n\n参考 EPA 家庭减少食物浪费资料，橙子场景和题目均为自编，非真题。 https://www.epa.gov/recycle/preventing-wasted-food-home",
-    "questions": [
-      "推断题｜第①段说的 another cost 最接近哪项？\nA. A higher price for each orange.\nB. The money spent on food that is not used.\nC. The cost of going to the shop twice.\nD. The time needed to prepare a meal.",
-      "观点题｜根据第②段，作者会更赞成哪种做法？\nA. Always choose the lowest price per item.\nB. Avoid special offers even when you need the food.\nC. Choose the amount you are likely to use.\nD. Buy a larger bag when the price goes up.\n可选：写一处你据以判断的原文短语。",
-      "长句拆解｜把第②段最后一句拆成两部分：先写 if 引出的主要条件，再写主句（不必抄 even if 后的内容）。"
-    ],
-    "attempts": [
-      {
-        "n": 1,
-        "result": "错",
-        "answer": "A",
-        "feedback": "B。The money spent on food that is not used.（花在未被食用的食物上的钱。）原文冒号解释 another cost：food that goes uneaten（没被吃掉的食物）；A 单价更高是第②段的另一种选择，并不是第①段指的浪费。"
-      },
-      {
-        "n": 2,
-        "result": "错",
-        "answer": "B",
-        "feedback": "C。Choose the amount you are likely to use.（选择你可能用得完的数量。）第②段说如果来不及吃完，量少的那袋可能更好；B 即便需要也不买促销商品，把原文的有条件建议扩大成一概避免。"
-      },
-      {
-        "n": 3,
-        "result": "对",
-        "answer": "they are unlikely to finish the food in time.a smaller bag may be the better choice.",
-        "feedback": "条件：If they are unlikely to finish the food in time.（如果他们不太可能及时把食物吃完。）主句：a smaller bag may be the better choice.（买较小的一袋可能更好。）你已准确找到条件内容和主句，只需写条件时把 if 带上；完整原句：If they are unlikely to finish the food in time, a smaller bag may be the better choice, even if each orange costs more.（如果他们不太可能及时吃完，买较小的一袋可能更好，即使每个橙子的价格更高。）"
-      }
-    ],
-    "skipped": false,
-    "referenceAnswers": [
-      "B。The money spent on food that is not used.（花在未被食用的食物上的钱。）原文冒号解释 another cost：food that goes uneaten（没被吃掉的食物）；A 单价更高是第②段的另一种选择，并不是第①段指的浪费。",
-      "C。Choose the amount you are likely to use.（选择你可能用得完的数量。）第②段说如果来不及吃完，量少的那袋可能更好；B 即便需要也不买促销商品，把原文的有条件建议扩大成一概避免。",
-      "条件：If they are unlikely to finish the food in time.（如果他们不太可能及时把食物吃完。）主句：a smaller bag may be the better choice.（买较小的一袋可能更好。）你已准确找到条件内容和主句，只需写条件时把 if 带上；完整原句：If they are unlikely to finish the food in time, a smaller bag may be the better choice, even if each orange costs more.（如果他们不太可能及时吃完，买较小的一袋可能更好，即使每个橙子的价格更高。）"
-    ]
-  },
-  {
     "id": "20261223-07",
     "title": "学习不只是花时间 · Sleep and Learning",
     "tags": [
@@ -1255,5 +1014,29 @@
       "A。The cover prevents water from getting inside the box.（这个盖子能防止水进入盒子。）盖子的用途是什么？A 防止水进入盒子；B 在盒子里收集水；C 让盒子更容易打开；D 显示盒子里有多少水。prevent A from doing B＝防止 A 做 B。",
       "Frequent interruptions make it hard to finish a task.（频繁的打断让完成一项任务变得困难。）Frequent interruptions（频繁的干扰）｜make（使）｜it hard（变得困难）｜to finish a task（完成任务）。frequent＝频繁的，不是 fluent（流利的）；interruption＝打断、干扰。make it + 形容词 + to do＝使做某事变得……。"
     ]
+  },
+  {
+    "id": "20261229-07",
+    "title": "被预约的座位为什么还是空着？ · Making Better Use of Space",
+    "tags": [
+      "晨课",
+      "应试词汇",
+      "应试阅读",
+      "全英文题干",
+      "expected",
+      "frequent",
+      "举例目的",
+      "语境词义"
+    ],
+    "material": "晨课约 25 分钟。5 分钟版：做第 1、5 题。先不查词，完成第 1、2 题再看词汇和短文。昨天全英文题干的推断和主旨做对了，本组保持同样难度；中文题意可按需索取。\n\n【今日词汇】\n1. reserve /rɪˈzɜːv/（动）预订、保留。reserve a seat＝预订座位。I'd like to reserve a table.（我想订一张桌子。）\n2. limited /ˈlɪmɪtɪd/（形）有限的。limited time＝有限的时间。We have limited time.（我们的时间有限。）\n3. cancel /ˈkænsəl/（动）取消。cancel a meeting＝取消会议。They cancelled the meeting.（他们取消了会议。）\n4. remain /rɪˈmeɪn/（动）仍然处于某种状态、剩余。remain open＝保持开放。The door remains open.（门仍然开着。）\n5. access /ˈækses/（名/动）使用或进入的机会；访问。access to＝使用……的机会。Students have access to the internet.（学生可以使用互联网。）\n6. instead /ɪnˈsted/（副）反而、作为替代。instead of＝而不是……。We took a bus instead of driving.（我们坐公交而没有开车。）\n\n拆句示范：The books [that you ordered yesterday] / are / here. 主干 The books｜are｜here；that you ordered yesterday 修饰 books。（你昨天订的书到了。）\n\n【阅读短文】\n① In a public library, people can sometimes reserve a desk before they arrive. This is useful when space is limited, but it can also create a problem. Imagine that a student reserves a desk for the whole afternoon and then changes her plans. If she does not cancel the booking, the desk may remain empty for hours, even though other readers need a place to study.\n\n② One way to improve access is to release a desk when nobody has used it for the first thirty minutes. Readers who arrive late can reserve another desk if one is available. Such a rule does not increase the number of desks. Instead, it helps the library make better use of the space it already has.\n\n注：booking＝预约；短文和题目为自编，非真题。",
+    "questions": [
+      "旧词闭卷翻译｜The shop is expected to open next week.\n请用中文翻译整句。",
+      "旧词闭卷翻译｜Frequent calls made it hard to work.\n请用中文翻译整句。",
+      "Why does the author mention the student in Paragraph 1?\nA. To explain how students choose books.\nB. To show why a reserved desk may be unused.\nC. To suggest that students study all afternoon.\nD. To describe why readers arrive late.\n请尽量附上一个原文短语或段号作为依据。",
+      "What does “release a desk” in Paragraph 2 most likely mean?\nA. To move the desk to another room.\nB. To repair the desk for future use.\nC. To make the desk available to other readers.\nD. To keep the desk for the same reader longer.",
+      "What is the main idea of the passage?\nA. Libraries should offer more books to students.\nB. All readers should reserve a desk before arriving.\nC. Libraries need to build larger study rooms.\nD. A better booking rule can help libraries use existing space more effectively."
+    ],
+    "skipped": false,
+    "attempts": []
   }
 ]
