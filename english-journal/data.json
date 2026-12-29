@@ -1096,6 +1096,37 @@
       "新词应用｜Demand for hotel rooms is high during the holiday.\nWhich statement is closest in meaning?\nA. Hotels are closed during the holiday.\nB. Hotels have more empty rooms than usual.\nC. People are paying less for hotel rooms.\nD. Many people want to book hotel rooms."
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "answer": "价格可能将于下月上涨",
+        "result": "对",
+        "feedback": "The price may increase next month.（价格下个月可能上涨。）increase＝增加、上升；用户正确。"
+      },
+      {
+        "n": 2,
+        "answer": "B",
+        "result": "对",
+        "feedback": "B。There was an interruption during the meeting, so we had to stop for five minutes.（会议期间发生了打断，因此我们不得不暂停五分钟。）interruption 在此是什么意思？A 会议目的发生变化；B 使会议暂时停止的事情；C 下一次会议的计划；D 会议记录中的错误。"
+      },
+      {
+        "n": 3,
+        "answer": "C",
+        "result": "对",
+        "feedback": "C。She has not made a decision about which hotel to stay in.（她还没有决定入住哪家酒店。）哪项意思最接近？A 她已预订酒店；B 她决定不旅行；C 她还没选好酒店；D 她已取消酒店预订。make a decision about＝对……作出决定。"
+      },
+      {
+        "n": 4,
+        "answer": "A",
+        "result": "错",
+        "feedback": "D。Demand for hotel rooms is high during the holiday.（假期期间酒店客房的需求量很大。）哪项意思最接近？A 酒店在假期停业；B 酒店比平时有更多空房；C 人们为客房支付的钱更少；D 很多人想预订酒店客房。demand for＝对……的需求；high demand＝需求量大，不是酒店关闭。"
+      }
+    ],
+    "referenceAnswers": [
+      "The price may increase next month.（价格下个月可能上涨。）increase＝增加、上升；用户正确。",
+      "B。There was an interruption during the meeting, so we had to stop for five minutes.（会议期间发生了打断，因此我们不得不暂停五分钟。）interruption 在此是什么意思？A 会议目的发生变化；B 使会议暂时停止的事情；C 下一次会议的计划；D 会议记录中的错误。",
+      "C。She has not made a decision about which hotel to stay in.（她还没有决定入住哪家酒店。）哪项意思最接近？A 她已预订酒店；B 她决定不旅行；C 她还没选好酒店；D 她已取消酒店预订。make a decision about＝对……作出决定。",
+      "D。Demand for hotel rooms is high during the holiday.（假期期间酒店客房的需求量很大。）哪项意思最接近？A 酒店在假期停业；B 酒店比平时有更多空房；C 人们为客房支付的钱更少；D 很多人想预订酒店客房。demand for＝对……的需求；high demand＝需求量大，不是酒店关闭。"
+    ]
   }
 ]
