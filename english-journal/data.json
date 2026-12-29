@@ -1039,6 +1039,44 @@
       "Why does the writer use the example “The students consider the class a challenge”?\nA. To show why students find English difficult.\nB. To explain how a class can help students learn.\nC. To compare two different meanings of the word class.\nD. To show how to find the basic parts of a sentence."
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "answer": "污染的水减少在夏天",
+        "result": "错",
+        "feedback": "The demand for water increases in summer.（夏季对水的需求量会增加。）demand for water＝对水的需求；increase＝增加，不是减少，原文无污染。"
+      },
+      {
+        "n": 2,
+        "answer": "请在买车前检查它的状态",
+        "result": "对",
+        "feedback": "Please check the condition of the car before you buy it.（请在买车前检查车辆的状况。）condition 的实际状况义正确。"
+      },
+      {
+        "n": 3,
+        "answer": "C",
+        "result": "对",
+        "feedback": "C。句中 They provide stability and strength 的 They 指什么？A 树枝和树叶；B 学生和课堂；C 主语和谓语部分；D 名词短语和形容词。上一句 The subject and predicate are like the roots and trunk of the sentence，They 指主语和谓语部分。"
+      },
+      {
+        "n": 4,
+        "answer": "C",
+        "result": "错",
+        "feedback": "A。根据文章，修饰语像树的什么部分？A 树枝、树叶或花朵；B 树周围的地面；C 树根和树干；D 帮助树生长的水。原文 These are like different kinds of modifiers，对应前一句 branches, leaves, or flowers；树根和树干代表主语与谓语。"
+      },
+      {
+        "n": 5,
+        "answer": "C",
+        "result": "错",
+        "feedback": "D。作者为什么举例说“学生们认为这门课是一项挑战”？A 说明学生为何觉得英语难；B 解释课堂如何帮助学生学习；C 比较 class 的两种含义；D 展示如何找出句子的基本成分。依据 Lets start by identifying the subject and predicate of the sentence."
+      }
+    ],
+    "referenceAnswers": [
+      "The demand for water increases in summer.（夏季对水的需求量会增加。）demand for water＝对水的需求；increase＝增加，不是减少，原文无污染。",
+      "Please check the condition of the car before you buy it.（请在买车前检查车辆的状况。）condition 的实际状况义正确。",
+      "C。句中 They provide stability and strength 的 They 指什么？A 树枝和树叶；B 学生和课堂；C 主语和谓语部分；D 名词短语和形容词。上一句 The subject and predicate are like the roots and trunk of the sentence，They 指主语和谓语部分。",
+      "A。根据文章，修饰语像树的什么部分？A 树枝、树叶或花朵；B 树周围的地面；C 树根和树干；D 帮助树生长的水。原文 These are like different kinds of modifiers，对应前一句 branches, leaves, or flowers；树根和树干代表主语与谓语。",
+      "D。作者为什么举例说“学生们认为这门课是一项挑战”？A 说明学生为何觉得英语难；B 解释课堂如何帮助学生学习；C 比较 class 的两种含义；D 展示如何找出句子的基本成分。依据 Lets start by identifying the subject and predicate of the sentence."
+    ]
   }
 ]
