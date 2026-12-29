@@ -1191,6 +1191,37 @@
       "词义复测｜Demand for train tickets is high before the holiday.\nWhich statement is closest in meaning?\nA. Train tickets cost more to produce before the holiday.\nB. Many people want to buy train tickets before the holiday.\nC. Many train tickets remain unsold before the holiday.\nD. Train companies offer more tickets before the holiday."
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "answer": "哪怕下雨，商店也会开门",
+        "result": "对",
+        "feedback": "Even if it rains, the shop will still open.（即使下雨，商店仍然会开门。）even if＝即使，still＝仍然，用户翻译正确。"
+      },
+      {
+        "n": 2,
+        "answer": "他们打断了会议",
+        "result": "对",
+        "feedback": "There was an interruption during the meeting.（会议过程中出现了打断／会议中途被打断了。）核心意思正确；原文没有「他们」，There was + 名词表示出现或发生了某事。interruption＝打断、干扰。"
+      },
+      {
+        "n": 3,
+        "answer": "这二手手机保持的很好的外观",
+        "result": "错",
+        "feedback": "The used phone is still in good condition.（这部二手手机的状况仍然很好。）condition 指实际状况，不是 appearance（外观）；in good condition＝状况良好。"
+      },
+      {
+        "n": 4,
+        "answer": "A",
+        "result": "错",
+        "feedback": "B。Demand for train tickets is high before the holiday.（假期前火车票的需求量很大。）哪项意思最接近？A 假期前火车票的制作成本更高；B 假期前很多人想购买火车票；C 假期前很多火车票没有售出；D 假期前铁路公司提供更多车票。demand for＝对……的需求，supply of＝……的供应量，不能把需求量大理解成制作成本高。"
+      }
+    ],
+    "referenceAnswers": [
+      "Even if it rains, the shop will still open.（即使下雨，商店仍然会开门。）even if＝即使，still＝仍然，用户翻译正确。",
+      "There was an interruption during the meeting.（会议过程中出现了打断／会议中途被打断了。）核心意思正确；原文没有「他们」，There was + 名词表示出现或发生了某事。interruption＝打断、干扰。",
+      "The used phone is still in good condition.（这部二手手机的状况仍然很好。）condition 指实际状况，不是 appearance（外观）；in good condition＝状况良好。",
+      "B。Demand for train tickets is high before the holiday.（假期前火车票的需求量很大。）哪项意思最接近？A 假期前火车票的制作成本更高；B 假期前很多人想购买火车票；C 假期前很多火车票没有售出；D 假期前铁路公司提供更多车票。demand for＝对……的需求，supply of＝……的供应量，不能把需求量大理解成制作成本高。"
+    ]
   }
 ]
