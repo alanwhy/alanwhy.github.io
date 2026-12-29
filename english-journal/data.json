@@ -1147,6 +1147,30 @@
       "What does “them” refer to in the sentence quoted above?\nA. People.\nB. Pictures.\nC. Large books.\nD. Coffee tables."
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "answer": "A",
+        "result": "错",
+        "feedback": "B。题目：从前两段可以了解到关于 coffee table（茶几）这一名称的什么信息？A 只在喝咖啡的人家中使用；B 它的名称不取决于人们在桌上放什么饮料；C 它是厨房里任何桌子的另一种叫法；D 喜欢喝茶的人通常称它为茶桌。依据第一段 Even if … you would still call it a coffee table.（即使……仍然称它为茶几。）even if＝即使，still＝仍然。A 错在 only，原文明确即使不喝咖啡也使用该名称。"
+      },
+      {
+        "n": 2,
+        "answer": "D",
+        "result": "对",
+        "feedback": "D。题目：为什么人们把大本的插图书放在茶几上？A 阻止访客互相交谈；B 教访客如何准备咖啡；C 存放太小而不适合放在书架上的书；D 引起访客兴趣，让他们有话题可聊。原文 use them as conversation pieces，即把书当作引起交谈的物件。"
+      },
+      {
+        "n": 3,
+        "answer": "B",
+        "result": "错",
+        "feedback": "A。题目：上面引用的句子中的 them 指什么？A 人们；B 图片；C 大本的书；D 茶几。make an impression on them 与 entertain people 对应，即使人们愉快或给他们留下印象，them 指 people，不是 pictures。"
+      }
+    ],
+    "referenceAnswers": [
+      "B。题目：从前两段可以了解到关于 coffee table（茶几）这一名称的什么信息？A 只在喝咖啡的人家中使用；B 它的名称不取决于人们在桌上放什么饮料；C 它是厨房里任何桌子的另一种叫法；D 喜欢喝茶的人通常称它为茶桌。依据第一段 Even if … you would still call it a coffee table.（即使……仍然称它为茶几。）even if＝即使，still＝仍然。A 错在 only，原文明确即使不喝咖啡也使用该名称。",
+      "D。题目：为什么人们把大本的插图书放在茶几上？A 阻止访客互相交谈；B 教访客如何准备咖啡；C 存放太小而不适合放在书架上的书；D 引起访客兴趣，让他们有话题可聊。原文 use them as conversation pieces，即把书当作引起交谈的物件。",
+      "A。题目：上面引用的句子中的 them 指什么？A 人们；B 图片；C 大本的书；D 茶几。make an impression on them 与 entertain people 对应，即使人们愉快或给他们留下印象，them 指 people，不是 pictures。"
+    ]
   }
 ]
