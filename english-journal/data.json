@@ -1037,6 +1037,44 @@
       "What is the main idea of the passage?\nA. Libraries should offer more books to students.\nB. All readers should reserve a desk before arriving.\nC. Libraries need to build larger study rooms.\nD. A better booking rule can help libraries use existing space more effectively."
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "answer": "商店预计下周开门",
+        "result": "对",
+        "feedback": "The shop is expected to open next week.（这家商店预计下周开业。）be expected to do＝预计会做某事。"
+      },
+      {
+        "n": 2,
+        "answer": "频繁的电话使工作难以开始",
+        "result": "错",
+        "feedback": "Frequent calls made it hard to work.（频繁的电话让人很难工作。）frequent＝频繁的，已译对；to work＝工作，原文没有 start 或 begin，不需添加“开始”。make it hard to do＝使做某事变得困难。"
+      },
+      {
+        "n": 3,
+        "answer": "B",
+        "result": "对",
+        "feedback": "B。作者为什么在第①段提到这名学生？A 解释学生如何选书；B 说明为什么预约的座位可能没有人使用；C 建议学生整个下午学习；D 描述读者迟到的原因。依据：the desk may remain empty for hours。"
+      },
+      {
+        "n": 4,
+        "answer": "C",
+        "result": "对",
+        "feedback": "C。第②段的 release a desk 最可能是什么意思？A 把桌子搬到另一个房间；B 修理桌子以便以后使用；C 让其他读者能够使用这张桌子；D 为同一位读者保留桌子更久。"
+      },
+      {
+        "n": 5,
+        "answer": "D",
+        "result": "对",
+        "feedback": "D。文章的主旨是什么？A 图书馆应该为学生提供更多书籍；B 所有读者都应在到达前预约座位；C 图书馆需要建更大的学习室；D 更好的预约规则可以帮助图书馆更有效地利用现有空间。"
+      }
+    ],
+    "referenceAnswers": [
+      "The shop is expected to open next week.（这家商店预计下周开业。）be expected to do＝预计会做某事。",
+      "Frequent calls made it hard to work.（频繁的电话让人很难工作。）frequent＝频繁的，已译对；to work＝工作，原文没有 start 或 begin，不需添加“开始”。make it hard to do＝使做某事变得困难。",
+      "B。作者为什么在第①段提到这名学生？A 解释学生如何选书；B 说明为什么预约的座位可能没有人使用；C 建议学生整个下午学习；D 描述读者迟到的原因。依据：the desk may remain empty for hours。",
+      "C。第②段的 release a desk 最可能是什么意思？A 把桌子搬到另一个房间；B 修理桌子以便以后使用；C 让其他读者能够使用这张桌子；D 为同一位读者保留桌子更久。",
+      "D。文章的主旨是什么？A 图书馆应该为学生提供更多书籍；B 所有读者都应在到达前预约座位；C 图书馆需要建更大的学习室；D 更好的预约规则可以帮助图书馆更有效地利用现有空间。"
+    ]
   }
 ]
