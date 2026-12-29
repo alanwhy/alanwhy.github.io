@@ -14,14 +14,14 @@ md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough']
 PROJECTS = [
     {
         'id': 'tesla-yearbook',
-        'href': './tesla-yearbook/?v=4',
+        'href': './tesla-yearbook/?v=5',
         'title': '把日子，开成风景。',
-        'desc': '跟着银灰色 Model 3 驶过山间公路。向下滚动，回看这一年的 890 次出发、三地足迹与补能记录，收藏年度海报。',
+        'desc': '从春日的樱花大道，到冬夜亮着灯的木屋。跟着银灰色 Model 3 驶过四季，回看这一年的 890 次出发。',
         'badge': '2026 · 三维用车年鉴',
-        'meta': '桌面端 · 三维跟拍 · 交互足迹地图',
+        'meta': '桌面端 · 四季跟拍 · 交互足迹地图',
         'span': 'featured',
         'art': '''<div class="work-stage stage-yearbook" aria-hidden="true">
-<img src="./media/tesla-yearbook.png?v=4" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center">
+<img src="./media/tesla-yearbook.png?v=5" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center">
 </div>''',
     },
     {
