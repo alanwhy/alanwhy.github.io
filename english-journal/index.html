@@ -92,6 +92,16 @@ summary{display:grid;grid-template-columns:1fr auto auto;gap:8px;padding:16px 0}
 .answer-toggle[open]>summary .hide-answer{display:inline}
 .answer-panel{padding:0 12px 8px}
 .answer-panel aside small{font-weight:600}
+
+.lesson-material{background:#f6f6fc;padding:20px;border-radius:12px;min-width:0}
+.lesson-material p{background:none;padding:0;border-radius:0}
+.lesson-material a{color:#4439a7;text-decoration:underline;text-underline-offset:2px}
+.vocab-table-wrap{max-width:100%;overflow-x:auto;margin:12px 0;scrollbar-width:thin}
+.vocab-table{border-collapse:collapse;width:100%;min-width:480px;background:#fff;font-size:14px;line-height:1.6;white-space:normal}
+.vocab-table th,.vocab-table td{padding:10px 12px;text-align:left;vertical-align:top;border:1px solid var(--line);overflow-wrap:anywhere}
+.vocab-table th{background:#eeedff;color:#39327f;font-weight:650}
+.vocab-table td:first-child{font-weight:600;color:var(--ink)}
+@media(max-width:700px){.lesson-material{padding:14px}.vocab-table th,.vocab-table td{padding:8px}.vocab-table{min-width:440px}}
 </style>
 <link rel="stylesheet" href="journal-ui.css">
 </head>
@@ -191,8 +201,49 @@ function solution(d,i){
  if(!attempts&&!answer)return '';
  return '<details class="answer-toggle"><summary><span class="show-answer">查看作答与答案</span><span class="hide-answer">收起作答与答案</span></summary><div class="answer-panel">'+attempts+answer+'</div></details>';
 }
+function materialBody(value){
+ const raw=String(value??'');
+ const lines=raw.split(/\r?\n/);
+ const cells=line=>line.trim().startsWith('|')&&line.trim().endsWith('|')?line.trim().slice(1,-1).split('|').map(s=>s.trim()):[];
+ const attr=s=>esc(s).replaceAll('"','&quot;').replaceAll("'","&#39;");
+ function link(href,label,original){
+  // Whitelist explicit HTTP(S) URLs with a plain host and optional path/query/fragment.
+  if(!/^https?:\/\/[a-z0-9](?:[a-z0-9.-]*[a-z0-9])?(?::[0-9]{1,5})?(?:[/?#][^\s\\<>"']*)?$/i.test(href))return esc(original);
+  return '<a href="'+attr(href)+'" target="_blank" rel="noopener noreferrer">'+esc(label)+'</a>';
+ }
+ function sourceLine(line){
+  // Only lesson-source lines are allowed to turn plain URLs / Markdown links into anchors.
+  if(!/^\s*(?:【)?(?:来源|文章来源|文章来源|原文(?:链接|出处|来源)?|source|reference)(?:】|[:：\s])/i.test(line))return esc(line);
+  const pattern=/\[([^\]\n]+)\]\((https?:\/\/[^\s()<>"']+)\)|(https?:\/\/[^\s()<>"'，。；、）】]+)(?=$|[)\s，。；、）】])/gi;
+  let out='',end=0;
+  for(const m of line.matchAll(pattern)){
+   out+=esc(line.slice(end,m.index));
+   out+=link(m[2]||m[3],m[1]||m[3],m[0]);end=m.index+m[0].length;
+  }
+  return out+esc(line.slice(end));
+ }
+ const blocks=[];let pending=[],enhanced=false;
+ const flush=()=>{if(pending.length){blocks.push('<p>'+pending.map(sourceLine).join('\n')+'</p>');pending=[]}};
+ for(let i=0;i<lines.length;){
+  const h=cells(lines[i]),sep=cells(lines[i+1]||'');
+  if(h.length===4&&/单词|词汇/.test(h[0])&&/词性/.test(h[1])&&/释义|词义/.test(h[2])&&/搭配|例句/.test(h[3])&&sep.length===4&&sep.every(c=>/^:?-{3,}:?$/.test(c))){
+   const rows=[];let j=i+2;
+   while(j<lines.length){const row=cells(lines[j]);if(row.length!==4)break;rows.push(row);j++}
+   if(rows.length){
+    flush();enhanced=true;
+    blocks.push('<div class="vocab-table-wrap" role="region" aria-label="今日词汇表，可横向滚动" tabindex="0"><table class="vocab-table"><thead><tr>'+h.map(c=>'<th scope="col">'+esc(c)+'</th>').join('')+'</tr></thead><tbody>'+rows.map(row=>'<tr>'+row.map(c=>'<td>'+esc(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>');
+    i=j;continue;
+   }
+  }
+  if(sourceLine(lines[i])!==esc(lines[i]))enhanced=true;
+  pending.push(lines[i++]);
+ }
+ flush();
+ // Keep legacy lesson markup exactly as before if no recognized table or source link.
+ return enhanced?'<div class="lesson-material">'+blocks.join('')+'</div>':'<p>'+esc(raw)+'</p>';
+}
 function body(d,only){
- return (d.skip?'<aside>跳过记录 · '+esc(d.skip)+'</aside>':'')+'<p>'+esc(d.material)+'</p><ol>'+d.questions.map((x,i)=>only&&!d.errors.includes(i+1)?'':'<li value="'+(i+1)+'">'+esc(x)+solution(d,i)+'</li>').join('')+'</ol>';
+ return (d.skip?'<aside>跳过记录 · '+esc(d.skip)+'</aside>':'')+materialBody(d.material)+'<ol>'+d.questions.map((x,i)=>only&&!d.errors.includes(i+1)?'':'<li value="'+(i+1)+'">'+esc(x)+solution(d,i)+'</li>').join('')+'</ol>';
 }
 function render(){
 const f=$('filter').value,q=$('query').value.trim().toLowerCase(),day=$('day').value.replaceAll('-',''),only=f==='待纠错';
