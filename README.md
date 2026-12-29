@@ -20,6 +20,7 @@ python3 -m http.server 8000
 
 ## 项目
 
+- [把日子，开成风景。](https://alanwhy.github.io/tesla-yearbook/) · 特斯拉 2026 年度回顾，独立仓库部署（[alanwhy/tesla-yearbook](https://github.com/alanwhy/tesla-yearbook)）。
 - [木间 · 三维住宅设计](https://alanwhy.github.io/mujian/) · 独立仓库部署（[alanwhy/mujian](https://github.com/alanwhy/mujian)）。
 - [复联5：多元宇宙地球对撞](https://alanwhy.github.io/avengers5-earth-collision/) · 独立仓库部署（[alanwhy/avengers5-earth-collision](https://github.com/alanwhy/avengers5-earth-collision)）。
 - [3D 圣诞树](https://alanwhy.github.io/christmas-tree/) · 独立仓库部署（[alanwhy/christmas-tree](https://github.com/alanwhy/christmas-tree)）。

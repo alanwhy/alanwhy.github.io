@@ -13,6 +13,18 @@ md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough']
 
 PROJECTS = [
     {
+        'id': 'tesla-yearbook',
+        'href': './tesla-yearbook/',
+        'title': '把日子，开成风景。',
+        'desc': '和黑色 Model 3 再走一遍 2026：890 次出发、四季节奏、旅途高光与充电故事，生成一张属于自己的年度纪念海报。',
+        'badge': '2026 · 特斯拉年度回顾',
+        'meta': '真实记录 · 七章回忆 · 可保存海报',
+        'span': 'featured',
+        'art': '''<div class="work-stage stage-yearbook" aria-hidden="true">
+<img src="./media/tesla-yearbook.svg" alt="" loading="lazy" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center">
+</div>''',
+    },
+    {
         'id': 'mujian',
         'href': './mujian/?v=6',
         'title': '木间 · 三维住宅设计',
@@ -387,7 +399,7 @@ home = f'''<section class="hero" aria-label="个人简介">
 <h2 id="project-title">项目</h2>
 <span class="section-count" id="projects-count">{project_count_str}</span>
 </div>
-<p class="section-sub">三维渲染实验与日常学习工具</p>
+<p class="section-sub">三维渲染实验、年度回忆与日常学习工具</p>
 </div>
 <div class="works" id="works-grid">
 {''.join(project_cards)}
