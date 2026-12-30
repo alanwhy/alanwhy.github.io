@@ -1,212 +1,5 @@
 [
   {
-    "id": "20261224-07",
-    "title": "地图为什么不显示所有细节？ · Less Can Be More",
-    "tags": [
-      "应试阅读",
-      "熟词生义",
-      "转折",
-      "推断",
-      "主旨",
-      "词汇复测"
-    ],
-    "material": "早上好！今天用你熟悉的地图主题练阅读，维持昨天的文章难度，重点是读清楚转折与作者的观点。约 25 分钟；5 分钟版：只做第 1、3 题。先独立做第 1、2 题旧词复测，再看下面词汇和短文；可标「猜」或不认识的词。\n\n【今日词汇】\n1. detail /ˈdiːteɪl/（名）细节；in detail＝详细地。She described the plan in detail.（她详细描述了计划。）\n2. display /dɪˈspleɪ/（动/名）显示；展示。display sth. on a screen＝在屏幕上显示某物。The screen displays the date.（屏幕显示日期。）\n3. purpose /ˈpɜːrpəs/（名）目的；the purpose of＝……的目的。What is the purpose of this meeting?（这次会议的目的是什么？）\n4. cover（动）覆盖；涉及。cover an area＝覆盖某个区域；cover a topic＝涉及一个话题。This book covers several topics.（这本书涉及多个话题。）\n5. include /ɪnˈkluːd/（动）包含、包括。include sth. in sth.＝将某物纳入……。The price includes breakfast.（价格包含早餐。）\n6. depend on（动词短语）取决于；依赖。注意介词 on。The result depends on the weather.（结果取决于天气。）\n\n拆句示范：The books [that she bought yesterday] are on the desk. 主干 The books｜are｜on the desk；that she bought yesterday 修饰 books。（她昨天买的书在桌上。）\n\n【阅读短文】\n① When you look at a map of a whole city, many small streets are not shown. You may notice that these streets appear when you zoom in. Imagine trying to display the name of every street on the same small screen. Some names would cover others, and the map would become difficult to read.\n\n② A map that includes fewer details can actually be more useful for certain tasks. For example, someone planning a trip between two cities may only need to see the main roads. A person walking to a friend's house needs different information. The best choice, therefore, depends on what the reader wants to do. More information does not always mean a better map.\n\n参考 USGS 关于地图比例尺与信息取舍的介绍；短文及题目均为自编，非真题。https://www.usgs.gov/centers/cegis/science/generalization",
-    "questions": [
-      "旧词复测｜The new menu was meant to make ordering faster, but it had the opposite effect.\n请用中文回答：点餐实际更快还是更慢？",
-      "旧词复测｜The small print on the map deserves more attention.\n请用中文回答：什么值得更加关注？",
-      "阅读·推断｜根据第①段，为什么有些街道名称在缩小地图时不显示？\nA. Small streets have no names.\nB. The names might make the map harder to read.\nC. The map cannot be used in a large city.\nD. People no longer travel along those streets.",
-      "阅读·定位｜第②段提到计划前往另一座城市，其用意是什么？\nA. To show why different users may need different information.\nB. To explain why walking is better than driving.\nC. To suggest that all maps should show every main road.\nD. To describe how to plan a long trip.",
-      "阅读·主旨｜作者最想表达什么？\nA. Maps should always cover the largest possible area.\nB. A good map must include all the information it has.\nC. Maps are useful only when they are used on a small screen.\nD. A useful map shows information that suits the reader's purpose.\n可选：写出支持你选择的原文短语或段号。"
-    ],
-    "attempts": [
-      {
-        "n": 1,
-        "result": "对",
-        "answer": "更慢",
-        "feedback": "更慢。The new menu was meant to make ordering faster, but it had the opposite effect.（新菜单原本是为了让点餐更快，但结果适得其反。）"
-      },
-      {
-        "n": 2,
-        "result": "对",
-        "answer": "small print 更值得关注，但是我不知道翻译出来是啥意思，小打印？或者应该是小细节？",
-        "feedback": "地图上的小字。The small print on the map deserves more attention.（地图上印得很小的文字值得更多关注。）small print 此处指小字号文字；在合同语境也可指容易被忽视的细则。正确识别被关注对象；词义尚不熟，需复现。"
-      },
-      {
-        "n": 3,
-        "result": "对",
-        "answer": "B",
-        "feedback": "B。A 小街道没有名称；B 这些名称可能让地图更难阅读；C 地图无法在大城市使用；D 人们不再走那些街道。原文依据：the map would become difficult to read。"
-      },
-      {
-        "n": 4,
-        "result": "错",
-        "answer": "D",
-        "feedback": "A。A 说明为什么不同用户可能需要不同的信息；B 解释为什么步行比开车更好；C 建议所有地图都显示每条主要道路；D 描述如何规划一段长途旅行。依据：A person walking to a friend's house needs different information. D 将例子的主题误当成举例的目的。"
-      },
-      {
-        "n": 5,
-        "result": "对",
-        "answer": "D",
-        "feedback": "D。A 地图应当总是覆盖尽可能大的区域；B 好地图必须包含它拥有的所有信息；C 地图只有在小屏幕上使用才有用；D 有用的地图展示符合读者目的的信息。依据：The best choice, therefore, depends on what the reader wants to do."
-      }
-    ],
-    "skipped": false,
-    "referenceAnswers": [
-      "更慢。The new menu was meant to make ordering faster, but it had the opposite effect.（新菜单原本是为了让点餐更快，但结果适得其反。）",
-      "地图上的小字。The small print on the map deserves more attention.（地图上印得很小的文字值得更多关注。）small print 此处指小字号文字；在合同语境也可指容易被忽视的细则。",
-      "B。A 小街道没有名称；B 这些名称可能让地图更难阅读；C 地图无法在大城市使用；D 人们不再走那些街道。原文依据：the map would become difficult to read。",
-      "A。A 说明为什么不同用户可能需要不同的信息；B 解释为什么步行比开车更好；C 建议所有地图都显示每条主要道路；D 描述如何规划一段长途旅行。依据：A person walking to a friend's house needs different information. D 将例子的主题误当成举例的目的。",
-      "D。A 地图应当总是覆盖尽可能大的区域；B 好地图必须包含它拥有的所有信息；C 地图只有在小屏幕上使用才有用；D 有用的地图展示符合读者目的的信息。依据：The best choice, therefore, depends on what the reader wants to do."
-    ]
-  },
-  {
-    "id": "20261224-11",
-    "title": "同一个词，不同语境 · 熟词生义",
-    "tags": [
-      "词义辨析",
-      "生词复测",
-      "actually",
-      "certain",
-      "small print",
-      "account for"
-    ],
-    "material": "上午第二组，约 10 分钟。复测晨课的三个生词和昨天反复出现的一个词块。先不查词，在句子中判断它们的实际含义，不加新词量。忙时只做第 4 题。猜的答案可标「猜」。\n\n例句及题目自编，非真题。",
-    "questions": [
-      "词义复测｜The hotel looks expensive, but it is actually quite cheap.\n哪个选项与 actually 的意思最接近？\nA. In the future.\nB. For example.\nC. In fact.\nD. In general.",
-      "熟词生义｜Certain books can only be read inside the library.\n这里的 certain 是什么意思？\nA. 某些\nB. 确定的\nC. 全部\nD. 普通的",
-      "语境辨义｜The offer looks good, but you should read the small print before you pay.\n这里的 small print 最可能是什么？\nA. Pictures of the product.\nB. The price on the front page.\nC. A small copy of a photo.\nD. Details written in very small letters.",
-      "词块复测｜Heavy rain may account for the delay in the delivery.\n请用中文说出这句大意，特别注意什么是原因、什么是结果。"
-    ],
-    "attempts": [
-      {
-        "n": 1,
-        "result": "对",
-        "answer": "C",
-        "feedback": "C。The hotel looks expensive, but it is actually quite cheap.（这家酒店看起来很贵，但其实相当便宜。）A 将来；B 例如；C 事实上；D 一般来说。"
-      },
-      {
-        "n": 2,
-        "result": "对",
-        "answer": "A",
-        "feedback": "A。Certain books can only be read inside the library.（某些书只能在图书馆内阅读。）certain＝某些。"
-      },
-      {
-        "n": 3,
-        "result": "对",
-        "answer": "D",
-        "feedback": "D。The offer looks good, but you should read the small print before you pay.（这个优惠看起来很不错，但付款前应该仔细阅读小字条款。）A 产品图片；B 首页上的价格；C 照片的小尺寸副本；D 用很小的字写出的细节。"
-      },
-      {
-        "n": 4,
-        "result": "对",
-        "answer": "大雨可能是什么延期的原因。delivery 不认识。",
-        "feedback": "Heavy rain may account for the delay in the delivery.（大雨可能是配送延误的原因。）原因：heavy rain；结果：delay in the delivery。delivery＝配送、送货，deliver＝运送、交付。 已正确理解因果和延误，配送词义未掌握，待复测。"
-      }
-    ],
-    "skipped": false,
-    "referenceAnswers": [
-      "C。The hotel looks expensive, but it is actually quite cheap.（这家酒店看起来很贵，但其实相当便宜。）A 将来；B 例如；C 事实上；D 一般来说。",
-      "A。Certain books can only be read inside the library.（某些书只能在图书馆内阅读。）certain＝某些。",
-      "D。The offer looks good, but you should read the small print before you pay.（这个优惠看起来很不错，但付款前应该仔细阅读小字条款。）A 产品图片；B 首页上的价格；C 照片的小尺寸副本；D 用很小的字写出的细节。",
-      "Heavy rain may account for the delay in the delivery.（大雨可能是配送延误的原因。）原因：heavy rain；结果：delay in the delivery。delivery＝配送、送货，deliver＝运送、交付。"
-    ]
-  },
-  {
-    "id": "20261224-14",
-    "title": "图书馆一定要保持安静吗？ · Different Spaces, Different Needs",
-    "tags": [
-      "应试阅读",
-      "举例目的",
-      "指代",
-      "推断",
-      "英文选项"
-    ],
-    "material": "下午阅读，约 10 分钟，忙时只做第 1 题。今天重点检查作者举例的用意，分清例子本身和作者想用它说明的观点。先独立作答，不查词；可标不认识的单词。\n\n① Some students visit a library to read alone. Others need a place to work with classmates. A rule that requires everyone to remain silent may suit the first group but not the second. Imagine four students preparing for a class presentation. They cannot easily share their ideas if they are not allowed to speak.\n\n② Instead of setting the same rule for every part of the building, some libraries provide separate areas for quiet work and discussion. This approach has a limit: it works only if visitors know which rules apply to each area.\n\n参考新加坡南洋理工大学图书馆的学习空间及噪声分区规则；本文情境和题目为自编，非真题。https://www.ntu.edu.sg/education/libraries/about-ntu-library/policies",
-    "questions": [
-      "举例目的｜作者为什么举四位学生准备课堂展示的例子？\nA. To describe how students prepare for a presentation.\nB. To explain how libraries arrange their books.\nC. To show why a rule of silence may not suit group work.\nD. To suggest that students should study alone.",
-      "指代题｜第②段的 This approach 指什么？\nA. Asking all library visitors to remain silent.\nB. Providing different areas for different activities.\nC. Teaching students how to give presentations.\nD. Allowing people to speak anywhere in the building.",
-      "推断题｜根据最后一句，什么对这种设计有效发挥作用很重要？\nA. Visitors know the rules for each area.\nB. Visitors have studied in groups before.\nC. Each area has the same number of people.\nD. The library has a large collection of books.\n可选：写出支持你选择的原文短语。"
-    ],
-    "attempts": [
-      {
-        "n": 1,
-        "result": "对",
-        "answer": "C",
-        "feedback": "C。A 描述学生如何准备展示；B 解释图书馆如何整理书籍；C 说明为什么保持安静的规定可能不适合小组学习；D 建议学生独自学习。原文依据：They cannot easily share their ideas if they are not allowed to speak."
-      },
-      {
-        "n": 2,
-        "result": "对",
-        "answer": "B",
-        "feedback": "B。A 要求所有读者保持安静；B 为不同活动提供不同区域；C 教学生如何进行展示；D 允许在楼里任何地方说话。This approach 指前文 provide separate areas for quiet work and discussion。"
-      },
-      {
-        "n": 3,
-        "result": "对",
-        "answer": "A",
-        "feedback": "A。A 读者知道每个区域的规则；B 读者以前进行过小组学习；C 每个区域人数相同；D 图书馆有大量藏书。原文依据：it works only if visitors know which rules apply to each area."
-      }
-    ],
-    "skipped": false,
-    "referenceAnswers": [
-      "C。A 描述学生如何准备展示；B 解释图书馆如何整理书籍；C 说明为什么保持安静的规定可能不适合小组学习；D 建议学生独自学习。原文依据：They cannot easily share their ideas if they are not allowed to speak.",
-      "B。A 要求所有读者保持安静；B 为不同活动提供不同区域；C 教学生如何进行展示；D 允许在楼里任何地方说话。This approach 指前文 provide separate areas for quiet work and discussion。",
-      "A。A 读者知道每个区域的规则；B 读者以前进行过小组学习；C 每个区域人数相同；D 图书馆有大量藏书。原文依据：it works only if visitors know which rules apply to each area."
-    ]
-  },
-  {
-    "id": "20261224-17",
-    "title": "今日生词闭卷复测 · Words in Context",
-    "tags": [
-      "闭卷复测",
-      "presentation",
-      "separate",
-      "approach",
-      "delivery",
-      "语境辨义"
-    ],
-    "material": "今天最后一组，约 10 分钟。只复测你今天标记的四个生词，不加新词、不查前面的解析。忙时只做第 3 题。遇到猜的选项，可以标「猜」。\n\n例句及题目自编，非真题。",
-    "questions": [
-      "词义复测｜The delivery of the new desk is expected on Friday.\n这句话最可能表示什么？\nA. The desk should arrive on Friday.\nB. The desk will be designed on Friday.\nC. The desk must be paid for by Friday.\nD. The desk will be taken apart on Friday.",
-      "词义复测｜Peter is preparing a presentation about air pollution.\n这里的 presentation 指什么？\nA. 一次长途旅行\nB. 一次会议取消\nC. 一次关于主题的展示或汇报\nD. 一次考试成绩",
-      "同义改写｜We need a different approach to solving this problem.\nA. We need to discuss a different problem.\nB. We need another way to solve the problem.\nC. We need to wait until the problem disappears.\nD. We need to repeat our earlier solution.",
-      "翻译｜The shop keeps damaged products in a separate room.\n请用中文翻译整句话。"
-    ],
-    "attempts": [
-      {
-        "n": 1,
-        "result": "错",
-        "answer": "C",
-        "feedback": "A。The delivery of the new desk is expected on Friday.（新桌子预计周五送到。）A 桌子应该在周五送达；B 桌子将在周五设计；C 桌子必须在周五之前付费；D 桌子将在周五被拆开。delivery＝配送，be expected＝预计。"
-      },
-      {
-        "n": 2,
-        "result": "对",
-        "answer": "C",
-        "feedback": "C。Peter is preparing a presentation about air pollution.（彼得正在准备一场关于空气污染的汇报。）presentation＝展示、汇报。"
-      },
-      {
-        "n": 3,
-        "result": "对",
-        "answer": "B",
-        "feedback": "B。We need a different approach to solving this problem.（我们需要一种不同的方法来解决这个问题。）A 我们需要讨论另一个问题；B 我们需要另一种方法来解决这个问题；C 我们需要等到问题消失；D 我们需要重复之前的解决方案。"
-      },
-      {
-        "n": 4,
-        "result": "错",
-        "answer": "这商店保持什么不同的商品在不同的房间。damaged 不认识",
-        "feedback": "The shop keeps damaged products in a separate room.（这家商店把损坏的商品存放在一个单独的房间里。）keep A in B＝把 A 存放在 B 中；damaged＝损坏的；separate room＝单独的房间。能识别房间分隔含义，但存放和损坏商品未译出，待复测。"
-      }
-    ],
-    "skipped": false,
-    "referenceAnswers": [
-      "A。The delivery of the new desk is expected on Friday.（新桌子预计周五送到。）A 桌子应该在周五送达；B 桌子将在周五设计；C 桌子必须在周五之前付费；D 桌子将在周五被拆开。delivery＝配送，be expected＝预计。",
-      "C。Peter is preparing a presentation about air pollution.（彼得正在准备一场关于空气污染的汇报。）presentation＝展示、汇报。",
-      "B。We need a different approach to solving this problem.（我们需要一种不同的方法来解决这个问题。）A 我们需要讨论另一个问题；B 我们需要另一种方法来解决这个问题；C 我们需要等到问题消失；D 我们需要重复之前的解决方案。",
-      "The shop keeps damaged products in a separate room.（这家商店把损坏的商品存放在一个单独的房间里。）keep A in B＝把 A 存放在 B 中；damaged＝损坏的；separate room＝单独的房间。"
-    ]
-  },
-  {
     "id": "20261225-07",
     "title": "夜晚的灯光一定越亮越好吗？ · Using Light Wisely",
     "tags": [
@@ -1227,5 +1020,30 @@
       "We consider the trip a success.（我们认为这次旅行很成功。）consider A B＝认为 A 是 B，不是 plan（计划）。",
       "This café is among the most popular places in town.（这家咖啡店是镇上最受欢迎的地方之一。）among＝……之中，译作之一正确；most＝最。核心词义正确。"
     ]
+  },
+  {
+    "id": "20261231-07",
+    "title": "旅途中的小发现 · Make the Most of Holidays",
+    "tags": [
+      "晨课",
+      "真实外文",
+      "VOA Learning English",
+      "应试阅读",
+      "指代",
+      "细节",
+      "主旨",
+      "demand",
+      "increase"
+    ],
+    "material": "早上好！今天这篇选在昨天两篇的难度之间：约 123 词，日常旅行主题，带让步、时间和定语从句。约 25 分钟；5 分钟版只做第 1、3 题。先闭卷完成第 1、2 题，再看词汇表和原文。遇到生词可先猜意思，答完后列给我。 \n\n【今日词汇】\n\n| 单词 | 词性 | 释义 | 搭配/例句 |\n| --- | --- | --- | --- |\n| publication | n. | 出版物（书刊等） | a weekly publication（每周出版的刊物） |\n| material | n. | 材料；资料 | learning materials（学习资料） |\n| image | n. | 图像；图片 | an image of a city（一座城市的图片） |\n| line | n. | 行；线条 | a line of text（一行文字） |\n| unusual | adj. | 不寻常的；少见的 | an unusual event（一件不寻常的事） |\n| explore | v. | 探索；探访 | explore a city（探索一座城市） |\n| offer | v./n. | 主动提供；提议 | offer to do sth.（主动提出做某事）；She offered to drive.（她主动提出开车。） |\n| greet | v. | 向……打招呼 | greet a visitor（向来访者打招呼） |\n\n拆句示范：The man [who works near the station] / takes / the bus. 主干 man｜takes｜the bus；who works near the station 修饰 man。这个在车站附近工作的人乘公交车。\n\n【阅读原文】\n\nAirports and train stations often have stores selling published materials. Buy an English-language publication to read it while you are waiting or spending quiet time at a hotel or in a home.\n\nLook at the images and read the lines below them. Even if you do not understand all the words, you can use the images to help you understand some of them. Later, you can use an online dictionary to look up the words you want to learn.\n\nConversation\n\nWhile traveling, it is not unusual to see people from other countries who are also waiting or exploring a new place. If you hear someone asking for information in English, you might offer to help or simply greet them in English to talk.\n\n来源：[VOA Learning English — Make the Most of Holidays](https://learningenglish.voanews.com/a/make-the-most-of-holidays/6347739.html)（Jill Robbins，2021-12-11，原文连续节选，未改写）。题目原创。",
+    "questions": [
+      "闭卷翻译｜Demand for tickets is high before the holiday.\n请用中文翻译整句。",
+      "闭卷翻译｜The number of visitors may increase next week.\n请用中文翻译整句。",
+      "In “help you understand some of them,” what does “them” refer to?\nA. The images.\nB. The words.\nC. The stores.\nD. The stations.\n尽量给一个原文短语作为依据。",
+      "What does the writer suggest when you hear someone asking for information in English?\nA. Show the person some English books.\nB. Ask the person to wait for a guide.\nC. Find a dictionary for the person.\nD. Offer help or say hello.",
+      "What is the main idea of the passage?\nA. Travel can provide chances to practice English.\nB. English books are easier to read away from home.\nC. Learning new words depends on using a dictionary.\nD. Travelers mainly learn English by meeting local guides."
+    ],
+    "skipped": false,
+    "attempts": []
   }
 ]
