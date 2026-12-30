@@ -1195,6 +1195,37 @@
       "闭卷翻译｜This café is among the most popular places in town.\n请用中文翻译整句。"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "answer": "C",
+        "result": "错",
+        "feedback": "D。The guide gave the visitors maps and asked them to follow the marked route.（导游给游客们发了地图，并请他们沿着标记好的路线走。）them 指什么？A 地图；B 路线；C 导游们；D 游客们。guide 单数，them 指复数，ask sb. to do sth.＝请某人做某事，故 them 指 visitors。"
+      },
+      {
+        "n": 2,
+        "answer": "商店通常早上关门",
+        "result": "错",
+        "feedback": "The shop is generally quiet in the morning.（这家商店早上通常较安静。）generally 已正确译为通常；quiet＝安静的，不是 closed（关闭的）。"
+      },
+      {
+        "n": 3,
+        "answer": "我们计划一个成功的旅行",
+        "result": "错",
+        "feedback": "We consider the trip a success.（我们认为这次旅行很成功。）consider A B＝认为 A 是 B，不是 plan（计划）。"
+      },
+      {
+        "n": 4,
+        "answer": "这家咖啡店是这座城市很受欢迎的地方之一",
+        "result": "对",
+        "feedback": "This café is among the most popular places in town.（这家咖啡店是镇上最受欢迎的地方之一。）among＝……之中，译作之一正确；most＝最。核心词义正确。"
+      }
+    ],
+    "referenceAnswers": [
+      "D。The guide gave the visitors maps and asked them to follow the marked route.（导游给游客们发了地图，并请他们沿着标记好的路线走。）them 指什么？A 地图；B 路线；C 导游们；D 游客们。guide 单数，them 指复数，ask sb. to do sth.＝请某人做某事，故 them 指 visitors。",
+      "The shop is generally quiet in the morning.（这家商店早上通常较安静。）generally 已正确译为通常；quiet＝安静的，不是 closed（关闭的）。",
+      "We consider the trip a success.（我们认为这次旅行很成功。）consider A B＝认为 A 是 B，不是 plan（计划）。",
+      "This café is among the most popular places in town.（这家咖啡店是镇上最受欢迎的地方之一。）among＝……之中，译作之一正确；most＝最。核心词义正确。"
+    ]
   }
 ]
