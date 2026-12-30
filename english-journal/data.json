@@ -1044,6 +1044,44 @@
       "What is the main idea of the passage?\nA. Travel can provide chances to practice English.\nB. English books are easier to read away from home.\nC. Learning new words depends on using a dictionary.\nD. Travelers mainly learn English by meeting local guides."
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "对",
+        "answer": "假期之前票的需求很高",
+        "feedback": "Demand for tickets is high before the holiday.（假期前，门票需求量很大。）demand for＝对……的需求。正确。"
+      },
+      {
+        "n": 2,
+        "result": "错",
+        "answer": "大部分游客将于下周减少",
+        "feedback": "The number of visitors may increase next week.（游客人数下周可能会增加。）the number of＝……的数量；may＝可能；increase＝增加，decrease＝减少。不是大部分游客，也不是减少。"
+      },
+      {
+        "n": 3,
+        "result": "对",
+        "answer": "B",
+        "feedback": "B。In “help you understand some of them,” what does “them” refer to?（在“帮助你理解其中一些”中，them 指什么？）A 图片；B 单词；C 商店；D 车站。前文 all the words，some of them＝其中一些单词。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "D",
+        "feedback": "D。What does the writer suggest when you hear someone asking for information in English?（当你听到有人用英语询问信息时，作者建议怎么做？）A 给对方看一些英文书；B 请对方等导游；C 为对方找一本词典；D 主动帮助或打招呼。"
+      },
+      {
+        "n": 5,
+        "result": "错",
+        "answer": "D",
+        "feedback": "A。What is the main idea of the passage?（本文主旨是什么？）A 旅行能提供练习英语的机会；B 离家时英文书更容易读；C 学习新词依赖词典；D 旅行者主要通过结识当地导游学习英语。文章先讲利用旅途读英语书，再讲与人交流，A 涵盖全文；D 将具体交流情境误当主旨，且原文未提当地导游。"
+      }
+    ],
+    "referenceAnswers": [
+      "Demand for tickets is high before the holiday.（假期前，门票需求量很大。）demand for＝对……的需求。正确。",
+      "The number of visitors may increase next week.（游客人数下周可能会增加。）the number of＝……的数量；may＝可能；increase＝增加，decrease＝减少。不是大部分游客，也不是减少。",
+      "B。In “help you understand some of them,” what does “them” refer to?（在“帮助你理解其中一些”中，them 指什么？）A 图片；B 单词；C 商店；D 车站。前文 all the words，some of them＝其中一些单词。",
+      "D。What does the writer suggest when you hear someone asking for information in English?（当你听到有人用英语询问信息时，作者建议怎么做？）A 给对方看一些英文书；B 请对方等导游；C 为对方找一本词典；D 主动帮助或打招呼。",
+      "A。What is the main idea of the passage?（本文主旨是什么？）A 旅行能提供练习英语的机会；B 离家时英文书更容易读；C 学习新词依赖词典；D 旅行者主要通过结识当地导游学习英语。文章先讲利用旅途读英语书，再讲与人交流，A 涵盖全文；D 将具体交流情境误当主旨，且原文未提当地导游。"
+    ]
   }
 ]
