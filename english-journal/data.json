@@ -1098,6 +1098,37 @@
       "词义应用｜Many people want to buy umbrellas on rainy days. The ______ for umbrellas is high.\nWhich word fits the sentence best?\nA. supply\nB. appearance\nC. demand\nD. condition"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "answer": "请用一句话来写你的旅行",
+        "result": "对",
+        "feedback": "Please write a sentence about your trip.（请写一句关于你旅行的句子。）sentence＝句子，about＝关于。"
+      },
+      {
+        "n": 2,
+        "answer": "公交车总是很准时",
+        "result": "错",
+        "feedback": "The bus is generally on time.（公交车通常很准时。）generally＝通常、大体上，不等于 always（总是）。on time＝准时。"
+      },
+      {
+        "n": 3,
+        "answer": "小组是由 4 个人组成的",
+        "result": "对",
+        "feedback": "The group consists of four people.（这个小组由四个人组成。）consist of＝由……组成。"
+      },
+      {
+        "n": 4,
+        "answer": "C",
+        "result": "对",
+        "feedback": "C。Many people want to buy umbrellas on rainy days. The demand for umbrellas is high.（下雨天很多人想买雨伞。雨伞的需求量很大。）A 供应；B 外观；C 需求；D 状况。此题在词汇表提示下应用正确，不计独立掌握证据。"
+      }
+    ],
+    "referenceAnswers": [
+      "Please write a sentence about your trip.（请写一句关于你旅行的句子。）sentence＝句子，about＝关于。",
+      "The bus is generally on time.（公交车通常很准时。）generally＝通常、大体上，不等于 always（总是）。on time＝准时。",
+      "The group consists of four people.（这个小组由四个人组成。）consist of＝由……组成。",
+      "C。Many people want to buy umbrellas on rainy days. The demand for umbrellas is high.（下雨天很多人想买雨伞。雨伞的需求量很大。）A 供应；B 外观；C 需求；D 状况。此题在词汇表提示下应用正确，不计独立掌握证据。"
+    ]
   }
 ]
