@@ -1151,6 +1151,30 @@
       "In the sentence “water droplets on leaves can burn them,” what does “them” refer to?\nA. Water droplets.\nB. Leaves.\nC. Gardens.\nD. The hottest days."
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "answer": "C",
+        "result": "对",
+        "feedback": "C。根据文章，给植物浇水的最佳时间是什么时候？A 晚上；B 中午；C 清晨；D 深夜。原文 It is best to water early in the morning."
+      },
+      {
+        "n": 2,
+        "answer": "A",
+        "result": "对",
+        "feedback": "A。为什么应避免在一天中最热的时候浇水？A 水可能消失得太快；B 植物在夏季需要的水更少；C 土壤可能变得太湿；D 通常雨水过多。原文 The water may evaporate too fast.（水可能蒸发得太快。）evaporate 对应 disappear。"
+      },
+      {
+        "n": 3,
+        "answer": "C",
+        "result": "错",
+        "feedback": "B。句子 water droplets on leaves can burn them 中的 them 指什么？A 水滴；B 叶片；C 花园；D 最热的日子。water droplets（水滴）[on leaves（在叶片上）]｜can burn（可能灼伤）｜them（它们）。被灼伤的是叶片，所以指 leaves。先找前文复数名词，再按句意验证。"
+      }
+    ],
+    "referenceAnswers": [
+      "C。根据文章，给植物浇水的最佳时间是什么时候？A 晚上；B 中午；C 清晨；D 深夜。原文 It is best to water early in the morning.",
+      "A。为什么应避免在一天中最热的时候浇水？A 水可能消失得太快；B 植物在夏季需要的水更少；C 土壤可能变得太湿；D 通常雨水过多。原文 The water may evaporate too fast.（水可能蒸发得太快。）evaporate 对应 disappear。",
+      "B。句子 water droplets on leaves can burn them 中的 them 指什么？A 水滴；B 叶片；C 花园；D 最热的日子。water droplets（水滴）[on leaves（在叶片上）]｜can burn（可能灼伤）｜them（它们）。被灼伤的是叶片，所以指 leaves。先找前文复数名词，再按句意验证。"
+    ]
   }
 ]
