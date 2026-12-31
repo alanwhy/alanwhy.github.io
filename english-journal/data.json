@@ -1105,6 +1105,37 @@
       "语法填空｜She spent ten minutes ______ (look) up a word in the dictionary.\n用括号中动词的正确形式填空。"
     ],
     "skipped": false,
-    "attempts": []
+    "attempts": [
+      {
+        "n": 1,
+        "result": "错",
+        "answer": "上个月线上的排队增加了",
+        "feedback": "The number of online orders increased last month.（上个月网上订单数量增加了。）the number of＝……的数量；online order＝网上订单；queue＝排队/队伍；increased＝增加了。增长方向正确，orders 理解错误。"
+      },
+      {
+        "n": 2,
+        "result": "对",
+        "answer": "公园在晚上安静，但门一直开着",
+        "feedback": "The park is quiet in the evening, but it is still open.（这个公园晚上很安静，但仍然开放。）quiet＝安静；still＝仍然；open＝开放，不强调门一直开着。核心意思正确。"
+      },
+      {
+        "n": 3,
+        "result": "错",
+        "answer": "A",
+        "feedback": "B。We consider the new design useful.（我们认为新设计很有用。）哪个句子意思最接近？A 我们计划做一个有用的设计；B 我们认为新设计很有用；C 我们需要改变新设计；D 我们还没看过新设计。consider A B＝认为 A 具有 B 特点，不是 plan to do（计划做）。"
+      },
+      {
+        "n": 4,
+        "result": "对",
+        "answer": "looking",
+        "feedback": "looking。She spent ten minutes looking up a word in the dictionary.（她花了十分钟在词典中查一个单词。）spend + 时间 + V-ing，look up＝查阅。"
+      }
+    ],
+    "referenceAnswers": [
+      "The number of online orders increased last month.（上个月网上订单数量增加了。）the number of＝……的数量；online order＝网上订单；queue＝排队/队伍；increased＝增加了。增长方向正确，orders 理解错误。",
+      "The park is quiet in the evening, but it is still open.（这个公园晚上很安静，但仍然开放。）quiet＝安静；still＝仍然；open＝开放，不强调门一直开着。核心意思正确。",
+      "B。We consider the new design useful.（我们认为新设计很有用。）哪个句子意思最接近？A 我们计划做一个有用的设计；B 我们认为新设计很有用；C 我们需要改变新设计；D 我们还没看过新设计。consider A B＝认为 A 具有 B 特点，不是 plan to do（计划做）。",
+      "looking。She spent ten minutes looking up a word in the dictionary.（她花了十分钟在词典中查一个单词。）spend + 时间 + V-ing，look up＝查阅。"
+    ]
   }
 ]
