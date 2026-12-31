@@ -1157,5 +1157,26 @@
     ],
     "skipped": false,
     "attempts": []
+  },
+  {
+    "id": "20261231-17",
+    "title": "词汇闭卷复测与中译英 · Thursday Recall",
+    "tags": [
+      "闭卷复测",
+      "order",
+      "expected",
+      "the number of",
+      "中译英",
+      "consider"
+    ],
+    "material": "约 8–10 分钟，忙时只做第 3 题。本组不加新词，复习上午易混词和之前学过的常用搭配，并加入第一道中译英。尽量独立写出英文，写得简单也可以；自然、正确的不同表达都接受。猜的答案可标「猜」。独立例句及题目原创，非阅读短文。",
+    "questions": [
+      "闭卷翻译｜The shop has three orders to send today.\n请用中文翻译整句。",
+      "闭卷翻译｜The train is expected to arrive at noon.\n请用中文翻译整句。",
+      "中译英｜我们认为这张地图很有用。\n请写一个完整的英文句子，尽量用自己记得的词。",
+      "词义辨析｜The number of students in this class is thirty.\nWhich sentence has the closest meaning?\nA. Most students in this class are thirty years old.\nB. Thirty students are absent from the class.\nC. This class has thirty students.\nD. Thirty students are studying in other classes."
+    ],
+    "skipped": false,
+    "attempts": []
   }
 ]
