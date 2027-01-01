@@ -997,5 +997,27 @@
     ],
     "skipped": false,
     "attempts": []
+  },
+  {
+    "id": "20270101-11",
+    "title": "熟词与固定搭配 · Words in Context",
+    "tags": [
+      "工间练习",
+      "词义复测",
+      "deserve",
+      "separate",
+      "account for",
+      "语法填空",
+      "consist of"
+    ],
+    "material": "约 8–10 分钟，忙时只做第 3 题。今天用新语境复习前几天出现过的词，并检查固定介词。先独立作答，不查词；不确定可标「猜」。本组不加新词，例句及题目原创，非阅读短文。",
+    "questions": [
+      "闭卷翻译｜This problem deserves more attention.\n请用中文翻译整句。",
+      "闭卷翻译｜The two teams work in separate rooms.\n请用中文翻译整句。",
+      "词义辨析｜Online sales account for 30 percent of the shop's total sales.\nWhat does “account for” mean here?\nA. Explain the reasons for something.\nB. Pay money for something.\nC. Record the details of something.\nD. Make up a part of a total.",
+      "语法填空｜The course consists ______ three parts.\n在空格中填入一个合适的介词。"
+    ],
+    "skipped": false,
+    "attempts": []
   }
 ]
