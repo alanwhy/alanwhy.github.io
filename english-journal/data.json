@@ -1039,5 +1039,26 @@
     ],
     "skipped": false,
     "attempts": []
+  },
+  {
+    "id": "20270101-17",
+    "title": "旧词迁移与中译英 · Friday Recall",
+    "tags": [
+      "闭卷复测",
+      "demand for",
+      "prevent from",
+      "generally",
+      "中译英",
+      "spend + time"
+    ],
+    "material": "晚间复测约 8–10 分钟，忙时只做第 3 题。今天不加新词，用不同场景复习旧词，并用一句话练习英文输出。先不查词；中译英尽量用自己熟悉的表达，自然、意思准确的不同写法都接受。不确定可标「猜」。独立例句及题目原创，非阅读短文。",
+    "questions": [
+      "闭卷翻译｜Demand for hotel rooms fell after the holiday.\n请用中文翻译整句。",
+      "闭卷翻译｜The new signs help prevent drivers from taking the wrong road.\n请用中文翻译整句。",
+      "中译英｜我每天花十分钟阅读英语文章。\n请写一个完整的英文句子。",
+      "词义辨析｜The buses generally arrive on time.\nWhich sentence has the closest meaning?\nA. The buses always arrive on time.\nB. The buses usually arrive on time.\nC. The buses rarely arrive on time.\nD. The buses arrive earlier than planned."
+    ],
+    "skipped": false,
+    "attempts": []
   }
 ]
