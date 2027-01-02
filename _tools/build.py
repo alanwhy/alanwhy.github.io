@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from markdown_it import MarkdownIt
 
 ARTICLE_ASSET_VER = '6'
-HOME_ASSET_VER = '9'
+HOME_ASSET_VER = '10'
 md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough'])
 
 PROJECTS = [
@@ -207,7 +207,9 @@ THEME_BIND = (
 
 def page(title, body, p='./', page_class=''):
     is_home = page_class == 'page-home'
-    version = HOME_ASSET_VER if is_home else ARTICLE_ASSET_VER
+    show_years = is_home or page_class == 'page-year'
+    version = HOME_ASSET_VER if show_years else ARTICLE_ASSET_VER
+    year_link = f'<a href="{p}#yearly">年终总结</a>\n' if show_years else ''
     background = f'''<div class="pixel-trail" aria-hidden="true">
 <canvas class="pixel-grid"></canvas><canvas class="pixel-path"></canvas>
 <img src="./media/globe.svg" width="100" height="100" alt="" draggable="false">
@@ -223,7 +225,7 @@ def page(title, body, p='./', page_class=''):
 <a class="brand" href="{p}"><span class="brand-dot" aria-hidden="true"></span><b>~/</b>alanwhy</a>
 <nav aria-label="主导航">
 <a href="{p}#projects">项目</a>
-<a href="{p}#notes">文章</a>
+{year_link}<a href="{p}#notes">文章</a>
 <a href="https://github.com/alanwhy" target="_blank" rel="noopener">GitHub<svg class="ext-ico" viewBox="0 0 16 16" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4.5 11.5 11.5 4.5M5.5 4.5h6v6"/></svg></a>
 <button type="button" id="theme-toggle" class="icon-btn" aria-label="切换明暗主题">
 <svg class="ico-sun" viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2.5v2M12 19.5v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2.5 12h2M19.5 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -370,6 +372,65 @@ for proj in PROJECTS:
 <div class="work-meta">{proj['meta']}</div>
 </div></a>''')
 
+def build_years():
+    folder = P('years')
+    entries = json.loads((folder / 'index.json').read_text())
+    years = sorted(entries, reverse=True)
+
+    def figure(match):
+        image, caption = match.groups()
+        label = f'<figcaption>{caption}</figcaption>' if caption else ''
+        return f'<figure>{image}{label}</figure>'
+
+    links = []
+    for year in years:
+        info = entries[year]
+        title, body = (folder / f'{year}.md').read_text().split('\n', 1)
+        title = esc(title.removeprefix('# ').strip())
+        tokens = md.parse(body)
+        for token in tokens:
+            for child in token.children or []:
+                if child.type == 'image':
+                    child.attrSet('loading', 'lazy')
+                    child.attrSet('decoding', 'async')
+        html = md.renderer.render(tokens, md.options, {})
+        html = re.sub(r'<p>(<img [^>]+>)</p>(?:\n<p><em>(.*?)</em></p>)?', figure, html)
+        nav = ''.join(
+            f'<span aria-current="page">{y}</span>' if y == year
+            else f'<a href="{y}.html">{y}</a>' for y in years
+        )
+        post = f'''<article class="post">
+<div class="meta"><a class="back-link" href="../#yearly">← 年终总结</a>
+<span class="meta-sep">/</span><a href="{esc(info['source'])}" target="_blank" rel="noopener">知乎原文 ↗</a></div>
+<h1>{title}</h1>
+<div class="memoir">{html}</div>
+<nav class="post-foot" aria-label="历年回忆录">{nav}</nav>
+</article>'''
+        (folder / f'{year}.html').write_text(page(title, post, '../', 'page-year'))
+        links.append(f'''<a class="year-link" href="./years/{year}.html">
+<time datetime="{year}">{year}</time><span>{esc(info['summary'])}</span>
+<span aria-hidden="true">→</span></a>''')
+
+    latest = years[0]
+    cover = entries[latest]
+    return f'''<section id="yearly" class="section" aria-labelledby="yearly-title">
+<div class="section-head">
+<div class="section-title-group">
+<h2 id="yearly-title">年终总结</h2>
+<span class="section-count">{len(years):02d}</span>
+</div>
+</div>
+<div class="years">
+<a class="year-cover" href="./years/{latest}.html">
+<img src="./years/{esc(cover['cover'])}" alt="{esc(cover['alt'])}" loading="lazy">
+<div><time datetime="{latest}">{latest}</time><span aria-hidden="true">↗</span></div>
+<p>{esc(cover['summary'])}</p>
+</a>
+<div class="year-list">{''.join(links[1:])}</div>
+</div>
+</section>'''
+
+
 project_count_str = f'{len(PROJECTS):02d}'
 
 home = f'''<section class="hero" aria-label="个人简介">
@@ -405,6 +466,8 @@ home = f'''<section class="hero" aria-label="个人简介">
 {''.join(project_cards)}
 </div>
 </section>
+
+{build_years()}
 
 <section id="notes" class="section" aria-labelledby="notes-title">
 <div class="section-head">

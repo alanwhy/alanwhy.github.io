@@ -18,6 +18,12 @@ python3 -m http.server 8000
 
 也可在 GitHub 编辑文章后等 Build notes 生成 `render-提交SHA` 分支，检查差异并合并到 main 发布。不要手改生成的 index.html 或 notes/*.html。首页按日期倒序排列。优先采用文章头部 date 或 published_at、文件名日期，缺少日期时使用原仓库首次提交时间（_tools/published.json）或新文章首次提交时间。首页排序、导航及项目链接在 _tools/build.py，样式和搜索在 notes.css 与 notes.js。
 
+## [年终总结](https://alanwhy.github.io/#yearly)
+
+每年在 `years/` 下新增一篇以年份命名的 Markdown，首行写一级标题。配图放在 `years/images/年份/`，图片下另起一段用斜体写图注。在 `years/index.json` 中添加当年的简介和原文链接，最新一年还需指定封面图和替代文本。
+
+运行上面的本地构建命令，连同 `years/` 和 `index.html` 一起提交。首页按年份倒序展示，文章页底部可切换年份。
+
 ## 项目
 
 - [把日子，开成风景。](https://alanwhy.github.io/tesla-yearbook/) · 特斯拉 2026 年度回顾，独立仓库部署（[alanwhy/tesla-yearbook](https://github.com/alanwhy/tesla-yearbook)）。
