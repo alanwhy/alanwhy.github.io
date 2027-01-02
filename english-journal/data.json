@@ -986,5 +986,28 @@
     ],
     "skipped": false,
     "attempts": []
+  },
+  {
+    "id": "20270102-16",
+    "title": "指代、词义与句式 · Weekend Recall",
+    "tags": [
+      "周末复测",
+      "指代",
+      "consider",
+      "approach",
+      "语法填空",
+      "be willing to",
+      "中译英",
+      "condition"
+    ],
+    "material": "周末闭卷复测约 10–15 分钟，5 分钟版只做第 1、4 题。不加新词，复习先前读错的指代、词义及固定句式。先独立作答，不查词；中译英接受自然、准确的不同表达。不确定可标「猜」。独立例句及题目原创，非阅读短文。",
+    "questions": [
+      "指代复测｜The teacher showed the students two pictures and asked them to choose one.\nWhat does “them” refer to?\nA. The pictures.\nB. The students.\nC. The teacher.\nD. The choices.\n可选：把你选的名词代入含 them 的部分，看看谁能完成 choose 这个动作。",
+      "闭卷翻译｜We consider this approach reliable.\n请用中文翻译整句。",
+      "语法填空｜She is willing ______ (help) the new student.\n用括号里的动词补全句子。",
+      "中译英｜这部二手手机状况很好。\n请写一个完整的英文句子。"
+    ],
+    "skipped": false,
+    "attempts": []
   }
 ]
