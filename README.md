@@ -20,7 +20,7 @@ python3 -m http.server 8000
 
 ## [年终总结](https://alanwhy.github.io/#yearly)
 
-每年在 `years/` 下新增一篇以年份命名的 Markdown，首行写一级标题。配图放在 `years/images/年份/`，图片下另起一段用斜体写图注。在 `years/index.json` 中添加当年的简介和原文链接，最新一年还需指定封面图和替代文本。
+每年在 `years/` 下新增一篇以年份命名的 Markdown，首行写一级标题。配图放在 `years/images/年份/`，图片下另起一段用斜体写图注。在 `years/index.json` 中添加当年的简介、原文链接、封面图、替代文本和照片下的短句（caption）。
 
 运行上面的本地构建命令，连同 `years/` 和 `index.html` 一起提交。首页按年份倒序展示，文章页底部可切换年份。
 

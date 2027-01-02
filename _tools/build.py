@@ -8,7 +8,7 @@ from zoneinfo import ZoneInfo
 from markdown_it import MarkdownIt
 
 ARTICLE_ASSET_VER = '6'
-HOME_ASSET_VER = '10'
+HOME_ASSET_VER = '11'
 md = MarkdownIt('commonmark', {'html': False}).enable(['table', 'strikethrough'])
 
 PROJECTS = [
@@ -407,12 +407,12 @@ def build_years():
 <nav class="post-foot" aria-label="历年回忆录">{nav}</nav>
 </article>'''
         (folder / f'{year}.html').write_text(page(title, post, '../', 'page-year'))
-        links.append(f'''<a class="year-link" href="./years/{year}.html">
-<time datetime="{year}">{year}</time><span>{esc(info['summary'])}</span>
-<span aria-hidden="true">→</span></a>''')
+        links.append(f'''<a class="year-print" href="./years/{year}.html" title="{esc(info['summary'])}">
+<img src="./years/{esc(info['cover'])}" alt="{esc(info['alt'])}" loading="lazy" decoding="async">
+<time datetime="{year}">{year}</time>
+<span>{esc(info['caption'])}</span>
+</a>''')
 
-    latest = years[0]
-    cover = entries[latest]
     return f'''<section id="yearly" class="section" aria-labelledby="yearly-title">
 <div class="section-head">
 <div class="section-title-group">
@@ -420,14 +420,7 @@ def build_years():
 <span class="section-count">{len(years):02d}</span>
 </div>
 </div>
-<div class="years">
-<a class="year-cover" href="./years/{latest}.html">
-<img src="./years/{esc(cover['cover'])}" alt="{esc(cover['alt'])}" loading="lazy">
-<div><time datetime="{latest}">{latest}</time><span aria-hidden="true">↗</span></div>
-<p>{esc(cover['summary'])}</p>
-</a>
-<div class="year-list">{''.join(links[1:])}</div>
-</div>
+<div class="years">{''.join(links)}</div>
 </section>'''
 
 

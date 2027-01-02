@@ -3,22 +3,35 @@
     "summary": "30 岁，AI 接手了写代码的活儿，我接过了家里的锅铲。",
     "source": "https://zhuanlan.zhihu.com/p/2122649069323657583",
     "cover": "images/2026/10.jpg",
-    "alt": "小陈和拾年在赛里木湖边"
+    "alt": "小陈和拾年穿着红衣服，走在赛里木湖边",
+    "caption": "拾年 2 岁，我 30 岁"
   },
   "2025": {
     "summary": "四世同堂，老友相聚，站在了 30 岁的门槛前。",
-    "source": "https://zhuanlan.zhihu.com/p/1990168053556721660"
+    "source": "https://zhuanlan.zhihu.com/p/1990168053556721660",
+    "cover": "images/2025/03.jpg",
+    "alt": "拾年站在刚换了车衣的特斯拉前",
+    "caption": "小家伙和我的大玩具"
   },
   "2024": {
     "summary": "当爹啦！6 月搬进了新家，周末才能回去住。",
-    "source": "https://zhuanlan.zhihu.com/p/15690695249"
+    "source": "https://zhuanlan.zhihu.com/p/15690695249",
+    "cover": "images/2024/03.jpg",
+    "alt": "搬家那天，客厅摆满了红色的乔迁装饰",
+    "caption": "当爹啦，也搬家啦"
   },
   "2023": {
     "summary": "买车，买房，还有个小名叫“拾年”的小家伙。",
-    "source": "https://zhuanlan.zhihu.com/p/675429238"
+    "source": "https://zhuanlan.zhihu.com/p/675429238",
+    "cover": "images/2023/04.jpg",
+    "alt": "手指在孕肚前比出爱心的剪影",
+    "caption": "等拾年出来见个面"
   },
   "2022": {
     "summary": "带团队，撸铁，家里来了只美短，叫花花。",
-    "source": "https://zhuanlan.zhihu.com/p/595737293"
+    "source": "https://zhuanlan.zhihu.com/p/595737293",
+    "cover": "images/2022/04.jpg",
+    "alt": "刚来家里的花花，趴在沙发上",
+    "caption": "家里来了个花花"
   }
 }
